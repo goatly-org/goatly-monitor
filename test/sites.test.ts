@@ -40,11 +40,13 @@ test("names what is wrong with a manifest", () => {
     develop: "gatsby develop",
     color: "red",
     volatile: ["("],
+    clones: { "https://example.com/docs.git": { branch: "main", commit: "main" } },
   })
   assert.ok(errors.includes('x: "repo" must be a string'))
   assert.ok(
     errors.includes('x: "base.commit" must be a full commit hash, not a branch or a short hash'),
   )
+  assert.ok(errors.some((error) => error.includes('clones["https://example.com/docs.git"].commit')))
   assert.ok(errors.includes('x: "develop" must contain {port}'))
   assert.ok(errors.includes('x: unknown key "color"'))
   assert.ok(errors.some((error) => error.includes("invalid regular expression")))

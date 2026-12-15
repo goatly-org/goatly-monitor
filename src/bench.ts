@@ -9,7 +9,7 @@ import { createRequire } from "node:module"
 import path from "node:path"
 import { inspect } from "./adjustments.ts"
 import { checkDevelop } from "./develop.ts"
-import { checkout, fetchRepo, siteWork } from "./git.ts"
+import { checkout, fetchRepo, mirrors, siteWork } from "./git.ts"
 import { machine, run, stat, type Run } from "./measure.ts"
 import { compare, compareStored, fingerprint, type Fingerprint } from "./parity.ts"
 import { startProxy, type Proxy } from "./proxy.ts"
@@ -66,6 +66,7 @@ const logFile = (site: Site, target: string) => path.join(siteWork(site), `${tar
 export async function prepare(site: Site, target: string): Promise<string> {
   const repo = fetchRepo(site)
   const { dir, commit } = checkout(site, repo, target)
+  mirrors(site) // fetched now, for the builds that run without the network
   const marker = path.join(siteWork(site), `${target}.setup`)
   const state = JSON.stringify([commit, site.setup])
   if (fs.existsSync(marker) && fs.readFileSync(marker, "utf8") === state) return dir
@@ -108,6 +109,30 @@ function installedVersion(cwd: string): string {
   return JSON.parse(fs.readFileSync(require.resolve("gatsby/package.json"), "utf8")).version
 }
 
+/**
+ * Builds the baseline with the network and records what the build fetches into snapshots/<site>.
+ * Says where the manifest and the build disagree.
+ */
+export async function record(site: Site): Promise<void> {
+  const cwd = path.join(await prepare(site, "gatsby"), site.dir)
+  const proxy = await startProxy(site.id, "record", mirrors(site))
+  for (const cache of [".cache", "public"]) {
+    fs.rmSync(path.join(cwd, cache), { recursive: true, force: true })
+  }
+  const log = path.join(siteWork(site), "record.log")
+  console.log(`${site.id}: recording the remote data of "${site.build}"`)
+  const { exit } = await run(site.build, { cwd, env: siteEnv(site, proxy), log })
+  await proxy.close(exit !== 0)
+  if (exit !== 0) throw new Error(`the build failed, see ${log}`)
+  const unreachable = proxy.blocked.size ? `; not reachable: ${[...proxy.blocked].join(", ")}` : ""
+  console.log(`recorded snapshots/${site.id}${unreachable}`)
+  const output = path.join(cwd, "public")
+  const { pages } = fingerprint(output, []).output
+  if (pages !== site.pages) console.log(`the build has ${pages} pages: "pages" is ${site.pages}`)
+  const missing = missingRoutes(site, output)
+  if (missing.length) console.log(`the build has no page for the routes ${missing.join(", ")}`)
+}
+
 /** The manifest's routes that are not pages of the build in `output`. */
 export function missingRoutes(site: Site, output: string): string[] {
   const isFile = (file: string) => fs.statSync(file, { throwIfNoEntry: false })?.isFile()
@@ -120,7 +145,7 @@ export function missingRoutes(site: Site, output: string): string[] {
 export async function measure(site: Site, options: Options): Promise<Result[]> {
   const repo = path.join(siteWork(site), "repo")
   const targets = targetsOf(options)
-  const proxy = await startProxy(site.id, "replay")
+  const proxy = await startProxy(site.id, "replay", mirrors(site))
   const env = siteEnv(site, proxy)
   const volatile = (site.volatile ?? []).map((source) => new RegExp(source, "gi"))
   const node = execFileSync("node", ["--version"], { env, encoding: "utf8" }).trim().slice(1)

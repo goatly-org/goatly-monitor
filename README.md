@@ -68,8 +68,9 @@ a site must not find the monitor's own packages.
 2. **Measure** (without network). The builds run in a network namespace that has only the loopback
    interface. A proxy in that namespace replays the remote data of the build from
    `snapshots/<site>/`, so Gatsby and goatly get byte-identical data, and a request with no
-   recording fails and is reported. Where a namespace is not available (macOS), the proxy alone
-   keeps the network out.
+   recording fails and is reported. A repository that a build clones is served from a local copy at
+   the commit that the manifest pins (`clones`). Where a namespace is not available (macOS), the
+   proxy alone keeps the network out.
 3. **Rounds.** Each round builds every target cold (no `.cache`, no `public`) and then warm (both
    kept). The targets alternate, so a slow minute on the machine affects both. The result of each
    number is the median of the rounds, and the range is kept.

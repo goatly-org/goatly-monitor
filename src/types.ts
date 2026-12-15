@@ -36,6 +36,11 @@ export interface Site {
   routes: string[]
   /** pages of the Gatsby baseline */
   pages: number
+  /**
+   * Repositories that the build clones, by URL (gatsby-source-git). The monitor serves each one
+   * from a local copy with `branch` at the pinned commit, so every build gets the same files.
+   */
+  clones?: Record<string, { branch: string; commit: string }>
   /** what the build fetches from the network, if anything: replayed from snapshots/<id> */
   remote?: string
   /** regular expressions for page text that differs between any two builds ("5 minutes ago") */

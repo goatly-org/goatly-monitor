@@ -60,3 +60,24 @@ export function checkout(
   else if (head() !== commit) git(dir, "checkout", "--detach", commit)
   return { dir, commit }
 }
+
+/**
+ * Local copies of the repositories that the site's build clones, by URL: bare repositories with
+ * `branch` at the pinned commit. The proxy answers git from them (see serveGit in proxy.ts).
+ */
+export function mirrors(site: Site): Record<string, string> {
+  const copies: Record<string, string> = {}
+  for (const [url, { branch, commit }] of Object.entries(site.clones ?? {})) {
+    const dir = (copies[url] = path.join(siteWork(site), "clones", `${commit}.git`))
+    if (fs.existsSync(dir)) continue
+    const part = `${dir}.part`
+    fs.rmSync(part, { recursive: true, force: true })
+    fs.mkdirSync(part, { recursive: true })
+    git(part, "init", "--bare", "--quiet")
+    git(part, "fetch", "--quiet", "--depth", "1", url, commit)
+    git(part, "update-ref", `refs/heads/${branch}`, "FETCH_HEAD")
+    git(part, "symbolic-ref", "HEAD", `refs/heads/${branch}`)
+    fs.renameSync(part, dir)
+  }
+  return copies
+}

@@ -39,6 +39,10 @@ interface Metric {
   words: [string, string]
 }
 
+/** develop can fail on a later route and still have a start-up time that counts */
+const rendersFirstPage = ({ develop }: Result) =>
+  develop.routes[0]?.status === 200 && develop.routes[0].errors.length === 0
+
 const METRICS: Metric[] = [
   {
     id: "cold",
@@ -69,7 +73,7 @@ const METRICS: Metric[] = [
     label: "develop start",
     explain:
       "From starting the development server, without a cache, until a browser shows the first page.",
-    pick: (r) => (r.develop.ok ? r.develop.firstPageSeconds : null),
+    pick: (r) => (rendersFirstPage(r) ? r.develop.firstPageSeconds : null),
     format: seconds,
     words: ["faster", "slower"],
   },
@@ -77,7 +81,7 @@ const METRICS: Metric[] = [
     id: "hmr",
     label: "Hot update",
     explain: "From saving a source file until the open page shows the edit.",
-    pick: (r) => (r.develop.ok ? r.develop.hmrMs : null),
+    pick: (r) => r.develop.hmrMs,
     format: (n) => `${count(Math.round(n))} ms`,
     words: ["faster", "slower"],
   },

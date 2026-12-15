@@ -83,8 +83,10 @@ export function result(
   }
 }
 
-const sites = loadSites()
-const [first, second] = sites as [Site, Site]
+const [first, second] = loadSites() as [Site, Site]
+// a site that has no goatly branch yet
+const pending: Site = { ...first, id: "new-site", name: "New site", pending: "Uses MDX 1 & more" }
+const sites = [...loadSites(), pending]
 
 test("shows the newest goatly version against Gatsby", () => {
   const results: Record<string, Result[]> = {
@@ -112,8 +114,7 @@ test("shows the newest goatly version against Gatsby", () => {
   assert.match(page, /build &#60;HTML&#62;/)
   assert.doesNotMatch(page, /class="trends"/, "no history with one version")
   // sites without a result are listed, with the reason from their manifest
-  const pending = sites.find((site) => site.pending)!
-  assert.ok(page.includes(pending.name) && page.includes(pending.pending!.replaceAll("&", "&#38;")))
+  assert.ok(page.includes(pending.name) && page.includes("Uses MDX 1 &#38; more"))
 })
 
 test("draws each site's history once two versions are measured", () => {

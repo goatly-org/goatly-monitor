@@ -4,14 +4,12 @@ import fs from "node:fs"
 import path from "node:path"
 import { parseArgs } from "node:util"
 import { inspect } from "./adjustments.ts"
-import { measure, missingRoutes, prepare, siteEnv, targetsOf, type Options } from "./bench.ts"
+import { measure, prepare, record, siteEnv, targetsOf, type Options } from "./bench.ts"
 import { buildDashboard } from "./dashboard/index.ts"
 import { checkDevelop } from "./develop.ts"
-import { fetchRepo, goatlyVersions, siteWork, targetRef } from "./git.ts"
-import { run } from "./measure.ts"
+import { fetchRepo, goatlyVersions, mirrors, siteWork, targetRef } from "./git.ts"
 import { newVersion } from "./new-version.ts"
-import { fingerprint } from "./parity.ts"
-import { startProxy } from "./proxy.ts"
+import { snapshotDir, startProxy } from "./proxy.ts"
 import { ROOT, loadResults, loadSites, workProblem } from "./sites.ts"
 
 const USAGE = `goatly-monitor: what goatly needs, and what it gains, on real Gatsby sites
@@ -105,7 +103,11 @@ switch (values.help ? "help" : command) {
   case "bench": {
     if (!options.goatly && options.reuseBaseline) throw new Error("--reuse-baseline needs --goatly")
     const chosen = sites(args)
-    for (const site of chosen) for (const target of targetsOf(options)) await prepare(site, target)
+    for (const site of chosen) {
+      for (const target of targetsOf(options)) await prepare(site, target)
+      // a snapshot that is not in the repository is recorded on first use
+      if (!fs.existsSync(path.join(snapshotDir(site.id), "index.json"))) await record(site)
+    }
     const names = chosen.map((site) => site.id)
     if (!measureOffline(names)) {
       console.warn(
@@ -125,7 +127,7 @@ switch (values.help ? "help" : command) {
   case "develop": {
     let failed = false
     for (const site of sites(args)) {
-      const proxy = await startProxy(site.id, "replay")
+      const proxy = await startProxy(site.id, "replay", mirrors(site))
       for (const target of targetsOf(options)) {
         const cwd = path.join(await prepare(site, target), site.dir)
         const log = path.join(siteWork(site), `${target}.log`)
@@ -152,24 +154,7 @@ switch (values.help ? "help" : command) {
   case "record": {
     const [site] = loadSites(args.slice(0, 1))
     if (args.length !== 1 || !site) throw new Error("record takes one site")
-    const cwd = path.join(await prepare(site, "gatsby"), site.dir)
-    const proxy = await startProxy(site.id, "record")
-    for (const cache of [".cache", "public"])
-      fs.rmSync(path.join(cwd, cache), { recursive: true, force: true })
-    const log = path.join(siteWork(site), "record.log")
-    const { exit } = await run(site.build, { cwd, env: siteEnv(site, proxy), log })
-    await proxy.close()
-    if (exit !== 0) throw new Error(`the build failed, see ${log}`)
-    const unreachable = proxy.blocked.size
-      ? `; not reachable: ${[...proxy.blocked].join(", ")}`
-      : ""
-    console.log(`recorded snapshots/${site.id}${unreachable}`)
-    // what the manifest says about the baseline
-    const output = path.join(cwd, "public")
-    const { pages } = fingerprint(output, []).output
-    if (pages !== site.pages) console.log(`the build has ${pages} pages: "pages" is ${site.pages}`)
-    const missing = missingRoutes(site, output)
-    if (missing.length) console.log(`the build has no page for the routes ${missing.join(", ")}`)
+    await record(site)
     break
   }
 

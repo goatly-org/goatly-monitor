@@ -44,6 +44,7 @@ const REQUIRED: Record<string, Shape> = {
 const OPTIONAL: Record<string, Shape> = {
   env: "object",
   caches: "string[]",
+  clones: "object",
   remote: "string",
   volatile: "string[]",
   hmr: "object",
@@ -69,11 +70,20 @@ export function manifestErrors(id: string, raw: Record<string, unknown>): string
     if (!shape) errors.push(`${id}: unknown key "${key}"`)
     else if (key in OPTIONAL && !is(value, shape)) errors.push(`${id}: "${key}" must be a ${shape}`)
   }
-  const base = raw.base as { branch?: unknown; commit?: unknown } | undefined
-  if (base && !/^[0-9a-f]{40}$/.test(String(base.commit))) {
-    errors.push(`${id}: "base.commit" must be a full commit hash, not a branch or a short hash`)
+  // the commits that pin what is measured: the base, and the repositories that the build clones
+  type Pin = { branch?: unknown; commit?: unknown } | undefined
+  const clones = is(raw.clones, "object") ? (raw.clones as Record<string, Pin>) : {}
+  const pins = { base: raw.base as Pin, ...clones }
+  for (const [key, pin] of Object.entries(pins)) {
+    const name = key === "base" ? "base" : `clones["${key}"]`
+    if (pin && !/^[0-9a-f]{40}$/.test(String(pin.commit))) {
+      errors.push(
+        `${id}: "${name}.commit" must be a full commit hash, not a branch or a short hash`,
+      )
+    }
+    if (pin && typeof pin.branch !== "string")
+      errors.push(`${id}: "${name}.branch" must be a string`)
   }
-  if (base && typeof base.branch !== "string") errors.push(`${id}: "base.branch" must be a string`)
   if (typeof raw.develop === "string" && !raw.develop.includes("{port}")) {
     errors.push(`${id}: "develop" must contain {port}`)
   }

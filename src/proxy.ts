@@ -5,7 +5,12 @@
 // The site's tools reach it through HTTPS_PROXY (Node: NODE_USE_ENV_PROXY). It ends the TLS
 // connection itself, with certificates of its own authority (<work>/ca), which the tools trust
 // through NODE_EXTRA_CA_CERTS and SSL_CERT_FILE.
-import { execFileSync } from "node:child_process"
+//
+// Two kinds of requests are not answered from the snapshot as they are:
+// - A request that contains today's date matches the recording of another day ("<today>").
+// - A repository that the build clones is too large for a snapshot. git gets it from a local
+//   copy at a pinned commit (the manifest's "clones").
+import { execFileSync, spawn } from "node:child_process"
 import { createHash } from "node:crypto"
 import fs from "node:fs"
 import http from "node:http"
@@ -28,8 +33,8 @@ export interface Proxy {
   env: Record<string, string>
   /** hosts that were asked for and are not in the snapshot */
   blocked: Set<string>
-  /** stops the proxy and, when recording, writes the snapshot */
-  close: () => Promise<void>
+  /** stops the proxy and, when recording, writes the snapshot, unless it is to be discarded */
+  close: (discard?: boolean) => Promise<void>
 }
 
 export const snapshotDir = (site: string) => path.join(ROOT, "snapshots", site)
@@ -111,7 +116,72 @@ function withFirstBytes(socket: Duplex, first: Buffer): Duplex {
 
 const sha = (data: Buffer | string) => createHash("sha256").update(data).digest("hex")
 
-export async function startProxy(site: string, mode: "record" | "replay"): Promise<Proxy> {
+/** The request as the snapshot names it: a build asks for "up to today" on any day. */
+function requestKey(method: string, url: URL, body: Buffer): string {
+  const now = new Date()
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60_000)
+  const today = new Set([now.toISOString().slice(0, 10), local.toISOString().slice(0, 10)])
+  let href = url.href
+  for (const date of today) href = href.replaceAll(date, "<today>")
+  return `${method} ${href}${body.length ? ` ${sha(body).slice(0, 16)}` : ""}`
+}
+
+/** Answers git's requests for a repository from the local copy in `repo` (git http-backend). */
+function serveGit(
+  repo: string,
+  route: string,
+  request: http.IncomingMessage,
+  response: http.ServerResponse,
+): void {
+  const [pathname, query = ""] = route.split("?")
+  const backend = spawn("git", ["http-backend"], {
+    env: {
+      ...process.env,
+      GIT_PROJECT_ROOT: path.dirname(repo),
+      GIT_HTTP_EXPORT_ALL: "1",
+      PATH_INFO: `/${path.basename(repo)}${pathname}`,
+      QUERY_STRING: query,
+      REQUEST_METHOD: request.method,
+      CONTENT_TYPE: request.headers["content-type"] ?? "",
+      HTTP_CONTENT_ENCODING: request.headers["content-encoding"] ?? "",
+      GIT_PROTOCOL: String(request.headers["git-protocol"] ?? ""),
+    },
+    stdio: ["pipe", "pipe", "ignore"],
+  })
+  request.pipe(backend.stdin)
+  // the answer is CGI: header lines, an empty line, then the body, which can be a whole pack
+  let head = Buffer.alloc(0)
+  const readHead = (chunk: Buffer) => {
+    head = Buffer.concat([head, chunk])
+    const end = head.indexOf("\r\n\r\n")
+    if (end < 0) return
+    backend.stdout.off("data", readHead)
+    const headers = Object.fromEntries(
+      head
+        .subarray(0, end)
+        .toString()
+        .split("\r\n")
+        .map((line) => line.split(/:\s*(.*)/s).slice(0, 2)),
+    )
+    const { Status: status = "200", ...rest } = headers
+    response.writeHead(Number.parseInt(status), rest)
+    response.write(head.subarray(end + 4))
+    backend.stdout.pipe(response)
+  }
+  backend.stdout.on("data", readHead)
+  backend.on("error", () => response.destroy())
+  backend.on("close", () => response.headersSent || response.writeHead(502).end())
+}
+
+/**
+ * Starts the proxy for a site. `clones` are the repositories that git gets from a local copy:
+ * the directory of each, by URL.
+ */
+export async function startProxy(
+  site: string,
+  mode: "record" | "replay",
+  clones: Record<string, string> = {},
+): Promise<Proxy> {
   const dir = snapshotDir(site)
   const indexFile = path.join(dir, "index.json")
   const index: Record<string, Entry> =
@@ -168,8 +238,10 @@ export async function startProxy(site: string, mode: "record" | "replay"): Promi
   async function handle(request: http.IncomingMessage, response: http.ServerResponse) {
     // inside a tunnel the request has only a path; a plain proxy request has the whole URL
     const url = new URL((targets.get(request.socket) ?? "") + request.url)
+    const clone = Object.keys(clones).find((remote) => url.href.startsWith(`${remote}/`))
+    if (clone) return serveGit(clones[clone]!, url.href.slice(clone.length), request, response)
     const body = await readBody(request)
-    const key = `${request.method} ${url.href}${body.length ? ` ${sha(body).slice(0, 16)}` : ""}`
+    const key = requestKey(request.method!, url, body)
     let entry = index[key]
     if (!entry && mode === "record") {
       try {
@@ -198,6 +270,8 @@ export async function startProxy(site: string, mode: "record" | "replay"): Promi
   // requests that arrive inside a CONNECT tunnel: HTTPS, or plain HTTP from clients that tunnel it
   const inner = http.createServer(onRequest)
   const server = http.createServer(onRequest)
+  // a client may use a connection again after a long step of the build: do not close it first
+  inner.keepAliveTimeout = server.keepAliveTimeout = 30 * 60_000
   const tunnels = new Set<Duplex>()
   server.on("connect", (request, socket: Duplex) => {
     const [host] = request.url!.split(":")
@@ -232,11 +306,11 @@ export async function startProxy(site: string, mode: "record" | "replay"): Promi
       NODE_USE_ENV_PROXY: "1", NODE_EXTRA_CA_CERTS: cert, SSL_CERT_FILE: cert,
       CURL_CA_BUNDLE: cert, GIT_SSL_CAINFO: cert, REQUESTS_CA_BUNDLE: cert,
     },
-    close: async () => {
+    close: async (discard = false) => {
       server.closeAllConnections()
       for (const tunnel of tunnels) tunnel.destroy()
       await new Promise((resolve) => server.close(resolve))
-      if (mode !== "record") return
+      if (mode !== "record" || discard) return
       // a new recording replaces the snapshot: drop the bodies that it no longer uses
       const sorted = Object.fromEntries(Object.entries(index).sort(([a], [b]) => (a < b ? -1 : 1)))
       const used = new Set(Object.values(sorted).map((entry) => entry.body))

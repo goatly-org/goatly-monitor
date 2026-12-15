@@ -1,0 +1,23 @@
+{
+  "name": "eBPF.io",
+  "url": "https://ebpf.io",
+  "repo": "goatly-org/proof_ebpf.io-website",
+  "upstream": "ebpf-io/ebpf.io-website",
+  "base": {
+    "branch": "main",
+    "commit": "2fe81354d57314daaa0d2dc58843b5d9fd20c406"
+  },
+  "node": 22,
+  "dir": ".",
+  "setup": ["cp .env.example .env", "npx npm@11 ci", "npm rebuild sharp lmdb msgpackr-extract"],
+  "relock": "npx npm@11 install --package-lock-only --ignore-scripts",
+  "build": "npm run build",
+  "develop": "npx gatsby develop -p {port}",
+  "routes": ["/", "/what-is-ebpf/", "/blog/"],
+  "pages": 2280,
+  "hmr": {
+    "file": "src/pages/index.jsx",
+    "find": "BPF Internals",
+    "route": "/"
+  }
+}

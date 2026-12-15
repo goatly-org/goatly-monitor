@@ -1,0 +1,27 @@
+{
+  "name": "Helsinki Design System",
+  "url": "https://hds.hel.fi",
+  "repo": "goatly-org/proof_helsinki-design-system",
+  "upstream": "City-of-Helsinki/helsinki-design-system",
+  "base": {
+    "branch": "development",
+    "commit": "077eafbe842ba28062b2032f5a364585ec54adc5"
+  },
+  "node": 24,
+  "dir": "site",
+  "setup": ["pnpm install --frozen-lockfile", "pnpm build:code"],
+  "relock": "pnpm install --lockfile-only",
+  "build": "pnpm exec gatsby build",
+  "develop": "pnpm exec gatsby develop -p {port}",
+  "env": {
+    "BUILD_SINGLE_VERSION": "true",
+    "NODE_OPTIONS": "--max_old_space_size=8192 --disable-warning=DEP0040"
+  },
+  "routes": ["/", "/components/button/", "/foundation/design-tokens/colour/"],
+  "pages": 275,
+  "hmr": {
+    "file": "src/components/layout.js",
+    "find": "Accessibility statement",
+    "route": "/"
+  }
+}

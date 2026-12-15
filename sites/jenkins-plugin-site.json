@@ -1,0 +1,25 @@
+{
+  "name": "Jenkins plugin site",
+  "url": "https://plugins.jenkins.io",
+  "repo": "goatly-org/proof_jenkins-plugin-site",
+  "upstream": "jenkins-infra/plugin-site",
+  "base": {
+    "branch": "main",
+    "commit": "d289b83b24e3278bd9fb11c1dcae6dc2321ab4d1"
+  },
+  "node": 22,
+  "dir": "plugins/plugin-site",
+  "setup": ["yarn install --immutable"],
+  "relock": "yarn install --mode=update-lockfile",
+  "build": "yarn build",
+  "develop": "yarn gatsby develop -p {port}",
+  "routes": ["/", "/git/", "/ui/search/"],
+  "pages": 10930,
+  "hmr": {
+    "file": "src/templates/index.jsx",
+    "find": "Discover the 2300+ community contributed Jenkins plugins",
+    "route": "/"
+  },
+  "remote": "Plugin data from updates.jenkins.io, plugins.jenkins.io and other Jenkins services",
+  "volatile": ["\\b(a|an|\\d+) (second|minute|hour|day|month|year)s? ago\\b"]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "PostHog.com",
+  "url": "https://posthog.com",
+  "repo": "goatly-org/proof_posthog.com",
+  "upstream": "PostHog/posthog.com",
+  "base": { "branch": "master", "commit": "897e8b84da0299cbb443c252e046618c5bd45b9b" },
+  "node": 22,
+  "dir": ".",
+  "setup": ["pnpm install --frozen-lockfile"],
+  "relock": "pnpm install --lockfile-only",
+  "build": "pnpm exec gatsby build",
+  "develop": "pnpm exec gatsby develop -p {port}",
+  "env": { "GATSBY_MINIMAL": "true" },
+  "routes": ["/", "/docs/", "/pricing/"],
+  "pages": 3866,
+  "remote": "Content and metadata from the PostHog, GitHub, Ashby and Algolia APIs",
+  "pending": "A Gatsby 4 site with gatsby-plugin-mdx 3 (MDX 1), which @goatly/mdx does not replace yet"
+}

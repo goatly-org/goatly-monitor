@@ -1,0 +1,205 @@
+// Does `develop` work, and how fast? Starts the development server, waits until a browser shows
+// the first page, then loads the site's sample routes and edits a source file while a page is open.
+import fs from "node:fs"
+import { createRequire } from "node:module"
+import net from "node:net"
+import path from "node:path"
+import type { Browser } from "playwright"
+import { start, stat } from "./measure.ts"
+import type { Develop, Site } from "./types.ts"
+
+const FIRST_PAGE_TIMEOUT = 20 * 60_000
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+function freePort(): Promise<number> {
+  return new Promise((resolve) => {
+    const server = net.createServer().listen(0, "127.0.0.1", () => {
+      const { port } = server.address() as net.AddressInfo
+      server.close(() => resolve(port))
+    })
+  })
+}
+
+/**
+ * The HTTP status of a page, or 0 when the server does not answer. A server may close a
+ * connection that fetch is about to use again, so a request that fails is repeated.
+ */
+async function status(url: string, attempts = 3): Promise<number> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(url)
+      await response.arrayBuffer()
+      return response.status
+    } catch {
+      if (attempt >= attempts) return 0
+      await sleep(300)
+    }
+  }
+}
+
+/** Playwright's Chromium, when it is installed: without it, pages are only fetched. */
+async function launchBrowser(): Promise<Browser | undefined> {
+  try {
+    const { chromium } = createRequire(import.meta.url)("playwright") as typeof import("playwright")
+    return await chromium.launch()
+  } catch {
+    return undefined
+  }
+}
+
+/** Opens a page and waits until React has rendered it. */
+async function render(browser: Browser, url: string): Promise<void> {
+  const page = await browser.newPage()
+  try {
+    await page.goto(url, { waitUntil: "load", timeout: 300_000 })
+    await page.waitForFunction(
+      () => document.getElementById("___gatsby")?.hasChildNodes(),
+      undefined,
+      { timeout: 120_000 },
+    )
+  } finally {
+    await page.close()
+  }
+}
+
+/** Loads a route and returns what broke: uncaught errors, Vite's error overlay, an empty page. */
+async function browse(browser: Browser, url: string): Promise<string[]> {
+  const page = await browser.newPage()
+  const errors = new Set<string>()
+  page.on("pageerror", (error) => errors.add(error.message.split("\n")[0]!.slice(0, 200)))
+  try {
+    await page.goto(url, { waitUntil: "load", timeout: 120_000 })
+    await page.waitForLoadState("networkidle", { timeout: 30_000 }).catch(() => {})
+    const state = await page.evaluate(() => ({
+      empty: !document.getElementById("___gatsby")?.hasChildNodes(),
+      overlay: document.querySelector("vite-error-overlay")?.shadowRoot?.querySelector(".message")
+        ?.textContent,
+    }))
+    if (state.overlay) errors.add(`error overlay: ${state.overlay.split("\n")[0]!.slice(0, 200)}`)
+    if (state.empty) errors.add("the page rendered nothing")
+  } catch (error) {
+    errors.add((error as Error).message.split("\n")[0]!.slice(0, 200))
+  } finally {
+    await page.close()
+  }
+  return [...errors]
+}
+
+/**
+ * Edits the source file three times, a second apart, while a page is open, and times how long the
+ * page takes to show each edit: a marker that is put after `find`, where the page renders it as
+ * text.
+ */
+async function hotUpdate(
+  browser: Browser,
+  origin: string,
+  cwd: string,
+  hmr: NonNullable<Site["hmr"]>,
+) {
+  const file = path.join(cwd, hmr.file)
+  const source = fs.readFileSync(file, "utf8")
+  if (!source.includes(hmr.find)) throw new Error(`"${hmr.find}" is not in ${hmr.file}`)
+  const page = await browser.newPage()
+  try {
+    await page.goto(origin + hmr.route, { waitUntil: "load", timeout: 120_000 })
+    await page.waitForLoadState("networkidle", { timeout: 30_000 }).catch(() => {})
+    const times: number[] = []
+    for (let edit = 1; edit <= 3; edit++) {
+      const marker = `monitor-edit-${edit}`
+      await sleep(1000) // file watchers drop a change that follows another within milliseconds
+      const started = performance.now()
+      fs.writeFileSync(file, source.replace(hmr.find, `${hmr.find} ${marker}`))
+      await page
+        .waitForFunction((text) => document.body.innerText.includes(text), marker, {
+          polling: "raf",
+          timeout: 60_000,
+        })
+        .catch(() => {
+          throw new Error(`the page did not show an edit of ${hmr.file} within 60 seconds`)
+        })
+      times.push(Math.round(performance.now() - started))
+    }
+    return stat(times)
+  } finally {
+    fs.writeFileSync(file, source)
+    await page.close()
+  }
+}
+
+export async function checkDevelop(
+  site: Site,
+  cwd: string,
+  env: NodeJS.ProcessEnv,
+  log: string,
+  runs: number,
+): Promise<Develop> {
+  const result: Develop = { ok: false, firstPageSeconds: null, routes: [], hmrMs: null }
+  const browser = await launchBrowser()
+  const seconds: number[] = []
+  let hmrError: string | undefined
+  try {
+    for (let run = 0; run < runs; run++) {
+      fs.rmSync(path.join(cwd, ".cache"), { recursive: true, force: true })
+      const origin = `http://localhost:${await freePort()}`
+      const started = performance.now()
+      const server = start(site.develop.replace("{port}", new URL(origin).port), { cwd, env, log })
+      let exited = false
+      void server.done.then(() => (exited = true))
+      try {
+        const first = origin + site.routes[0]
+        while ((await status(first, 1)) !== 200) {
+          if (exited)
+            throw new Error(lastError(server.output()) ?? "develop stopped before it served a page")
+          if (performance.now() - started > FIRST_PAGE_TIMEOUT)
+            throw new Error("no page after 20 minutes")
+          await sleep(200)
+        }
+        // a developer waits until the page is on the screen, not until the server answers
+        if (browser) await render(browser, first).catch(() => {})
+        seconds.push(Number(((performance.now() - started) / 1000).toFixed(2)))
+        if (run > 0) continue // later runs only repeat the start-up time
+
+        for (const route of site.routes) {
+          const requested = performance.now()
+          const code = await status(origin + route)
+          const took = Number(((performance.now() - requested) / 1000).toFixed(2))
+          const errors = browser && code === 200 ? await browse(browser, origin + route) : []
+          result.routes.push({ path: route, status: code, seconds: took, errors })
+        }
+        if (browser && site.hmr) {
+          try {
+            result.hmrMs = await hotUpdate(browser, origin, cwd, site.hmr)
+          } catch (error) {
+            hmrError = (error as Error).message.split("\n")[0]!.slice(0, 200)
+          }
+        }
+      } finally {
+        await server.stop()
+      }
+    }
+    result.firstPageSeconds = stat(seconds)
+    const broken = result.routes.find((route) => route.status !== 200 || route.errors.length)
+    result.ok = !broken && !hmrError
+    if (broken) {
+      result.error = `${broken.path}: ${broken.errors[0] ?? `status ${broken.status}`}`
+    } else if (hmrError) {
+      result.error = hmrError
+    } else if (!browser) {
+      result.error = "pages were fetched, not opened: Playwright is not installed"
+    }
+  } catch (error) {
+    result.error = (error as Error).message
+  } finally {
+    await browser?.close()
+  }
+  return result
+}
+
+/** The last error line of a tool's output. */
+function lastError(output: string): string | undefined {
+  return output
+    .split("\n")
+    .findLast((line) => /^\s*(error\b|Error:)/i.test(line))
+    ?.trim()
+    .slice(0, 200)
+}

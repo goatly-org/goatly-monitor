@@ -1,0 +1,27 @@
+{
+  "name": "CMS Design System",
+  "url": "https://design.cms.gov",
+  "repo": "goatly-org/proof_cmsgov-design-system",
+  "upstream": "CMSgov/design-system",
+  "base": {
+    "branch": "main",
+    "commit": "f37d01d8af730977c02d8076225433b7edfa4a18"
+  },
+  "node": 22,
+  "dir": "packages/docs",
+  "setup": [
+    "npm ci",
+    "npm run build:tokens && npm run build:core && npm run build:healthcare && npm run build:medicare && npm run build:cmsgov",
+    "npm run build:storybook:docs"
+  ],
+  "relock": "npm install --package-lock-only --ignore-scripts",
+  "build": "npm run build",
+  "develop": "npx gatsby develop -p {port}",
+  "routes": ["/", "/components/button/", "/foundation/typography/overview/", "/blog/"],
+  "pages": 133,
+  "hmr": {
+    "file": "src/components/layout/DocSiteFooter.tsx",
+    "find": "A federal government website",
+    "route": "/"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "GET https://raw.githubusercontent.com/gatsbyjs/gatsby/master/packages/gatsby/adapters.js": {
+    "status": 200,
+    "headers": {
+      "cache-control": "max-age=300",
+      "content-type": "text/plain; charset=utf-8",
+      "etag": "W/\"5b98e029106f21164751e84fd10c1459e9b3c89ae20d42e05507a89ca863f2d3\""
+    },
+    "body": "6f5cf5081152b6efa1aab010ce8567f9.br"
+  }
+}

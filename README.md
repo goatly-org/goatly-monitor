@@ -1,0 +1,158 @@
+<p align="center">
+  <img src="assets/goatly-icon.svg" alt="" width="72" />
+</p>
+
+# goatly-monitor
+
+What [goatly](https://github.com/goatly-org/goatly) needs, and what it gains, on real Gatsby sites.
+
+Seven open source Gatsby sites are pinned at one commit each. For every goatly version, a
+`goatly-x.y.z` branch of each site holds only the changes that goatly needs to run it. The monitor
+measures that branch next to the Gatsby baseline, on the same machine and without the network, and
+records three things:
+
+- **Adjustments**: the lines a site has to change, split into dependencies, configuration, and
+  sources.
+- **Compatibility**: whether the production build and the development server work, and whether the
+  output is the same as Gatsby's (pages, sitemap, page text).
+- **Performance**: cold and warm build time, peak memory, time to the first page and to a hot
+  update in develop, install size, and JavaScript output.
+
+**[Open the dashboard](https://goatly-org.github.io/goatly-monitor/)** to see the results of every
+version.
+
+## Sites
+
+| Site                                               | Proof repository                                                                           | Pages   |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------- |
+| [freeCodeCamp](https://www.freecodecamp.org/learn) | [proof_freecodecamp](https://github.com/goatly-org/proof_freecodecamp)                     | 19,500  |
+| [Jenkins plugin site](https://plugins.jenkins.io)  | [proof_jenkins-plugin-site](https://github.com/goatly-org/proof_jenkins-plugin-site)       | 10,900  |
+| [PostHog](https://posthog.com)                     | [proof_posthog.com](https://github.com/goatly-org/proof_posthog.com)                       | pending |
+| [eBPF](https://ebpf.io)                            | [proof_ebpf.io-website](https://github.com/goatly-org/proof_ebpf.io-website)               | 2,300   |
+| [TypeScript](https://www.typescriptlang.org)       | [proof_typescript-website](https://github.com/goatly-org/proof_typescript-website)         | 400     |
+| [Helsinki Design System](https://hds.hel.fi)       | [proof_helsinki-design-system](https://github.com/goatly-org/proof_helsinki-design-system) | 300     |
+| [CMS Design System](https://design.cms.gov)        | [proof_cmsgov-design-system](https://github.com/goatly-org/proof_cmsgov-design-system)     | 100     |
+
+## Use
+
+The monitor is TypeScript that Node.js runs as it is (22.21 or later), with no runtime
+dependencies. It needs `git`, `openssl`, Corepack, and the Node.js version of each site's manifest
+(found as the running Node.js, in `NODE<major>_HOME`, in `/opt/node<major>`, or in nvm).
+
+```sh
+pnpm install
+pnpm monitor check                                     # do the goatly branches keep the rules?
+pnpm monitor bench jenkins-plugin-site --goatly 0.4.0  # measure one site, write data/
+pnpm monitor dashboard                                 # build dist/index.html from data/
+```
+
+| Command                            | What it does                                                                 |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| `check [site…] [--goatly x.y.z]`   | Tests the goatly branches against the [branch rules](#branch-rules).         |
+| `bench [site…] --goatly x.y.z`     | Measures Gatsby and goatly and writes `data/<site>/`. `--runs 3` by default. |
+| `develop [site…] [--goatly x.y.z]` | Tries the development server alone and writes no result.                     |
+| `record <site>`                    | Records what a site's build fetches from the network into `snapshots/`.      |
+| `new-version x.y.z [site…]`        | Starts the branches of a new goatly version.                                 |
+| `dashboard`                        | Builds the page from `data/` into `dist/`.                                   |
+| `validate`                         | Checks the manifests and the results.                                        |
+
+The monitor clones, installs, and builds the sites in `../goatly-monitor-work`, a directory next to
+the repository (`GOATLY_MONITOR_WORK` sets another one). It is not inside the repository, because
+a site must not find the monitor's own packages.
+
+## How a measurement works
+
+1. **Prepare** (with network). The monitor clones the proof repository, checks out the baseline
+   (the manifest's base commit) and the goatly branch as two worktrees, and runs the manifest's
+   `setup` commands in each.
+2. **Measure** (without network). The builds run in a network namespace that has only the loopback
+   interface. A proxy in that namespace replays the remote data of the build from
+   `snapshots/<site>/`, so Gatsby and goatly get byte-identical data, and a request with no
+   recording fails and is reported. Where a namespace is not available (macOS), the proxy alone
+   keeps the network out.
+3. **Rounds.** Each round builds every target cold (no `.cache`, no `public`) and then warm (both
+   kept). The targets alternate, so a slow minute on the machine affects both. The result of each
+   number is the median of the rounds, and the range is kept.
+4. **Develop.** The development server starts from an empty cache. The monitor takes the time
+   until Chromium has rendered the first page, then opens the manifest's `routes` and fails a
+   route that returns an error, shows the error overlay, throws, or renders nothing. Then it edits
+   a source file three times and takes the time until the open page shows each edit.
+5. **Parity.** Page count, the sitemap's URL set, and the visible text of 40 pages (home, 404, and
+   38 picked by a hash of the path) are compared with the baseline's.
+
+Peak memory is the highest proportional set size (PSS) of the build's whole process tree, sampled
+once per second. Compare absolute numbers only between results whose `machine` is the same.
+The ratio of Gatsby to goatly inside one result is always from one machine.
+
+## Manifests
+
+A site is one file in `sites/`. [`src/types.ts`](src/types.ts) documents every field.
+
+```jsonc
+{
+  "name": "Jenkins plugin site",
+  "repo": "goatly-org/proof_jenkins-plugin-site", // holds the goatly-x.y.z branches
+  "upstream": "jenkins-infra/plugin-site",
+  "base": { "branch": "main", "commit": "d289b83…" }, // baseline, and start of every branch
+  "node": 22,
+  "dir": "plugins/plugin-site", // the Gatsby site in the repository
+  "setup": ["yarn install --immutable"], // not measured
+  "build": "yarn build",
+  "develop": "yarn gatsby develop -p {port}",
+  "routes": ["/", "/git/", "/ui/search/"], // develop must serve these
+  "pages": 10930, // pages of the baseline
+  "hmr": { "file": "src/templates/index.jsx", "find": "Discover the", "route": "/" }, // an edit
+  "remote": "Plugin data from updates.jenkins.io…", // replayed from snapshots/
+}
+```
+
+To move a base commit, change the manifest, start the goatly branch again from the new commit, and
+measure with a new baseline in the same pull request.
+
+## Results
+
+`data/<site>/gatsby.json` is the baseline and `data/<site>/goatly-x.y.z.json` is one goatly
+version. Both have the same shape ([`Result`](src/types.ts)); a goatly result also has `parity`
+and `adjustments`. The dashboard is built from these files and nothing else.
+
+## Branch rules
+
+`monitor check` and CI test every `goatly-x.y.z` branch:
+
+- It starts from the manifest's base commit and has no merge commits.
+- Each commit is one kind, named in its subject: `dep:`, `config:`, or `source:`.
+- Lockfiles change only in `dep:` commits. They are not counted as adjustments.
+- A file has one kind in all commits that change it.
+- Every goatly package is pinned to the published version `x.y.z`.
+
+The branch holds no stubs and no cached data. Remote data comes from the monitor's snapshot.
+
+## A new goatly version
+
+```sh
+pnpm monitor new-version 0.5.0           # branch goatly-0.5.0 from goatly-0.4.0, bump, relock
+# in ../goatly-monitor-work/<site>/goatly-0.5.0: fix what breaks, remove obsolete workarounds
+pnpm monitor check --goatly 0.5.0
+pnpm monitor bench --goatly 0.5.0
+```
+
+Then push the branches to the proof repositories and open a pull request here with the new files
+in `data/`. The **Measure** workflow does the last two steps on GitHub runners, one site per
+runner, and opens that pull request.
+
+## Repository
+
+```
+sites/        one manifest per site
+data/         results, one file per site and target
+snapshots/    recorded remote data, replayed during builds
+src/          the monitor (cli, bench, proxy, parity, adjustments, dashboard)
+test/         unit tests (node --test)
+```
+
+`pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm fmt:check` run in CI. Pushes to `main` publish
+the dashboard with GitHub Pages (Settings > Pages > Source: GitHub Actions).
+
+## License
+
+[MIT](LICENSE)

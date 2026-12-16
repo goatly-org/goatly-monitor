@@ -5,7 +5,8 @@ name: Measure
 #
 # Each site runs on a runner of its own, where Gatsby and goatly build one after the other: the
 # comparison between the two is fair on any runner, while absolute times differ between runners.
-# Compare versions of goatly only where the "machine" of their results is the same.
+# Each goatly result keeps the Gatsby result of its runner as its "baseline", and the dashboard
+# compares versions of goatly by their share of that baseline.
 
 on:
   workflow_dispatch:

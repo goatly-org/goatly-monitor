@@ -9,17 +9,18 @@ What [goatly](https://github.com/goatly-org/goatly) needs, and what it gains, on
 Seven open source Gatsby sites are pinned at one commit each. For every goatly version, a
 `goatly-x.y.z` branch of each site holds only the changes that goatly needs to run it. The monitor
 measures that branch next to the Gatsby baseline, on the same machine and without the network, and
-records three things:
+records four things:
 
 - **Adjustments**: the lines a site has to change, split into dependencies, configuration, and
   sources.
 - **Compatibility**: whether the production build and the development server work, and whether the
   output is the same as Gatsby's (pages, sitemap, page text).
-- **Performance**: cold and warm build time, peak memory, time to the first page and to a hot
-  update in develop, install size, and JavaScript output.
+- **Performance**: cold and warm build time, the time of each phase of the build, peak memory, time
+  to the first page and to a hot update in develop, install size, and JavaScript output.
+- **Dependencies**: the packages that the site installs, and the known vulnerabilities in them.
 
-**[Open the dashboard](https://goatly-org.github.io/goatly-monitor/)** to see the results of every
-version.
+**[Open the dashboard](https://goatly-org.github.io/goatly-monitor/)**. It starts with how goatly
+develops from version to version, and has one report for each version.
 
 ## Sites
 
@@ -67,7 +68,9 @@ a site must not find the monitor's own packages.
 
 1. **Prepare** (with network). The monitor clones the proof repository, checks out the baseline
    (the manifest's base commit) and the goatly branch as two worktrees, and runs the manifest's
-   `setup` commands in each.
+   `setup` commands in each. Then it counts the packages that the site's `package.json` needs, as
+   they are installed, and asks the npm registry for the advisories that name them (the data of
+   `npm audit`, for npm, Yarn, and pnpm alike).
 2. **Measure** (without network). The builds run in a network namespace that has only the loopback
    interface. A proxy in that namespace replays the remote data of the build from
    `snapshots/<site>/`, so Gatsby and goatly get byte-identical data, and a request with no
@@ -93,8 +96,14 @@ does this first for a site that has no snapshot in the repository. That is the c
 its API data contains community profiles and posts, so its snapshot is not committed.
 
 Peak memory is the highest proportional set size (PSS) of the build's whole process tree, sampled
-once per second. Compare absolute numbers only between results whose `machine` is the same.
-The ratio of Gatsby to goatly inside one result is always from one machine.
+once per second.
+
+Gatsby and goatly name the steps of a build differently, so [`src/phases.ts`](src/phases.ts) sorts
+them into six phases that both have: setup, data, bundles, queries and HTML, image jobs, and the
+time after the build. Phases can overlap, so they do not add up to the build time.
+
+Advisories grow with time. Compare vulnerability counts only between results of the same day, as
+Gatsby and goatly are inside one result.
 
 ## Manifests
 
@@ -124,9 +133,15 @@ measure with a new baseline in the same pull request.
 
 ## Results
 
-`data/<site>/gatsby.json` is the baseline and `data/<site>/goatly-x.y.z.json` is one goatly
-version. Both have the same shape ([`Result`](src/types.ts)); a goatly result also has `parity`
-and `adjustments`. The dashboard is built from these files and nothing else.
+`data/<site>/goatly-x.y.z.json` is one goatly version, and `data/<site>/gatsby.json` is the newest
+baseline. Both have the same shape ([`Result`](src/types.ts)). A goatly result also has `parity`,
+`adjustments`, and `baseline`: the Gatsby result that was measured with it. The dashboard is built
+from these files and nothing else.
+
+Two versions of goatly are not always measured on the same machine, so their times and memory do
+not compare as they are. Gatsby does not change, and each version is measured next to it. The
+dashboard therefore compares versions by their share of the baseline inside the same result.
+Compare absolute numbers only between results whose `machine` is the same.
 
 ## Branch rules
 
@@ -136,7 +151,8 @@ and `adjustments`. The dashboard is built from these files and nothing else.
 - Each commit is one kind, named in its subject: `dep:`, `config:`, or `source:`.
 - Lockfiles change only in `dep:` commits. They are not counted as adjustments.
 - A file has one kind in all commits that change it.
-- Every goatly package is pinned to the published version `x.y.z`.
+- Every goatly package is pinned to the published version `x.y.z`, and no lockfile installs
+  another version of one.
 
 The branch holds no stubs and no cached data. Remote data comes from the monitor's snapshot.
 
@@ -149,6 +165,11 @@ pnpm monitor check --goatly 0.5.0
 pnpm monitor bench --goatly 0.5.0
 ```
 
+`new-version` warns when a lockfile still installs the previous version. npm does this when a
+`package.json` overrides `gatsby`: then move the goatly packages in the lockfile by hand. Yarn 4
+does not resolve a release on its first day, so the `relock` command of a Yarn site approves the
+goatly packages (`YARN_NPM_PREAPPROVED_PACKAGES`).
+
 Then push the branches to the proof repositories and open a pull request here with the new files
 in `data/`. The **Measure** workflow does the last two steps on GitHub runners, one site per
 runner, and opens that pull request (this needs Settings > Actions > General > Allow GitHub Actions
@@ -160,7 +181,7 @@ to create and approve pull requests).
 sites/        one manifest per site
 data/         results, one file per site and target
 snapshots/    recorded remote data, replayed during builds
-src/          the monitor (cli, bench, proxy, parity, adjustments, dashboard)
+src/          the monitor (cli, bench, proxy, parity, adjustments, inventory, phases, dashboard)
 test/         unit tests (node --test)
 ```
 

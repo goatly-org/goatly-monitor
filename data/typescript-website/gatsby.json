@@ -32,194 +32,194 @@
     "cold": {
       "ok": true,
       "seconds": {
-        "median": 227.27,
-        "min": 225.46,
-        "max": 228.99,
-        "runs": [228.99, 227.27, 225.46]
+        "median": 240.43,
+        "min": 238.06,
+        "max": 251.13,
+        "runs": [251.13, 238.06, 240.43]
       },
       "peakMemoryMB": {
-        "median": 5303,
-        "min": 5245,
-        "max": 5309,
-        "runs": [5303, 5245, 5309]
+        "median": 5131,
+        "min": 5073,
+        "max": 5282,
+        "runs": [5073, 5131, 5282]
       },
       "steps": [
         {
           "name": "run queries in workers",
-          "seconds": 153.696
+          "seconds": 159.652
         },
         {
           "name": "createPages",
-          "seconds": 28.091
+          "seconds": 29.116
         },
         {
           "name": "Building HTML renderer",
-          "seconds": 21.648
+          "seconds": 24.668
         },
         {
           "name": "Building production JavaScript and CSS bundles",
-          "seconds": 9.467
-        },
-        {
-          "name": "load plugins",
-          "seconds": 2.753
+          "seconds": 10.903
         },
         {
           "name": "Building static HTML for pages",
-          "seconds": 2.499
+          "seconds": 2.905
         },
         {
-          "name": "source and transform nodes",
-          "seconds": 1.361
+          "name": "load plugins",
+          "seconds": 2.596
         },
         {
           "name": "compile gatsby files",
-          "seconds": 1.358
+          "seconds": 1.525
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 1.415
         },
         {
           "name": "stitching slices",
-          "seconds": 0.673
+          "seconds": 0.76
         },
         {
           "name": "extract queries from components",
-          "seconds": 0.467
+          "seconds": 0.603
         },
         {
           "name": "load gatsby config",
-          "seconds": 0.433
-        },
-        {
-          "name": "building schema",
-          "seconds": 0.242
+          "seconds": 0.479
         },
         {
           "name": "Writing page-data.json and slice-data.json files to public directory",
-          "seconds": 0.234
-        },
-        {
-          "name": "initialize cache",
-          "seconds": 0.227
+          "seconds": 0.338
         },
         {
           "name": "onPreBootstrap",
-          "seconds": 0.188
+          "seconds": 0.253
         },
         {
           "name": "Compiling Gatsby Functions",
-          "seconds": 0.178
+          "seconds": 0.239
         },
         {
-          "name": "onPostBootstrap",
-          "seconds": 0.08
+          "name": "building schema",
+          "seconds": 0.221
+        },
+        {
+          "name": "initialize cache",
+          "seconds": 0.211
         },
         {
           "name": "onPostBuild",
-          "seconds": 0.077
+          "seconds": 0.093
+        },
+        {
+          "name": "onPostBootstrap",
+          "seconds": 0.085
         },
         {
           "name": "createPagesStatefully",
-          "seconds": 0.067
+          "seconds": 0.082
         },
         {
           "name": "copy gatsby files",
-          "seconds": 0.063
+          "seconds": 0.078
+        },
+        {
+          "name": "Execute page configs",
+          "seconds": 0.061
         }
       ]
     },
     "warm": {
       "ok": true,
       "seconds": {
-        "median": 18.47,
-        "min": 16.91,
-        "max": 18.7,
-        "runs": [18.47, 18.7, 16.91]
+        "median": 19.39,
+        "min": 19.3,
+        "max": 20.19,
+        "runs": [19.39, 20.19, 19.3]
       },
       "peakMemoryMB": {
-        "median": 2758,
-        "min": 2719,
-        "max": 2763,
-        "runs": [2719, 2758, 2763]
+        "median": 2772,
+        "min": 2754,
+        "max": 2775,
+        "runs": [2754, 2775, 2772]
       },
       "steps": [
         {
           "name": "load plugins",
-          "seconds": 2.407
+          "seconds": 2.578
         },
         {
           "name": "Building HTML renderer",
-          "seconds": 2.355
+          "seconds": 2.466
         },
         {
           "name": "compile gatsby files",
-          "seconds": 1.723
+          "seconds": 2.208
         },
         {
           "name": "Building production JavaScript and CSS bundles",
-          "seconds": 1.613
+          "seconds": 1.927
         },
         {
           "name": "run queries in workers",
-          "seconds": 1.402
+          "seconds": 1.256
         },
         {
           "name": "stitching slices",
-          "seconds": 0.927
+          "seconds": 0.983
         },
         {
           "name": "extract queries from components",
-          "seconds": 0.595
+          "seconds": 0.59
         },
         {
           "name": "source and transform nodes",
-          "seconds": 0.574
+          "seconds": 0.575
         },
         {
           "name": "load gatsby config",
-          "seconds": 0.42
+          "seconds": 0.436
         },
         {
           "name": "createPages",
-          "seconds": 0.408
+          "seconds": 0.359
         },
         {
           "name": "onPreBootstrap",
-          "seconds": 0.287
+          "seconds": 0.241
         },
         {
           "name": "Compiling Gatsby Functions",
-          "seconds": 0.271
+          "seconds": 0.225
         },
         {
           "name": "building schema",
-          "seconds": 0.209
+          "seconds": 0.173
         },
         {
           "name": "initialize cache",
-          "seconds": 0.18
+          "seconds": 0.168
         },
         {
           "name": "createPagesStatefully",
-          "seconds": 0.115
-        },
-        {
-          "name": "Clean up stale nodes",
-          "seconds": 0.094
-        },
-        {
-          "name": "onPostBootstrap",
-          "seconds": 0.089
-        },
-        {
-          "name": "copy gatsby files",
-          "seconds": 0.082
-        },
-        {
-          "name": "onPostBuild",
-          "seconds": 0.08
+          "seconds": 0.133
         },
         {
           "name": "Execute page configs",
-          "seconds": 0.078
+          "seconds": 0.127
+        },
+        {
+          "name": "onPostBootstrap",
+          "seconds": 0.108
+        },
+        {
+          "name": "Clean up stale nodes",
+          "seconds": 0.077
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.061
         }
       ]
     }
@@ -227,16 +227,16 @@
   "develop": {
     "ok": true,
     "firstPageSeconds": {
-      "median": 69.51,
-      "min": 68.33,
-      "max": 113.04,
-      "runs": [113.04, 68.33, 69.51]
+      "median": 69.95,
+      "min": 68.34,
+      "max": 73.95,
+      "runs": [69.95, 68.34, 73.95]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.05,
+        "seconds": 0.02,
         "errors": []
       },
       {
@@ -254,15 +254,15 @@
       {
         "path": "/download/",
         "status": 200,
-        "seconds": 0.01,
+        "seconds": 0.02,
         "errors": []
       }
     ],
     "hmrMs": {
-      "median": 888,
-      "min": 823,
-      "max": 3393,
-      "runs": [3393, 888, 823]
+      "median": 782,
+      "min": 753,
+      "max": 3178,
+      "runs": [3178, 782, 753]
     }
   },
   "output": {
@@ -276,21 +276,21 @@
     },
     "sample": {
       "_playground-handbook/twoslash-annotations.html": "7db0174c9868a787",
-      "docs/handbook/2/typeof-types.html": "8dfaefd1a991a606",
-      "docs/handbook/compiler-options-in-msbuild.html": "92f34568b2c9e178",
+      "docs/handbook/2/typeof-types.html": "eeeba312a91ef140",
+      "docs/handbook/compiler-options-in-msbuild.html": "b3c1cd31fe553ad8",
       "docs/handbook/esm-node.html": "e3b0c44298fc1c14",
-      "docs/handbook/integrating-with-build-tools.html": "f2f00559fa3ab996",
-      "docs/handbook/iterators-and-generators.html": "ee2210331437152a",
-      "docs/handbook/jsdoc-supported-types.html": "ff48f62391e2eb35",
-      "docs/handbook/release-notes/typescript-1-6.html": "ffe8cb6e3952c574",
-      "docs/handbook/release-notes/typescript-2-2.html": "50706cf23a971e26",
-      "docs/handbook/release-notes/typescript-3-3.html": "a4387331895fe677",
-      "docs/handbook/release-notes/typescript-3-5.html": "cdf580c4b133459e",
-      "docs/handbook/release-notes/typescript-3-9.html": "90cffbe7b5571785",
-      "docs/handbook/release-notes/typescript-4-0.html": "48700425ac2c2510",
-      "docs/handbook/release-notes/typescript-4-1.html": "78a70da2c0382557",
-      "docs/handbook/release-notes/typescript-5-1.html": "e5733b98fb723f29",
-      "docs/handbook/typescript-in-5-minutes-func.html": "ac744f6941f92ec0",
+      "docs/handbook/integrating-with-build-tools.html": "38926c467e79238f",
+      "docs/handbook/iterators-and-generators.html": "5ecb8f02d0d6bbea",
+      "docs/handbook/jsdoc-supported-types.html": "7f3944dbc66f3bdf",
+      "docs/handbook/release-notes/typescript-1-6.html": "e69de4f2f3be7b43",
+      "docs/handbook/release-notes/typescript-2-2.html": "a47b8c29d7edda33",
+      "docs/handbook/release-notes/typescript-3-3.html": "e942bb9100735c03",
+      "docs/handbook/release-notes/typescript-3-5.html": "a0b0eac787b0b9ae",
+      "docs/handbook/release-notes/typescript-3-9.html": "bf827968cd4722c7",
+      "docs/handbook/release-notes/typescript-4-0.html": "9eceb3e5aa300706",
+      "docs/handbook/release-notes/typescript-4-1.html": "64192c05f6afdfe8",
+      "docs/handbook/release-notes/typescript-5-1.html": "028b61ba1250132b",
+      "docs/handbook/typescript-in-5-minutes-func.html": "a0051e02299bf62f",
       "docs/handbook/writing-declaration-files.html": "e3b0c44298fc1c14",
       "index.html": "be8064dff69b0dfd",
       "play/3-7/types-and-code-flow/recursive-type-references.ts.html": "d9b8def9e46c76b4",

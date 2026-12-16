@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "site": "posthog-com",
+  "target": "goatly-0.4.0",
+  "version": "0.4.0",
+  "commit": "fd346646be7b0a8d4707b96fc86c4ebb5e65d5f9",
+  "base": "897e8b84da0299cbb443c252e046618c5bd45b9b",
+  "date": "2026-12-16",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4,
+    "memoryGB": 16,
+    "os": "Ubuntu 24.04.5 LTS",
+    "node": "22.23.5"
+  },
+  "offline": "netns",
+  "blocked": [],
+  "installMB": 2814,
+  "build": {
+    "cold": {
+      "ok": true,
+      "seconds": {
+        "median": 193.05,
+        "min": 188.41,
+        "max": 215.03,
+        "runs": [215.03, 193.05, 188.41]
+      },
+      "peakMemoryMB": {
+        "median": 10454,
+        "min": 10381,
+        "max": 10462,
+        "runs": [10462, 10454, 10381]
+      },
+      "steps": [
+        {
+          "name": "run page queries and build static HTML",
+          "seconds": 107.544
+        },
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 51.641
+        },
+        {
+          "name": "createPages",
+          "seconds": 41.203
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 13.145
+        },
+        {
+          "name": "onPostBuild",
+          "seconds": 4.556
+        },
+        {
+          "name": "run static queries",
+          "seconds": 3.92
+        },
+        {
+          "name": "load plugins",
+          "seconds": 1.143
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 0.94
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.781
+        }
+      ]
+    },
+    "warm": {
+      "ok": true,
+      "seconds": {
+        "median": 77.17,
+        "min": 73.48,
+        "max": 77.29,
+        "runs": [77.17, 77.29, 73.48]
+      },
+      "peakMemoryMB": {
+        "median": 9401,
+        "min": 9315,
+        "max": 9491,
+        "runs": [9491, 9401, 9315]
+      },
+      "steps": [
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 50.174
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 9.347
+        },
+        {
+          "name": "run static queries",
+          "seconds": 4.223
+        },
+        {
+          "name": "onPostBuild",
+          "seconds": 3.608
+        },
+        {
+          "name": "createPages",
+          "seconds": 3.227
+        },
+        {
+          "name": "load plugins",
+          "seconds": 1.427
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 0.993
+        }
+      ]
+    }
+  },
+  "develop": {
+    "ok": false,
+    "firstPageSeconds": {
+      "median": 104.64,
+      "min": 103.69,
+      "max": 105.68,
+      "runs": [104.64, 105.68, 103.69]
+    },
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "seconds": 0.09,
+        "errors": [
+          "error overlay: Server rendering of \"/\" failed"
+        ]
+      },
+      {
+        "path": "/docs/",
+        "status": 200,
+        "seconds": 0.68,
+        "errors": []
+      },
+      {
+        "path": "/pricing/",
+        "status": 200,
+        "seconds": 1.08,
+        "errors": []
+      },
+      {
+        "path": "/blog/",
+        "status": 200,
+        "seconds": 0.91,
+        "errors": []
+      },
+      {
+        "path": "/handbook/",
+        "status": 200,
+        "seconds": 0.68,
+        "errors": []
+      }
+    ],
+    "hmrMs": null,
+    "error": "/: error overlay: Server rendering of \"/\" failed; the page did not show an edit of src/pages/baa.tsx within 60 seconds"
+  },
+  "output": {
+    "pages": 3866,
+    "htmlFiles": 3866,
+    "sizeMB": 2177,
+    "jsMB": 93.3,
+    "sitemap": {
+      "urls": 3860,
+      "hash": "1990ada9d22aa802"
+    },
+    "sample": {
+      "404.html": "a1db3c265095165a",
+      "blog/notebooks-executable-cells/index.html": "7a721899285ece75",
+      "blog/null-handling-hogql/index.html": "30a8254724cd6a9e",
+      "blog/startup-job-titles/index.html": "62ea9934ae1c3aac",
+      "blog/why-we-killed-our-ai-product-assistant/index.html": "21e9dc8add36e882",
+      "docs/ai-observability/traces/index.html": "9a75925ade5072d2",
+      "docs/business-knowledge/build-a-support-agent/index.html": "8ec987264af17215",
+      "docs/data-pipelines/destinations/meta-ads/index.html": "a66b3354e7208264",
+      "docs/data-pipelines/sources/aftership/index.html": "73adff2790c2b69f",
+      "docs/data-pipelines/sources/assemblyai/index.html": "6f1f2c1ac6fdb814",
+      "docs/data-pipelines/sources/chameleon/index.html": "2542a863fcc8cc1a",
+      "docs/data-pipelines/sources/dynamodb/index.html": "83d1d3143a67b41a",
+      "docs/data-pipelines/sources/picqer/index.html": "4a6f98e1ef6f24e6",
+      "docs/data-pipelines/sources/polymarket/index.html": "a9b4f34b0f8cecce",
+      "docs/data-pipelines/sources/power-bi-admin/index.html": "3099fb1bd684c327",
+      "docs/data-pipelines/sources/signoz/index.html": "72c8218556296e9e",
+      "docs/data-pipelines/sources/slash/index.html": "ade944a597d404b4",
+      "docs/data-pipelines/sources/tmdb/index.html": "589991b491383cbb",
+      "docs/distributed-tracing/basics/index.html": "410a3adf514d60a0",
+      "docs/feature-flags/installation/remix/index.html": "ca7d879ffe31d2e2",
+      "docs/logs/installation/winston/index.html": "a5c165339d31c919",
+      "docs/privacy/soc2/index.html": "21001c45432eac97",
+      "docs/product-analytics/installation/react-router/index.html": "6051fd137449972e",
+      "docs/web-analytics/installation/ai-wizard/index.html": "de846b99233c5d19",
+      "docs/workflows/automations/slack-sms-webhooks/index.html": "d6ef8d046184b5f3",
+      "docs/workflows/email/library/index.html": "f39220b613ccf1d9",
+      "docs/workflows/email/liquid/index.html": "72bdd61bfeb93caf",
+      "handbook/company/goal-setting/index.html": "5e6c72f987ad76ba",
+      "handbook/company/grown-ups/index.html": "8ac362ce3118a320",
+      "handbook/wizard-and-docs/index.html": "37273322170b4354",
+      "hogpedia/mr-blobby/index.html": "b41420d7edbdd166",
+      "index.html": "9c9fb0cf59a218e4",
+      "learn/feature-flags/pocket-guide/index.html": "0a40c76cd58b4c37",
+      "learn/session-replay/pocket-guide/finding-replays/index.html": "359928c28781fffb",
+      "learn/warehouse/pocket-guide/acquisition-channels-retention/index.html": "680b9cac0cb3a474",
+      "learn/warehouse/pocket-guide/onboarding-conversion/index.html": "aaa43277fe72b835",
+      "newsletter/how-to-uncover-your-users-real-problems/index.html": "32667a429afc7911",
+      "newsletter/open-source-benefits/index.html": "72e2e7d322d51106",
+      "newsletter/wtf-is-activation/index.html": "f3456fb6fa9eed71",
+      "tutorials/github-star-tracker/index.html": "f13b68e7abe96c88"
+    }
+  },
+  "parity": {
+    "pages": {
+      "gatsby": 3866,
+      "goatly": 3866
+    },
+    "sitemap": {
+      "equal": true,
+      "missing": 0,
+      "extra": 0,
+      "examples": []
+    },
+    "html": {
+      "sampled": 40,
+      "equal": 35,
+      "different": [
+        {
+          "path": "docs/workflows/email/liquid/index.html",
+          "gatsby": "… with straight single quotes. expected \"\\|\" before filter A property starts with $ . Use person.properties['$email'] . A",
+          "goatly": "… with straight single quotes. expected \"|\" before filter A property starts with $ . Use person.properties['$email'] . A "
+        },
+        {
+          "path": "learn/session-replay/pocket-guide/finding-replays/index.html",
+          "gatsby": "…ompts and MCP Live playground Copy page Chapter 05 Finding the replay you need A month of recording gives you thousands ",
+          "goatly": "…ompts and MCP Live playground Copy page More than 100 unique persons View recordings 2 A ana@example.com 1 wWratLxRfKGsX"
+        },
+        {
+          "path": "learn/warehouse/pocket-guide/acquisition-channels-retention/index.html",
+          "gatsby": "…e we shipped move revenue? Copy page Chapter 07 Which channels bring customers who stick? The cheapest channel for signu",
+          "goatly": "…e we shipped move revenue? Copy page Channel Customers Retained revenue CAC Organic search 340 $112,000 $38 Content / SE"
+        },
+        {
+          "path": "learn/warehouse/pocket-guide/onboarding-conversion/index.html",
+          "gatsby": "…ture we shipped move revenue? Copy page Chapter 02 Which onboarding steps turn trials into paying customers? Every onboa",
+          "goatly": "…ture we shipped move revenue? Copy page Onboarding step Payers who did it Non-payers who did it Share who paid created_s"
+        },
+        {
+          "path": "newsletter/wtf-is-activation/index.html",
+          "gatsby": "…be We'll share your email with Substack What about my benchmarks bro? Lenny's activation post also has some nice benchma",
+          "goatly": "…be We'll share your email with Substack Footnotes What about my benchmarks bro? Lenny's activation post also has some ni"
+        }
+      ]
+    }
+  },
+  "adjustments": {
+    "commits": [
+      {
+        "sha": "69f929c429d94cf794b1c688f9bd95b4d7acb709",
+        "kind": "dep",
+        "subject": "install goatly 0.4.0 as gatsby and @goatly/mdx as gatsby-plugin-mdx",
+        "added": 18,
+        "removed": 94
+      },
+      {
+        "sha": "f4c36c94f9b4dadc6445139faa7b6458e01fee0a",
+        "kind": "source",
+        "subject": "make content files compile as MDX 3",
+        "added": 544,
+        "removed": 547
+      },
+      {
+        "sha": "c6b68b05a7808adf2bf2901612aabe4832a52dab",
+        "kind": "dep",
+        "subject": "add remark-gfm 4 and @mdx-js/mdx 3 for the MDX 3 port",
+        "added": 2,
+        "removed": 0
+      },
+      {
+        "sha": "c9835e7d3be594419fda18a4594b2250e894c16d",
+        "kind": "config",
+        "subject": "compile MDX 1 content as MDX 3 and set up Vite for goatly",
+        "added": 325,
+        "removed": 3
+      },
+      {
+        "sha": "1937d1def36962b5d34c8272ab9705b1b630c8f3",
+        "kind": "source",
+        "subject": "use the Gatsby 5 sort and group syntax in GraphQL queries",
+        "added": 64,
+        "removed": 81
+      },
+      {
+        "sha": "25a2a7b01d08baea02e0462d9836b66786d605de",
+        "kind": "source",
+        "subject": "keep SDK references and cloned posthog docs out of MDX 3 errors",
+        "added": 122,
+        "removed": 22
+      },
+      {
+        "sha": "2f5ce1447250a382a08acd7ff75ac7c07cecf017",
+        "kind": "source",
+        "subject": "add the gatsby-plugin-mdx 3 fields and image types that goatly lacks",
+        "added": 173,
+        "removed": 107
+      },
+      {
+        "sha": "93e50b803acd22bc11f402078a553d01291f34b7",
+        "kind": "source",
+        "subject": "port the remark plugins to the MDX 3 syntax tree",
+        "added": 32,
+        "removed": 70
+      },
+      {
+        "sha": "954b2a5d914af661a7b696d184da953738d12455",
+        "kind": "source",
+        "subject": "render MDX content as MDX 3 components instead of MDXRenderer",
+        "added": 186,
+        "removed": 128
+      },
+      {
+        "sha": "fd346646be7b0a8d4707b96fc86c4ebb5e65d5f9",
+        "kind": "source",
+        "subject": "fix code that goatly builds or renders differently",
+        "added": 8,
+        "removed": 32
+      }
+    ],
+    "lines": {
+      "dep": {
+        "added": 20,
+        "removed": 94
+      },
+      "config": {
+        "added": 325,
+        "removed": 3
+      },
+      "source": {
+        "added": 1129,
+        "removed": 987
+      }
+    },
+    "files": {
+      "dep": 5,
+      "config": 4,
+      "source": 344
+    }
+  }
+}

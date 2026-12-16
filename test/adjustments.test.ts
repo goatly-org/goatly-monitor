@@ -4,7 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { test } from "node:test"
-import { commitKind, goatlySpecs, inspect, isLockfile } from "../src/adjustments.ts"
+import { commitKind, goatlySpecs, inspect, isLockfile, lockedVersions } from "../src/adjustments.ts"
 
 /** A repository with a base commit, and one commit per entry: subject → files (null deletes). */
 function repository(commits: [string, Record<string, string | null>][]): {
@@ -124,5 +124,32 @@ test("finds goatly in package.json", () => {
     "npm:@goatly/mdx@0.4.0",
     "^0.4.0",
     "file:../goatly.tgz",
+  ])
+})
+
+test("finds the goatly versions of a lockfile", () => {
+  // npm, with the previous version left at the root
+  assert.deepEqual(
+    lockedVersions(`"resolved": "https://registry.npmjs.org/goatly/-/goatly-0.4.0.tgz",
+      "resolved": "https://registry.npmjs.org/@goatly/mdx/-/mdx-0.5.0.tgz", "gatsby": "npm:goatly@0.5.0"`),
+    ["0.4.0", "0.5.0"],
+  )
+  // Yarn and pnpm; a range, and a package with a similar name, are not installed versions
+  assert.deepEqual(lockedVersions('"gatsby@npm:goatly@0.5.0":\n  resolution: "goatly@npm:0.5.0"'), [
+    "0.5.0",
+  ])
+  assert.deepEqual(
+    lockedVersions(
+      "goatly@0.5.0(react@18.3.1):\n  '@goatly/mdx@0.5.0-rc.1':\n not-goatly@0.1.0 goatly@^0.4.0",
+    ),
+    ["0.5.0", "0.5.0-rc.1"],
+  )
+
+  const { repo, base, git } = repository([
+    ["dep: update goatly", { "package.json": '{"dependencies": {"gatsby": "npm:goatly@0.5.0"}}' }],
+    ["dep: relock", { "package-lock.json": "goatly/-/goatly-0.4.0.tgz goatly/-/goatly-0.5.0.tgz" }],
+  ])
+  assert.deepEqual(inspect(repo, base, git("rev-parse", "HEAD"), "0.5.0").problems, [
+    "package-lock.json installs goatly 0.4.0 too",
   ])
 })

@@ -10,7 +10,7 @@
   "node": 22,
   "dir": "plugins/plugin-site",
   "setup": ["yarn install --immutable"],
-  "relock": "yarn install --mode=update-lockfile",
+  "relock": "YARN_NPM_PREAPPROVED_PACKAGES='goatly,@goatly/*' yarn install --mode=update-lockfile",
   "build": "yarn build",
   "develop": "yarn gatsby develop -p {port}",
   "routes": ["/", "/git/", "/ui/search/"],

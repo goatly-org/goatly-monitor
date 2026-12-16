@@ -33,6 +33,17 @@ export function goatlySpecs(packageJson: string): string[] {
 }
 
 /**
+ * The versions of the goatly packages that a lockfile installs. npm names them as
+ * `goatly/-/goatly-0.4.0.tgz`, Yarn as `goatly@npm:0.4.0`, and pnpm as `goatly@0.4.0`.
+ */
+export function lockedVersions(lockfile: string): string[] {
+  const found = lockfile.matchAll(
+    /(?<![\w-])(?:goatly|@goatly\/[\w-]+)(?:\/-\/[\w-]+-|@npm:|@)(\d+\.\d+\.\d+(?:-[\w.]+)?)/g,
+  )
+  return [...new Set([...found].map((match) => match[1]!.replace(/\.tgz$/, "")))]
+}
+
+/**
  * The adjustments of the branch `tip` against `base`, and the rules that it breaks.
  *
  * Lines are net lines: a workaround that a later commit removes again counts for nothing. Every
@@ -95,8 +106,8 @@ export function inspect(
     files[kind]++
   }
 
-  const specs = git(repo, "ls-tree", "-r", "--name-only", tip)
-    .split("\n")
+  const tree = git(repo, "ls-tree", "-r", "--name-only", tip).split("\n")
+  const specs = tree
     .filter((file) => /(^|\/)package\.json$/.test(file))
     .flatMap((file) => goatlySpecs(git(repo, "show", `${tip}:${file}`)))
   if (specs.length === 0) problems.push("no package.json installs goatly")
@@ -105,6 +116,11 @@ export function inspect(
   )
   for (const spec of new Set(specs)) {
     if (!published.test(spec)) problems.push(`"${spec}" is not the published version ${version}`)
+  }
+  // a relock can leave the previous version in place: then two versions of goatly are installed
+  for (const file of tree.filter(isLockfile)) {
+    const others = lockedVersions(git(repo, "show", `${tip}:${file}`)).filter((v) => v !== version)
+    if (others.length) problems.push(`${file} installs goatly ${others.join(" and ")} too`)
   }
   return { adjustments: { commits, lines, files }, problems }
 }

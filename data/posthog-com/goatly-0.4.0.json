@@ -16,6 +16,18 @@
   "offline": "netns",
   "blocked": [],
   "installMB": 2814,
+  "dependencies": {
+    "direct": 245,
+    "installed": 3433
+  },
+  "vulnerabilities": {
+    "date": "2026-12-16",
+    "critical": 17,
+    "high": 168,
+    "moderate": 131,
+    "low": 38,
+    "packages": 151
+  },
   "build": {
     "cold": {
       "ok": true,
@@ -67,6 +79,14 @@
         {
           "name": "building schema",
           "seconds": 0.781
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.106
+        },
+        {
+          "name": "initialize cache",
+          "seconds": 0.057
         }
       ]
     },
@@ -112,6 +132,18 @@
         {
           "name": "extract queries from components",
           "seconds": 0.993
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.318
+        },
+        {
+          "name": "initialize cache",
+          "seconds": 0.126
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.104
         }
       ]
     }
@@ -347,6 +379,343 @@
       "dep": 5,
       "config": 4,
       "source": 344
+    }
+  },
+  "baseline": {
+    "schema": 1,
+    "site": "posthog-com",
+    "target": "gatsby",
+    "version": "4.25.9",
+    "commit": "897e8b84da0299cbb443c252e046618c5bd45b9b",
+    "base": "897e8b84da0299cbb443c252e046618c5bd45b9b",
+    "date": "2026-12-16",
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cores": 4,
+      "memoryGB": 16,
+      "os": "Ubuntu 24.04.5 LTS",
+      "node": "22.23.5"
+    },
+    "offline": "netns",
+    "blocked": [
+      "app.posthog.com",
+      "us.posthog.com"
+    ],
+    "installMB": 3127,
+    "dependencies": {
+      "direct": 244,
+      "installed": 3803
+    },
+    "vulnerabilities": {
+      "date": "2026-12-16",
+      "critical": 17,
+      "high": 177,
+      "moderate": 135,
+      "low": 39,
+      "packages": 168
+    },
+    "build": {
+      "cold": {
+        "ok": true,
+        "seconds": {
+          "median": 631.14,
+          "min": 606.71,
+          "max": 660.82,
+          "runs": [660.82, 606.71, 631.14]
+        },
+        "peakMemoryMB": {
+          "median": 10027,
+          "min": 9204,
+          "max": 10302,
+          "runs": [9204, 10302, 10027]
+        },
+        "steps": [
+          {
+            "name": "Building production JavaScript and CSS bundles",
+            "seconds": 198.658
+          },
+          {
+            "name": "Building HTML renderer",
+            "seconds": 119.315
+          },
+          {
+            "name": "run queries in workers",
+            "seconds": 100.977
+          },
+          {
+            "name": "Building static HTML for pages",
+            "seconds": 69.69
+          },
+          {
+            "name": "onPostBuild",
+            "seconds": 53.069
+          },
+          {
+            "name": "source and transform nodes",
+            "seconds": 36.979
+          },
+          {
+            "name": "createPages",
+            "seconds": 12.244
+          },
+          {
+            "name": "onPreBootstrap",
+            "seconds": 10.271
+          },
+          {
+            "name": "extract queries from components",
+            "seconds": 7.741
+          },
+          {
+            "name": "compile gatsby files",
+            "seconds": 3.469
+          },
+          {
+            "name": "building schema",
+            "seconds": 2.703
+          },
+          {
+            "name": "Writing page-data.json files to public directory",
+            "seconds": 1.52
+          },
+          {
+            "name": "createPagesStatefully",
+            "seconds": 0.595
+          },
+          {
+            "name": "load plugins",
+            "seconds": 0.572
+          },
+          {
+            "name": "Compiling Gatsby Functions",
+            "seconds": 0.569
+          },
+          {
+            "name": "Execute page configs",
+            "seconds": 0.521
+          },
+          {
+            "name": "write out requires",
+            "seconds": 0.112
+          },
+          {
+            "name": "copy gatsby files",
+            "seconds": 0.111
+          },
+          {
+            "name": "Merge worker state",
+            "seconds": 0.097
+          },
+          {
+            "name": "load gatsby config",
+            "seconds": 0.078
+          },
+          {
+            "name": "onPostBootstrap",
+            "seconds": 0.073
+          },
+          {
+            "name": "initialize cache",
+            "seconds": 0.053
+          }
+        ]
+      },
+      "warm": {
+        "ok": true,
+        "seconds": {
+          "median": 264.94,
+          "min": 261.93,
+          "max": 273.29,
+          "runs": [273.29, 264.94, 261.93]
+        },
+        "peakMemoryMB": {
+          "median": 7157,
+          "min": 6979,
+          "max": 7234,
+          "runs": [7157, 7234, 6979]
+        },
+        "steps": [
+          {
+            "name": "Building production JavaScript and CSS bundles",
+            "seconds": 113.701
+          },
+          {
+            "name": "Building HTML renderer",
+            "seconds": 55.129
+          },
+          {
+            "name": "onPostBuild",
+            "seconds": 45.017
+          },
+          {
+            "name": "createPages",
+            "seconds": 12.874
+          },
+          {
+            "name": "source and transform nodes",
+            "seconds": 10.235
+          },
+          {
+            "name": "extract queries from components",
+            "seconds": 6.602
+          },
+          {
+            "name": "compile gatsby files",
+            "seconds": 5.703
+          },
+          {
+            "name": "building schema",
+            "seconds": 1.881
+          },
+          {
+            "name": "Execute page configs",
+            "seconds": 1.246
+          },
+          {
+            "name": "run queries in workers",
+            "seconds": 0.759
+          },
+          {
+            "name": "createPagesStatefully",
+            "seconds": 0.596
+          },
+          {
+            "name": "onPreBootstrap",
+            "seconds": 0.57
+          },
+          {
+            "name": "load plugins",
+            "seconds": 0.473
+          },
+          {
+            "name": "Compiling Gatsby Functions",
+            "seconds": 0.355
+          },
+          {
+            "name": "copy gatsby files",
+            "seconds": 0.138
+          },
+          {
+            "name": "Writing page-data.json files to public directory",
+            "seconds": 0.111
+          },
+          {
+            "name": "write out requires",
+            "seconds": 0.103
+          },
+          {
+            "name": "onPostBootstrap",
+            "seconds": 0.073
+          },
+          {
+            "name": "Cleaning up stale page-data",
+            "seconds": 0.059
+          },
+          {
+            "name": "Checking for changed pages",
+            "seconds": 0.053
+          }
+        ]
+      }
+    },
+    "develop": {
+      "ok": true,
+      "firstPageSeconds": {
+        "median": 704.59,
+        "min": 704.59,
+        "max": 704.59,
+        "runs": [704.59]
+      },
+      "routes": [
+        {
+          "path": "/",
+          "status": 200,
+          "seconds": 34.57,
+          "errors": []
+        },
+        {
+          "path": "/docs/",
+          "status": 200,
+          "seconds": 0.04,
+          "errors": []
+        },
+        {
+          "path": "/pricing/",
+          "status": 200,
+          "seconds": 0.03,
+          "errors": []
+        },
+        {
+          "path": "/blog/",
+          "status": 200,
+          "seconds": 0.03,
+          "errors": []
+        },
+        {
+          "path": "/handbook/",
+          "status": 200,
+          "seconds": 0.02,
+          "errors": []
+        }
+      ],
+      "hmrMs": {
+        "median": 11141,
+        "min": 10572,
+        "max": 11792,
+        "runs": [11792, 10572, 11141]
+      }
+    },
+    "output": {
+      "pages": 3866,
+      "htmlFiles": 3866,
+      "sizeMB": 5733.1,
+      "jsMB": 39.7,
+      "sitemap": {
+        "urls": 3860,
+        "hash": "1990ada9d22aa802"
+      },
+      "sample": {
+        "404.html": "a1db3c265095165a",
+        "blog/notebooks-executable-cells/index.html": "7a721899285ece75",
+        "blog/null-handling-hogql/index.html": "30a8254724cd6a9e",
+        "blog/startup-job-titles/index.html": "62ea9934ae1c3aac",
+        "blog/why-we-killed-our-ai-product-assistant/index.html": "21e9dc8add36e882",
+        "docs/ai-observability/traces/index.html": "9a75925ade5072d2",
+        "docs/business-knowledge/build-a-support-agent/index.html": "8ec987264af17215",
+        "docs/data-pipelines/destinations/meta-ads/index.html": "a66b3354e7208264",
+        "docs/data-pipelines/sources/aftership/index.html": "73adff2790c2b69f",
+        "docs/data-pipelines/sources/assemblyai/index.html": "6f1f2c1ac6fdb814",
+        "docs/data-pipelines/sources/chameleon/index.html": "2542a863fcc8cc1a",
+        "docs/data-pipelines/sources/dynamodb/index.html": "83d1d3143a67b41a",
+        "docs/data-pipelines/sources/picqer/index.html": "4a6f98e1ef6f24e6",
+        "docs/data-pipelines/sources/polymarket/index.html": "a9b4f34b0f8cecce",
+        "docs/data-pipelines/sources/power-bi-admin/index.html": "3099fb1bd684c327",
+        "docs/data-pipelines/sources/signoz/index.html": "72c8218556296e9e",
+        "docs/data-pipelines/sources/slash/index.html": "ade944a597d404b4",
+        "docs/data-pipelines/sources/tmdb/index.html": "589991b491383cbb",
+        "docs/distributed-tracing/basics/index.html": "410a3adf514d60a0",
+        "docs/feature-flags/installation/remix/index.html": "ca7d879ffe31d2e2",
+        "docs/logs/installation/winston/index.html": "a5c165339d31c919",
+        "docs/privacy/soc2/index.html": "21001c45432eac97",
+        "docs/product-analytics/installation/react-router/index.html": "6051fd137449972e",
+        "docs/web-analytics/installation/ai-wizard/index.html": "de846b99233c5d19",
+        "docs/workflows/automations/slack-sms-webhooks/index.html": "d6ef8d046184b5f3",
+        "docs/workflows/email/library/index.html": "f39220b613ccf1d9",
+        "docs/workflows/email/liquid/index.html": "cd4291a9db1076ab",
+        "handbook/company/goal-setting/index.html": "5e6c72f987ad76ba",
+        "handbook/company/grown-ups/index.html": "8ac362ce3118a320",
+        "handbook/wizard-and-docs/index.html": "37273322170b4354",
+        "hogpedia/mr-blobby/index.html": "b41420d7edbdd166",
+        "index.html": "9c9fb0cf59a218e4",
+        "learn/feature-flags/pocket-guide/index.html": "0a40c76cd58b4c37",
+        "learn/session-replay/pocket-guide/finding-replays/index.html": "75332e802c37356a",
+        "learn/warehouse/pocket-guide/acquisition-channels-retention/index.html": "c91f738ae0f9ed32",
+        "learn/warehouse/pocket-guide/onboarding-conversion/index.html": "afbd9eb8ce9b6d0b",
+        "newsletter/how-to-uncover-your-users-real-problems/index.html": "32667a429afc7911",
+        "newsletter/open-source-benefits/index.html": "72e2e7d322d51106",
+        "newsletter/wtf-is-activation/index.html": "acc6d29e18938ff0",
+        "tutorials/github-star-tracker/index.html": "f13b68e7abe96c88"
+      }
     }
   }
 }

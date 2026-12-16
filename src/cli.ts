@@ -11,6 +11,7 @@ import { fetchRepo, goatlyVersions, mirrors, siteWork, targetRef } from "./git.t
 import { newVersion } from "./new-version.ts"
 import { snapshotDir, startProxy } from "./proxy.ts"
 import { ROOT, loadResults, loadSites, workProblem } from "./sites.ts"
+import type { Result } from "./types.ts"
 
 const USAGE = `goatly-monitor: what goatly needs, and what it gains, on real Gatsby sites
 
@@ -181,17 +182,21 @@ then push the branch and open a pull request here with the new files in data/.`)
 
   case "validate": {
     const all = loadSites()
-    const problems = all.flatMap((site) =>
-      loadResults(site.id)
-        .filter(
-          (result) =>
-            result.schema !== 1 || result.site !== site.id || result.base !== site.base.commit,
-        )
-        .map(
-          (result) =>
-            `data/${site.id}/${result.target}.json was not measured on the manifest's base commit`,
-        ),
-    )
+    const problems = all.flatMap((site) => {
+      const stale = (result: Result) =>
+        result.schema !== 1 || result.site !== site.id || result.base !== site.base.commit
+      return loadResults(site.id).flatMap((result) => {
+        const { baseline } = result
+        const file = `data/${site.id}/${result.target}.json`
+        return [
+          stale(result) && `${file} was not measured on the manifest's base commit`,
+          !result.dependencies && `${file} does not count the dependencies`,
+          result.target !== "gatsby" &&
+            (baseline?.target !== "gatsby" || stale(baseline)) &&
+            `${file} has no Gatsby baseline of the manifest's base commit`,
+        ].filter((problem) => typeof problem === "string")
+      })
+    })
     for (const problem of problems) console.error(problem)
     console.log(
       `${all.length} manifests, ${all.reduce((n, site) => n + loadResults(site.id).length, 0)} results`,

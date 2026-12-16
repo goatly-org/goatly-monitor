@@ -16,6 +16,18 @@
   "offline": "netns",
   "blocked": [],
   "installMB": 1107,
+  "dependencies": {
+    "direct": 91,
+    "installed": 1894
+  },
+  "vulnerabilities": {
+    "date": "2026-12-16",
+    "critical": 0,
+    "high": 16,
+    "moderate": 19,
+    "low": 6,
+    "packages": 32
+  },
   "build": {
     "cold": {
       "ok": true,
@@ -79,6 +91,66 @@
         {
           "name": "createPages",
           "seconds": 3.376
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 2.902
+        },
+        {
+          "name": "Writing page-data.json and slice-data.json files to public directory",
+          "seconds": 2.372
+        },
+        {
+          "name": "Fetching 'https://updates.jenkins.io/plugin-versions.json'",
+          "seconds": 2.224
+        },
+        {
+          "name": "load plugins",
+          "seconds": 1.287
+        },
+        {
+          "name": "compile gatsby files",
+          "seconds": 1.077
+        },
+        {
+          "name": "fetch plugin health score",
+          "seconds": 1.033
+        },
+        {
+          "name": "Fetching 'https://stats.jenkins.io/jenkins-stats/svg/202512-plugins.csv'",
+          "seconds": 0.913
+        },
+        {
+          "name": "onPostBuild",
+          "seconds": 0.759
+        },
+        {
+          "name": "Fetching 'https://stats.jenkins.io/jenkins-stats/svg/202510-plugins.csv'",
+          "seconds": 0.515
+        },
+        {
+          "name": "onPreBootstrap",
+          "seconds": 0.187
+        },
+        {
+          "name": "Compiling Gatsby Functions",
+          "seconds": 0.147
+        },
+        {
+          "name": "initialize cache",
+          "seconds": 0.102
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.064
+        },
+        {
+          "name": "createPagesStatefully",
+          "seconds": 0.052
+        },
+        {
+          "name": "Execute page configs",
+          "seconds": 0.052
         }
       ]
     },
@@ -144,6 +216,46 @@
         {
           "name": "Fetching 'https://updates.jenkins.io/plugin-versions.json'",
           "seconds": 0.951
+        },
+        {
+          "name": "Building production JavaScript and CSS bundles",
+          "seconds": 0.923
+        },
+        {
+          "name": "Building HTML renderer",
+          "seconds": 0.882
+        },
+        {
+          "name": "onPostBuild",
+          "seconds": 0.875
+        },
+        {
+          "name": "Clean up stale nodes",
+          "seconds": 0.732
+        },
+        {
+          "name": "fetch plugin health score",
+          "seconds": 0.54
+        },
+        {
+          "name": "onPreBootstrap",
+          "seconds": 0.205
+        },
+        {
+          "name": "Compiling Gatsby Functions",
+          "seconds": 0.159
+        },
+        {
+          "name": "Cleaning up stale page-data",
+          "seconds": 0.11
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.077
+        },
+        {
+          "name": "createPagesStatefully",
+          "seconds": 0.051
         }
       ]
     }

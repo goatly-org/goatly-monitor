@@ -10,11 +10,13 @@ import path from "node:path"
 import { inspect } from "./adjustments.ts"
 import { checkDevelop, restoreSource } from "./develop.ts"
 import { checkout, fetchRepo, mirrors, siteWork } from "./git.ts"
+import { audit, dependencies } from "./inventory.ts"
 import { machine, run, stat, type Run } from "./measure.ts"
 import { compare, compareStored, fingerprint, type Fingerprint } from "./parity.ts"
+import { phaseOf } from "./phases.ts"
 import { startProxy, type Proxy } from "./proxy.ts"
 import { WORK, loadResult, nodeBin, writeResult } from "./sites.ts"
-import type { Build, Result, Site } from "./types.ts"
+import type { Build, Result, Site, Vulnerabilities } from "./types.ts"
 
 export interface Options {
   /** the goatly version to measure next to the baseline; none measures the baseline alone */
@@ -64,24 +66,50 @@ export function siteEnv(site: Site, proxy?: Proxy): NodeJS.ProcessEnv {
 
 const logFile = (site: Site, target: string) => path.join(siteWork(site), `${target}.log`)
 
-/** Checks the target out and runs the manifest's setup commands, once per commit. */
+const auditFile = (site: Site, target: string) => path.join(siteWork(site), `${target}.audit.json`)
+
+/** The vulnerabilities that `prepare` counted for this commit, if it did. */
+function countedVulnerabilities(site: Site, target: string, commit: string) {
+  try {
+    const stored = JSON.parse(fs.readFileSync(auditFile(site, target), "utf8"))
+    return stored.commit === commit ? (stored.vulnerabilities as Vulnerabilities) : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Checks the target out and runs the manifest's setup commands, once per commit. Then asks for
+ * the known vulnerabilities of what is installed, once per day: the builds run without the
+ * network, so this is the place for it.
+ */
 export async function prepare(site: Site, target: string): Promise<string> {
   const repo = fetchRepo(site)
   const { dir, commit } = checkout(site, repo, target)
   mirrors(site) // fetched now, for the builds that run without the network
   const marker = path.join(siteWork(site), `${target}.setup`)
   const state = JSON.stringify([commit, site.setup])
-  if (fs.existsSync(marker) && fs.readFileSync(marker, "utf8") === state) return dir
-  for (const command of site.setup) {
-    console.log(`${site.id} ${target}: ${command}`)
-    const { exit } = await run(command, {
-      cwd: dir,
-      env: siteEnv(site),
-      log: logFile(site, target),
-    })
-    if (exit !== 0) throw new Error(`"${command}" failed, see ${logFile(site, target)}`)
+  if (!fs.existsSync(marker) || fs.readFileSync(marker, "utf8") !== state) {
+    for (const command of site.setup) {
+      console.log(`${site.id} ${target}: ${command}`)
+      const { exit } = await run(command, {
+        cwd: dir,
+        env: siteEnv(site),
+        log: logFile(site, target),
+      })
+      if (exit !== 0) throw new Error(`"${command}" failed, see ${logFile(site, target)}`)
+    }
+    fs.writeFileSync(marker, state)
   }
-  fs.writeFileSync(marker, state)
+  const today = new Date().toISOString().slice(0, 10)
+  if (countedVulnerabilities(site, target, commit)?.date !== today) {
+    try {
+      const vulnerabilities = await audit(dependencies(path.join(dir, site.dir)).packages)
+      fs.writeFileSync(auditFile(site, target), JSON.stringify({ commit, vulnerabilities }))
+    } catch (error) {
+      console.warn(`${site.id} ${target}: no count of vulnerabilities: ${(error as Error).message}`)
+    }
+  }
   return dir
 }
 
@@ -92,7 +120,11 @@ function summarize(runs: Run[]): Build {
     ok: runs.every((r) => r.exit === 0),
     seconds,
     peakMemoryMB: runs[0]!.peakMemoryMB === null ? null : stat(runs.map((r) => r.peakMemoryMB!)),
-    steps: typical.steps.filter((step) => step.seconds >= 0.5).slice(0, 12),
+    // every step of a phase, and the longest steps of the plugins
+    steps: [
+      ...typical.steps.filter((step) => phaseOf(step.name) && step.seconds >= 0.05),
+      ...typical.steps.filter((step) => !phaseOf(step.name) && step.seconds >= 0.5).slice(0, 8),
+    ].sort((a, b) => b.seconds - a.seconds),
   }
 }
 
@@ -205,6 +237,7 @@ export async function measure(site: Site, options: Options): Promise<Result[]> {
     }
 
     const results: Result[] = []
+    let gatsby: Result | undefined
     for (const target of targets) {
       const { cold, warm } = builds.get(target)!
       const dir = path.join(siteWork(site), target)
@@ -241,13 +274,15 @@ export async function measure(site: Site, options: Options): Promise<Result[]> {
             offline: process.env.GOATLY_MONITOR_OFFLINE === "netns" ? "netns" : "proxy",
             blocked: [...blocked.get(target)!].sort(),
             installMB: installSize(dir),
+            dependencies: counted(dependencies(cwd(target))),
+            vulnerabilities: countedVulnerabilities(site, target, commit),
             build: { cold: summarize(cold), warm: summarize(warm.length ? warm : cold) },
             develop,
             output: print?.output ?? null,
           }
       if (!stored && target !== "gatsby") {
-        const gatsby = prints.get("gatsby")
-        if (print && gatsby) result.parity = compare(gatsby, print)
+        const theirs = prints.get("gatsby")
+        if (print && theirs) result.parity = compare(theirs, print)
         else if (print && baseline?.output) result.parity = compareStored(baseline.output, print)
         result.adjustments = inspect(
           repo,
@@ -256,6 +291,14 @@ export async function measure(site: Site, options: Options): Promise<Result[]> {
           options.goatly!,
         ).adjustments
       }
+      // a goatly result keeps the Gatsby result of its session: the one that it compares with
+      if (target === "gatsby") gatsby = result
+      else if (stored?.baseline)
+        result.baseline = {
+          ...stored.baseline,
+          develop: gatsby?.develop ?? stored.baseline.develop,
+        }
+      else result.baseline = gatsby ?? baseline
       console.log(`${site.id} ${target}: ${writeResult(result)}`)
       results.push(result)
     }
@@ -264,6 +307,11 @@ export async function measure(site: Site, options: Options): Promise<Result[]> {
     await proxy.close()
   }
 }
+
+const counted = ({ direct, packages }: ReturnType<typeof dependencies>) => ({
+  direct,
+  installed: packages.length,
+})
 
 const describe = (r: Run) =>
   `${r.exit === 0 ? "" : `FAILED (exit ${r.exit}) after `}${r.seconds} s, ${r.peakMemoryMB ?? "?"} MB`

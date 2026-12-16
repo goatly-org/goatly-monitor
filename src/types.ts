@@ -112,6 +112,20 @@ export interface Adjustments {
   files: Record<Kind, number>
 }
 
+/**
+ * Known vulnerabilities of a site's dependencies on `date`: the advisories of the GitHub
+ * Advisory Database that name an installed version, by severity.
+ */
+export interface Vulnerabilities {
+  date: string
+  critical: number
+  high: number
+  moderate: number
+  low: number
+  /** installed packages that an advisory names */
+  packages: number
+}
+
 export interface Machine {
   cpu: string
   cores: number
@@ -136,10 +150,20 @@ export interface Result {
   /** hosts that the site asked for and the snapshot does not hold */
   blocked: string[]
   installMB: number
+  /** packages that the site's package.json names, and all that are installed for them */
+  dependencies: { direct: number; installed: number }
+  /** null where the advisory database was not asked */
+  vulnerabilities: Vulnerabilities | null
   build: { cold: Build; warm: Build }
   develop: Develop
   output: Output | null
   /** goatly targets only */
   parity?: Parity
   adjustments?: Adjustments
+  /**
+   * The Gatsby result that this one is compared with: measured next to it on the same machine,
+   * or the stored one with --reuse-baseline. Ratios to it compare versions of goatly that were
+   * measured on different machines.
+   */
+  baseline?: Result
 }

@@ -16,6 +16,18 @@
   "offline": "netns",
   "blocked": [],
   "installMB": 809,
+  "dependencies": {
+    "direct": 70,
+    "installed": 1791
+  },
+  "vulnerabilities": {
+    "date": "2026-12-16",
+    "critical": 0,
+    "high": 43,
+    "moderate": 36,
+    "low": 11,
+    "packages": 55
+  },
   "build": {
     "cold": {
       "ok": true,
@@ -79,6 +91,34 @@
         {
           "name": "createPagesStatefully",
           "seconds": 0.767
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.532
+        },
+        {
+          "name": "onPostBootstrap",
+          "seconds": 0.499
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.278
+        },
+        {
+          "name": "onPostBuild",
+          "seconds": 0.261
+        },
+        {
+          "name": "onPreBootstrap",
+          "seconds": 0.181
+        },
+        {
+          "name": "Compiling Gatsby Functions",
+          "seconds": 0.164
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.064
         }
       ]
     },
@@ -132,6 +172,42 @@
         {
           "name": "load plugins",
           "seconds": 0.581
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.448
+        },
+        {
+          "name": "Clean up stale nodes",
+          "seconds": 0.299
+        },
+        {
+          "name": "onPostBuild",
+          "seconds": 0.257
+        },
+        {
+          "name": "onPostBootstrap",
+          "seconds": 0.204
+        },
+        {
+          "name": "onPreBootstrap",
+          "seconds": 0.175
+        },
+        {
+          "name": "Compiling Gatsby Functions",
+          "seconds": 0.158
+        },
+        {
+          "name": "createPagesStatefully",
+          "seconds": 0.145
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.08
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.053
         }
       ]
     }

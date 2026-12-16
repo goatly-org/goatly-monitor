@@ -19,6 +19,18 @@
     "us.posthog.com"
   ],
   "installMB": 3127,
+  "dependencies": {
+    "direct": 244,
+    "installed": 3803
+  },
+  "vulnerabilities": {
+    "date": "2026-12-16",
+    "critical": 17,
+    "high": 177,
+    "moderate": 135,
+    "low": 39,
+    "packages": 168
+  },
   "build": {
     "cold": {
       "ok": true,
@@ -82,6 +94,46 @@
         {
           "name": "Writing page-data.json files to public directory",
           "seconds": 1.52
+        },
+        {
+          "name": "createPagesStatefully",
+          "seconds": 0.595
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.572
+        },
+        {
+          "name": "Compiling Gatsby Functions",
+          "seconds": 0.569
+        },
+        {
+          "name": "Execute page configs",
+          "seconds": 0.521
+        },
+        {
+          "name": "write out requires",
+          "seconds": 0.112
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.111
+        },
+        {
+          "name": "Merge worker state",
+          "seconds": 0.097
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.078
+        },
+        {
+          "name": "onPostBootstrap",
+          "seconds": 0.073
+        },
+        {
+          "name": "initialize cache",
+          "seconds": 0.053
         }
       ]
     },
@@ -147,6 +199,38 @@
         {
           "name": "onPreBootstrap",
           "seconds": 0.57
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.473
+        },
+        {
+          "name": "Compiling Gatsby Functions",
+          "seconds": 0.355
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.138
+        },
+        {
+          "name": "Writing page-data.json files to public directory",
+          "seconds": 0.111
+        },
+        {
+          "name": "write out requires",
+          "seconds": 0.103
+        },
+        {
+          "name": "onPostBootstrap",
+          "seconds": 0.073
+        },
+        {
+          "name": "Cleaning up stale page-data",
+          "seconds": 0.059
+        },
+        {
+          "name": "Checking for changed pages",
+          "seconds": 0.053
         }
       ]
     }

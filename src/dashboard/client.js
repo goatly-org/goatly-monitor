@@ -1,4 +1,5 @@
-// The page works without this script: it only adds the tooltips of the chart marks.
+// The page works without this script. It adds the tooltips of the chart marks, and it opens the
+// report of a version when a link names a part of it.
 const tip = document.getElementById("tip")
 
 function show(mark, x, y) {
@@ -29,3 +30,15 @@ document.addEventListener("focusin", (event) => {
   show(mark, box.left, box.bottom)
 })
 document.addEventListener("focusout", () => (tip.style.display = "none"))
+
+function reveal() {
+  const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1))
+  if (!target) return
+  const report = target.closest(".report")
+  const tab = report && document.getElementById(`version-${report.id}`)
+  if (tab) tab.checked = true
+  if (target.tagName === "DETAILS") target.open = true
+  target.scrollIntoView()
+}
+addEventListener("hashchange", reveal)
+reveal()

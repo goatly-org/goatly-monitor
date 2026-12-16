@@ -24,6 +24,7 @@ export function result(
     seconds: one(seconds),
     peakMemoryMB: one(memory),
     steps: [
+      { name: "source and transform nodes", seconds: seconds * 0.1 },
       { name: "run page queries", seconds: seconds * 0.6 },
       { name: "build <HTML>", seconds: seconds * 0.2 },
     ],
@@ -40,6 +41,15 @@ export function result(
     offline: "netns",
     blocked: [],
     installMB: goatly ? 900 : 1400,
+    dependencies: { direct: 24, installed: goatly ? 900 : 1800 },
+    vulnerabilities: {
+      date: "2026-12-15",
+      critical: goatly ? 0 : 1,
+      high: goatly ? 4 : 9,
+      moderate: 5,
+      low: 1,
+      packages: goatly ? 8 : 12,
+    },
     build: { cold: build(cold, goatly ? 900 : 2600), warm: build(cold / 4, goatly ? 500 : 1500) },
     develop: {
       ok: true,
@@ -88,12 +98,27 @@ const [first, second] = loadSites() as [Site, Site]
 const pending: Site = { ...first, id: "new-site", name: "New site", pending: "Uses MDX 1 & more" }
 const sites = [...loadSites(), pending]
 
-test("shows the newest goatly version against Gatsby", () => {
+/** A goatly result with the Gatsby result of the same session inside, as `bench` writes it. */
+const session = (site: Site, version: string, gatsby: number, goatly: number, changes = {}) =>
+  result(site, `goatly-${version}`, goatly, {
+    baseline: result(site, "gatsby", gatsby),
+    ...changes,
+  })
+
+/** The report of one version: the part of the page that its tab shows. */
+function report(page: string, version: string): string {
+  const start = page.indexOf(`<div class="report" data-version="${version}"`)
+  assert.notEqual(start, -1, `a report of goatly ${version}`)
+  const end = page.indexOf('<div class="report"', start + 1)
+  return page.slice(start, end === -1 ? page.indexOf("<footer") : end)
+}
+
+test("reports one goatly version against Gatsby", () => {
   const results: Record<string, Result[]> = {
-    [first.id]: [result(first, "gatsby", 120), result(first, "goatly-0.4.0", 40)],
+    [first.id]: [result(first, "gatsby", 120), session(first, "0.4.0", 120, 40)],
     [second.id]: [
       result(second, "gatsby", 100),
-      result(second, "goatly-0.4.0", 104, {
+      session(second, "0.4.0", 100, 104, {
         develop: {
           ok: false,
           firstPageSeconds: null,
@@ -105,44 +130,69 @@ test("shows the newest goatly version against Gatsby", () => {
     ],
   }
   const page = renderDashboard(sites, (site) => results[site] ?? [])
-  assert.match(page, new RegExp(`goatly 0\\.4\\.0 on ${sites.length} real Gatsby sites`))
+  assert.match(page, new RegExp(`goatly on ${sites.length} real Gatsby sites`))
   assert.match(page, /<b>3\.0×<\/b> faster/)
   assert.match(page, /<b>4%<\/b> slower/)
   assert.match(page, /2 of \d+<\/span>\s*<span class="sub">develop works on 1</)
   assert.match(page, /useTranslation is not a function/)
   assert.match(page, /install goatly &#60;as&#62; gatsby/, "text from results is escaped")
   assert.match(page, /build &#60;HTML&#62;/)
+  // 1,800 packages and 16 advisories with Gatsby, 900 and 10 with goatly
+  assert.match(page, /<b>2\.0×<\/b> fewer/)
+  assert.match(page, /<b>1\.6×<\/b> fewer/)
+  assert.match(page, /\|10\|4 high, 5 moderate, 1 low, in 8 packages, on 2026-12-15"/)
+  // the phases of both tools, from the names of their steps
+  assert.match(page, /data-tip="Gatsby 5\.16\.1: Queries and HTML\|72 s\|"/)
+  assert.match(page, /data-tip="goatly 0\.4\.0: Data\|4\.0 s\|"/)
   assert.doesNotMatch(page, /class="trends"/, "no history with one version")
   // sites without a result are listed, with the reason from their manifest
   assert.ok(page.includes(pending.name) && page.includes("Uses MDX 1 &#38; more"))
 })
 
-test("draws each site's history once two versions are measured", () => {
+test("follows each site from version to version", () => {
   const results: Record<string, Result[]> = {
     [first.id]: [
-      result(first, "gatsby", 120),
-      result(first, "goatly-0.4.0", 40),
-      result(first, "goatly-0.5.0", 30),
-      result(first, "goatly-0.10.0", 25),
+      // the newest baseline is from a faster machine than the one of 0.4.0 and 0.5.0
+      result(first, "gatsby", 100),
+      session(first, "0.4.0", 120, 40),
+      session(first, "0.5.0", 120, 30),
+      session(first, "0.10.0", 100, 20),
     ],
-    [second.id]: [result(second, "gatsby", 100), result(second, "goatly-0.4.0", 104)],
+    [second.id]: [result(second, "gatsby", 100), session(second, "0.4.0", 100, 104)],
   }
   const page = renderDashboard(sites, (site) => results[site] ?? [])
-  assert.match(page, /goatly 0\.10\.0 on/, "0.10.0 is newer than 0.5.0")
-  assert.match(page, /<b>4\.8×<\/b> faster/)
-  assert.equal(
-    page.match(/class="trend"/g)?.length,
-    6,
-    "one chart per metric with data, for the site with a history",
+  // one tab and one report for each version, the newest first: 0.10.0 is newer than 0.5.0
+  assert.deepEqual(
+    [...page.matchAll(/class="report" data-version="([^"]+)"/g)].map((match) => match[1]),
+    ["0.10.0", "0.5.0", "0.4.0"],
   )
-  assert.match(page, /data-tip="goatly 0\.5\.0\|30 s\|/)
-  // the site that has no branch for the newest version yet shows no goatly numbers
-  assert.doesNotMatch(page, /\|104 s\|/)
+  assert.match(page, /<input[^>]+name="version"[^>]+value="v0-10-0"[^>]+checked/)
+  assert.match(page, /#versions:has\(> \.choice input\[value="v0-5-0"\]:checked\) > #v0-5-0/)
+  // each version compares with the Gatsby baseline of its own session
+  assert.match(report(page, "0.10.0"), /<b>5\.0×<\/b> faster/)
+  assert.match(report(page, "0.5.0"), /<b>4\.0×<\/b> faster/)
+  assert.match(report(page, "0.4.0"), /<b>4%<\/b> slower/)
+  // the site that has no branch for the newest version shows no goatly numbers there
+  assert.doesNotMatch(report(page, "0.10.0"), /\|104 s\|/)
+
+  const history = page.slice(
+    page.indexOf('<section id="history"'),
+    page.indexOf('<section id="versions"'),
+  )
+  assert.equal(
+    history.match(/class="trend"/g)?.length,
+    2 * 9,
+    "one chart per measure with data and site, also for a site with one version",
+  )
+  // 20 s of 100 s after 30 s of 120 s: a share of Gatsby, so a faster machine does not count
+  assert.match(history, /data-tip="goatly 0\.5\.0\|25% of Gatsby\|30 s, Gatsby 120 s"/)
+  assert.match(history, /data-tip="goatly 0\.10\.0\|20% of Gatsby\|20 s, Gatsby 100 s"/)
+  assert.match(history, /class="delta better"\s*>▼ 20%</)
+  assert.match(history, /data-tip="goatly 0\.10\.0: Queries and HTML\|12 s\|12% of Gatsby/)
 })
 
 test("renders without any result", () => {
-  assert.match(
-    renderDashboard(sites, () => []),
-    /goatly on real Gatsby sites/,
-  )
+  const page = renderDashboard(sites, () => [])
+  assert.match(page, /goatly on real Gatsby sites/)
+  assert.match(page, /No version of goatly is measured yet/)
 })

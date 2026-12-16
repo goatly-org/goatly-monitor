@@ -154,16 +154,16 @@
   "develop": {
     "ok": true,
     "firstPageSeconds": {
-      "median": 543.16,
-      "min": 543.16,
-      "max": 543.16,
-      "runs": [543.16]
+      "median": 704.59,
+      "min": 704.59,
+      "max": 704.59,
+      "runs": [704.59]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 30.23,
+        "seconds": 34.57,
         "errors": []
       },
       {
@@ -181,21 +181,21 @@
       {
         "path": "/blog/",
         "status": 200,
-        "seconds": 0.01,
+        "seconds": 0.03,
         "errors": []
       },
       {
         "path": "/handbook/",
         "status": 200,
-        "seconds": 0.01,
+        "seconds": 0.02,
         "errors": []
       }
     ],
     "hmrMs": {
-      "median": 9669,
-      "min": 9025,
-      "max": 10115,
-      "runs": [10115, 9669, 9025]
+      "median": 11141,
+      "min": 10572,
+      "max": 11792,
+      "runs": [11792, 10572, 11141]
     }
   },
   "output": {

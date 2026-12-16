@@ -119,16 +119,16 @@
   "develop": {
     "ok": false,
     "firstPageSeconds": {
-      "median": 104.64,
-      "min": 103.69,
-      "max": 105.68,
-      "runs": [104.64, 105.68, 103.69]
+      "median": 126.8,
+      "min": 124.11,
+      "max": 129.49,
+      "runs": [129.49, 126.8, 124.11]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.09,
+        "seconds": 0.11,
         "errors": [
           "error overlay: Server rendering of \"/\" failed"
         ]
@@ -136,25 +136,25 @@
       {
         "path": "/docs/",
         "status": 200,
-        "seconds": 0.68,
+        "seconds": 0.73,
         "errors": []
       },
       {
         "path": "/pricing/",
         "status": 200,
-        "seconds": 1.08,
+        "seconds": 1.27,
         "errors": []
       },
       {
         "path": "/blog/",
         "status": 200,
-        "seconds": 0.91,
+        "seconds": 1.06,
         "errors": []
       },
       {
         "path": "/handbook/",
         "status": 200,
-        "seconds": 0.68,
+        "seconds": 0.89,
         "errors": []
       }
     ],

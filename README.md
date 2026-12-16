@@ -82,9 +82,9 @@ a site must not find the monitor's own packages.
    that takes longer than five minutes is measured once. Then it opens the manifest's `routes` and
    fails a route that returns an error, shows the error overlay, throws, or renders nothing. Last,
    it edits a source file three times and takes the time until the open page shows each edit. The
-   browser reaches only the development server. A promise that a page leaves rejected after it
-   asked for another host does not fail the route, but routes that need no other host are the
-   better sample.
+   browser has no other hosts: a request to one gets an empty answer, and a promise that a page
+   then leaves rejected does not fail the route. Routes that need no other host are the better
+   sample.
 5. **Parity.** Page count, the sitemap's URL set, and the visible text of 40 pages (home, 404, and
    38 picked by a hash of the path) are compared with the baseline's.
 

@@ -9,10 +9,7 @@ import { start, stat } from "./measure.ts"
 import type { Develop, Site } from "./types.ts"
 
 const FIRST_PAGE_TIMEOUT = 20 * 60_000
-/**
- * The browser reaches only this machine, so that a page behaves the same with a network and
- * without one: a build is measured without a network, `monitor develop` runs with one.
- */
+/** The browser reaches only this machine: see `openPage`. */
 const LOCAL_ONLY = ["--no-proxy-server", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"]
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -52,9 +49,38 @@ async function launchBrowser(): Promise<Browser | undefined> {
   }
 }
 
+/**
+ * A page of a browser that has no other hosts, so that a site behaves the same with a network
+ * and without one: a build is measured without a network, `monitor develop` runs with one. A
+ * request to another host gets an empty answer. A stylesheet or a script from there then counts
+ * as loaded, which Gatsby needs to apply a hot update of a site that imports such a stylesheet.
+ * What cannot be answered (plain HTTP, a preflight, a WebSocket) fails at once. `asked` tells
+ * whether the page made a request to another host.
+ */
+async function openPage(browser: Browser) {
+  const page = await browser.newPage()
+  let asked = false
+  page.on("request", (request) => {
+    asked ||= /^https?:\/\/(?!localhost[:/])/.test(request.url())
+  })
+  const types: Record<string, string> = { Stylesheet: "text/css", Script: "text/javascript" }
+  const session = await page.context().newCDPSession(page)
+  session.on("Fetch.requestPaused", ({ requestId, resourceType }) => {
+    const headers = [
+      { name: "access-control-allow-origin", value: "*" },
+      { name: "content-type", value: types[resourceType] ?? "text/plain" },
+    ]
+    session
+      .send("Fetch.fulfillRequest", { requestId, responseCode: 200, responseHeaders: headers })
+      .catch(() => {}) // the page is gone
+  })
+  await session.send("Fetch.enable", { patterns: [{ urlPattern: "https://*" }] })
+  return { page, asked: () => asked }
+}
+
 /** Opens a page and waits until React has rendered it. */
 async function render(browser: Browser, url: string): Promise<void> {
-  const page = await browser.newPage()
+  const { page } = await openPage(browser)
   try {
     await page.goto(url, { waitUntil: "load", timeout: 300_000 })
     await page.waitForFunction(
@@ -69,20 +95,15 @@ async function render(browser: Browser, url: string): Promise<void> {
 
 /**
  * Loads a route and returns what broke: uncaught errors, Vite's error overlay, an empty page.
- * The browser cannot reach other hosts. A promise that a page leaves rejected after it asked for
- * one (a fetch, a script that did not load) is not the development server's failure, and neither
- * is an overlay that reports it.
+ * A promise that a page leaves rejected after it asked for another host (a fetch of data that
+ * did not come) is not the development server's failure, and neither is an overlay that reports
+ * it.
  */
 async function browse(browser: Browser, url: string): Promise<string[]> {
-  const page = await browser.newPage()
+  const { page, asked } = await openPage(browser)
   const line = (text: string) => text.split("\n")[0]!.slice(0, 200)
   const errors = new Set<string>()
-  let unreachable = false
   page.on("pageerror", (error) => errors.add(line(error.message)))
-  page.on("requestfailed", (request) => {
-    if (/^https?:/.test(request.url()) && new URL(request.url()).origin !== new URL(url).origin)
-      unreachable = true
-  })
   await page.addInitScript(() => {
     const rejections: string[] = ((window as { rejections?: string[] }).rejections = [])
     addEventListener("unhandledrejection", ({ reason }) =>
@@ -98,7 +119,7 @@ async function browse(browser: Browser, url: string): Promise<string[]> {
         ?.textContent,
       rejections: (window as { rejections?: string[] }).rejections ?? [],
     }))
-    const expected = unreachable ? state.rejections.map(line).filter(Boolean) : []
+    const expected = asked() ? state.rejections.map(line).filter(Boolean) : []
     for (const message of expected) errors.delete(message)
     if (state.overlay && !expected.some((message) => state.overlay!.includes(message)))
       errors.add(`error overlay: ${line(state.overlay)}`)
@@ -125,7 +146,7 @@ async function hotUpdate(
   const file = path.join(cwd, hmr.file)
   const source = fs.readFileSync(file, "utf8")
   if (!source.includes(hmr.find)) throw new Error(`"${hmr.find}" is not in ${hmr.file}`)
-  const page = await browser.newPage()
+  const { page } = await openPage(browser)
   try {
     await page.goto(origin + hmr.route, { waitUntil: "load", timeout: 120_000 })
     await page.waitForLoadState("networkidle", { timeout: 30_000 }).catch(() => {})

@@ -15,7 +15,8 @@ const page = (body) => '<div id="___gatsby"><p>' + body + "</p></div>"
 const pages = {
   "/": () =>
     page("home") +
-    '<script>fetch("https://other.example/a"); fetch("https://other.example/b").catch(() => { throw new Error("no data") })</script>',
+    '<link rel="stylesheet" href="https://other.example/a.css" onerror="setTimeout(() => { throw new Error(&quot;no stylesheet&quot;) })">' +
+    '<script>fetch("https://other.example/a.json").then((response) => response.json()); fetch("http://other.example/b")</script>',
   "/broken/": () =>
     page("broken") +
     '<script>Promise.reject(new Error("rejected")); throw new Error("boom")</script>',

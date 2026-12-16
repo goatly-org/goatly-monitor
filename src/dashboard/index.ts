@@ -297,7 +297,7 @@ function adjustments(rows: Row[]): Raw {
       const parts = KINDS.filter((kind) => lines[kind].added + lines[kind].removed > 0)
       return html`<div class="row">
         <div class="name"><a href="#${site.id}">${site.name}</a></div>
-        <div>
+        <div class="wide">
           <div class="seg" style="--f:${(totalLines(goatly!) / most).toFixed(4)}">
             ${parts.map(
               (kind) =>

@@ -340,7 +340,8 @@ i.goatly {
   .row {
     grid-template-columns: 1fr auto;
   }
-  .row .bars {
+  .row .bars,
+  .row .wide {
     grid-column: 1 / -1;
     grid-row: 2;
   }

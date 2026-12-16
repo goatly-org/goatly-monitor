@@ -19,6 +19,11 @@
   },
   "routes": ["/", "/docs/", "/pricing/", "/blog/", "/handbook/"],
   "pages": 3866,
+  "hmr": {
+    "file": "src/pages/baa.tsx",
+    "find": "Want a countersigned BAA?",
+    "route": "/baa/"
+  },
   "clones": {
     "https://github.com/posthog/posthog.git": {
       "branch": "master",

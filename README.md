@@ -74,11 +74,12 @@ a site must not find the monitor's own packages.
 3. **Rounds.** Each round builds every target cold (no `.cache`, no `public`) and then warm (both
    kept). The targets alternate, so a slow minute on the machine affects both. The result of each
    number is the median of the rounds, and the range is kept.
-4. **Develop.** The development server starts from an empty cache. The monitor takes the time
-   until Chromium has rendered the first page, then opens the manifest's `routes` and fails a
-   route that returns an error, shows the error overlay, throws, or renders nothing. Then it edits
-   a source file three times and takes the time until the open page shows each edit. The browser
-   reaches only the development server, so pick routes that work without other hosts.
+4. **Develop.** The development server starts from an empty cache, and the monitor takes the time
+   until Chromium has rendered the first page. It repeats this as often as the builds, but a start
+   that takes longer than five minutes is measured once. Then it opens the manifest's `routes` and
+   fails a route that returns an error, shows the error overlay, throws, or renders nothing. Last,
+   it edits a source file three times and takes the time until the open page shows each edit. The
+   browser reaches only the development server, so pick routes that work without other hosts.
 5. **Parity.** Page count, the sitemap's URL set, and the visible text of 40 pages (home, 404, and
    38 picked by a hash of the path) are compared with the baseline's.
 
@@ -144,7 +145,8 @@ pnpm monitor bench --goatly 0.5.0
 
 Then push the branches to the proof repositories and open a pull request here with the new files
 in `data/`. The **Measure** workflow does the last two steps on GitHub runners, one site per
-runner, and opens that pull request.
+runner, and opens that pull request (this needs Settings > Actions > General > Allow GitHub Actions
+to create and approve pull requests).
 
 ## Repository
 

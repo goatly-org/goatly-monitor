@@ -158,8 +158,11 @@ export async function checkDevelop(
   const seconds: number[] = []
   let hmrError: string | undefined
   try {
-    for (let run = 0; run < runs; run++) {
+    // a start that takes longer than five minutes is measured once
+    for (let run = 0; run < runs && (seconds[0] ?? 0) <= 300; run++) {
+      // an empty cache: the directory stays, because Gatsby 4 does not start without it
       fs.rmSync(path.join(cwd, ".cache"), { recursive: true, force: true })
+      fs.mkdirSync(path.join(cwd, ".cache"))
       const origin = `http://localhost:${await freePort()}`
       const started = performance.now()
       const server = start(site.develop.replace("{port}", new URL(origin).port), { cwd, env, log })
@@ -200,13 +203,12 @@ export async function checkDevelop(
     result.firstPageSeconds = stat(seconds)
     const broken = result.routes.find((route) => route.status !== 200 || route.errors.length)
     result.ok = !broken && !hmrError
-    if (broken) {
-      result.error = `${broken.path}: ${broken.errors[0] ?? `status ${broken.status}`}`
-    } else if (hmrError) {
-      result.error = hmrError
-    } else if (!browser) {
-      result.error = "pages were fetched, not opened: Playwright is not installed"
-    }
+    const errors = [
+      broken && `${broken.path}: ${broken.errors[0] ?? `status ${broken.status}`}`,
+      hmrError,
+      !browser && "pages were fetched, not opened: Playwright is not installed",
+    ].filter(Boolean)
+    if (errors.length) result.error = errors.join("; ")
   } catch (error) {
     result.error = (error as Error).message
   } finally {

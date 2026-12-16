@@ -5,7 +5,7 @@ import { createRequire } from "node:module"
 import net from "node:net"
 import path from "node:path"
 import type { Browser } from "playwright"
-import { start, stat } from "./measure.ts"
+import { start, stat, type Run } from "./measure.ts"
 import type { Develop, Site } from "./types.ts"
 
 const FIRST_PAGE_TIMEOUT = 20 * 60_000
@@ -193,13 +193,16 @@ export async function checkDevelop(
       const origin = `http://localhost:${await freePort()}`
       const started = performance.now()
       const server = start(site.develop.replace("{port}", new URL(origin).port), { cwd, env, log })
-      let exited = false
-      void server.done.then(() => (exited = true))
+      let stopped: Run | undefined
+      void server.done.then((run) => (stopped = run))
       try {
         const first = origin + site.routes[0]
         while ((await status(first, 1)) !== 200) {
-          if (exited)
-            throw new Error(lastError(server.output()) ?? "develop stopped before it served a page")
+          if (stopped) {
+            const how = stopped.exit === null ? "was stopped" : `ended with code ${stopped.exit}`
+            const why = lastError(server.output())
+            throw new Error(`develop ${how} before it served a page${why ? `: ${why}` : ""}`)
+          }
           if (performance.now() - started > FIRST_PAGE_TIMEOUT)
             throw new Error("no page after 20 minutes")
           await sleep(200)
@@ -248,7 +251,7 @@ export async function checkDevelop(
 function lastError(output: string): string | undefined {
   return output
     .split("\n")
-    .findLast((line) => /^\s*(error\b|Error:)/i.test(line))
+    .findLast((line) => /^\s*(error\b|Error:)/i.test(line) && !/\bWarning:/.test(line))
     ?.trim()
     .slice(0, 200)
 }

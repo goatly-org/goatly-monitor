@@ -129,43 +129,39 @@
     }
   },
   "develop": {
-    "ok": false,
+    "ok": true,
     "firstPageSeconds": {
-      "median": 29.31,
-      "min": 27.5,
-      "max": 32.35,
-      "runs": [32.35, 29.31, 27.5]
+      "median": 23.01,
+      "min": 22.97,
+      "max": 23.68,
+      "runs": [23.68, 22.97, 23.01]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.22,
-        "errors": [
-          "Network Error",
-          "error overlay: Unhandled runtime error"
-        ]
+        "seconds": 0.16,
+        "errors": []
       },
       {
         "path": "/git/",
         "status": 200,
-        "seconds": 0.49,
+        "seconds": 0.36,
         "errors": []
       },
       {
         "path": "/ui/search/",
         "status": 200,
-        "seconds": 0.47,
+        "seconds": 0.41,
         "errors": []
       }
     ],
     "hmrMs": {
-      "median": 443,
-      "min": 417,
-      "max": 502,
-      "runs": [502, 443, 417]
-    },
-    "error": "/: Network Error"
+      "median": 71,
+      "min": 68,
+      "max": 87,
+      "runs": [87, 71, 68]
+    }
   },
   "output": {
     "pages": 10930,

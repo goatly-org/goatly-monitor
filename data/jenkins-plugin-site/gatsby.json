@@ -149,37 +149,39 @@
     }
   },
   "develop": {
-    "ok": false,
+    "ok": true,
     "firstPageSeconds": {
-      "median": 101.99,
-      "min": 99.95,
-      "max": 103.62,
-      "runs": [101.99, 99.95, 103.62]
+      "median": 86.01,
+      "min": 85.6,
+      "max": 91.51,
+      "runs": [91.51, 85.6, 86.01]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.08,
-        "errors": [
-          "Network Error"
-        ]
+        "seconds": 0.03,
+        "errors": []
       },
       {
         "path": "/git/",
         "status": 200,
-        "seconds": 0.06,
+        "seconds": 0.05,
         "errors": []
       },
       {
         "path": "/ui/search/",
         "status": 200,
-        "seconds": 0.05,
+        "seconds": 0.04,
         "errors": []
       }
     ],
-    "hmrMs": null,
-    "error": "/: Network Error; the page did not show an edit of src/templates/index.jsx within 60 seconds"
+    "hmrMs": {
+      "median": 798,
+      "min": 780,
+      "max": 814,
+      "runs": [814, 780, 798]
+    }
   },
   "output": {
     "pages": 10930,

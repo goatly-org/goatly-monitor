@@ -89,40 +89,33 @@
     }
   },
   "develop": {
-    "ok": false,
+    "ok": true,
     "firstPageSeconds": {
-      "median": 18.54,
-      "min": 17.95,
-      "max": 19.26,
-      "runs": [19.26, 18.54, 17.95]
+      "median": 18.25,
+      "min": 17.43,
+      "max": 19.09,
+      "runs": [18.25, 19.09, 17.43]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.19,
-        "errors": [
-          "Failed to load Stripe.js",
-          "error overlay: Unhandled runtime error"
-        ]
+        "seconds": 0.17,
+        "errors": []
       },
       {
         "path": "/learn/",
         "status": 200,
-        "seconds": 1.34,
-        "errors": [
-          "Failed to load Stripe.js",
-          "error overlay: Unhandled runtime error"
-        ]
+        "seconds": 1.33,
+        "errors": []
       }
     ],
     "hmrMs": {
-      "median": 1214,
-      "min": 1197,
-      "max": 1439,
-      "runs": [1197, 1214, 1439]
-    },
-    "error": "/: Failed to load Stripe.js"
+      "median": 1186,
+      "min": 1148,
+      "max": 1340,
+      "runs": [1148, 1186, 1340]
+    }
   },
   "output": {
     "pages": 19533,

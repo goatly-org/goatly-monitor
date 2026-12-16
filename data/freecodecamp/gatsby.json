@@ -125,38 +125,33 @@
     }
   },
   "develop": {
-    "ok": false,
+    "ok": true,
     "firstPageSeconds": {
-      "median": 142.94,
-      "min": 139.91,
-      "max": 143.27,
-      "runs": [143.27, 139.91, 142.94]
+      "median": 132.36,
+      "min": 130,
+      "max": 152.69,
+      "runs": [152.69, 132.36, 130]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.09,
-        "errors": [
-          "Failed to load Stripe.js"
-        ]
+        "seconds": 0.07,
+        "errors": []
       },
       {
         "path": "/learn/",
         "status": 200,
-        "seconds": 0.02,
-        "errors": [
-          "Failed to load Stripe.js"
-        ]
+        "seconds": 0.03,
+        "errors": []
       }
     ],
     "hmrMs": {
-      "median": 3407,
-      "min": 3054,
-      "max": 3414,
-      "runs": [3407, 3414, 3054]
-    },
-    "error": "/: Failed to load Stripe.js"
+      "median": 3151,
+      "min": 3056,
+      "max": 3248,
+      "runs": [3248, 3151, 3056]
+    }
   },
   "output": {
     "pages": 19533,

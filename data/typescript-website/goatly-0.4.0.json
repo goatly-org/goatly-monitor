@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "site": "typescript-website",
+  "target": "goatly-0.4.0",
+  "version": "0.4.0",
+  "commit": "70239bade26d83161adf7b04d5d8ebbd998eed04",
+  "base": "bfee36f956e2f15cc48b5a10516dfd857a1607ba",
+  "date": "2026-12-16",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4,
+    "memoryGB": 16,
+    "os": "Ubuntu 24.04.5 LTS",
+    "node": "24.22.3"
+  },
+  "offline": "netns",
+  "blocked": [],
+  "installMB": 770,
+  "build": {
+    "cold": {
+      "ok": true,
+      "seconds": {
+        "median": 221.34,
+        "min": 215.89,
+        "max": 227,
+        "runs": [227, 215.89, 221.34]
+      },
+      "peakMemoryMB": {
+        "median": 1975,
+        "min": 1905,
+        "max": 1998,
+        "runs": [1975, 1998, 1905]
+      },
+      "steps": [
+        {
+          "name": "run page queries",
+          "seconds": 194.006
+        },
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 187.872
+        },
+        {
+          "name": "createPages",
+          "seconds": 22.49
+        },
+        {
+          "name": "build static HTML for pages",
+          "seconds": 1.021
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.634
+        }
+      ]
+    },
+    "warm": {
+      "ok": true,
+      "seconds": {
+        "median": 6.48,
+        "min": 6.28,
+        "max": 6.68,
+        "runs": [6.48, 6.28, 6.68]
+      },
+      "peakMemoryMB": {
+        "median": 969,
+        "min": 967,
+        "max": 1051,
+        "runs": [967, 1051, 969]
+      },
+      "steps": [
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 2.931
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.63
+        }
+      ]
+    }
+  },
+  "develop": {
+    "ok": false,
+    "firstPageSeconds": {
+      "median": 7.88,
+      "min": 7.73,
+      "max": 8.4,
+      "runs": [8.4, 7.88, 7.73]
+    },
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "seconds": 0.1,
+        "errors": []
+      },
+      {
+        "path": "/docs/handbook/intro.html",
+        "status": 404,
+        "seconds": 0,
+        "errors": []
+      },
+      {
+        "path": "/tsconfig/",
+        "status": 200,
+        "seconds": 2.24,
+        "errors": []
+      },
+      {
+        "path": "/play/",
+        "status": 200,
+        "seconds": 0.17,
+        "errors": [
+          "Failed to fetch",
+          "error overlay: Unhandled runtime error in getLoaderScript.onload (src/templates/play.tsx:129)"
+        ]
+      }
+    ],
+    "hmrMs": {
+      "median": 48,
+      "min": 42,
+      "max": 97,
+      "runs": [97, 48, 42]
+    },
+    "error": "/docs/handbook/intro.html: status 404"
+  },
+  "output": {
+    "pages": 384,
+    "htmlFiles": 411,
+    "sizeMB": 77.2,
+    "jsMB": 10.8,
+    "sitemap": {
+      "urls": 385,
+      "hash": "2c2e9bcdbea0da7d"
+    },
+    "sample": {
+      "_playground-handbook/twoslash-annotations.html": "7db0174c9868a787",
+      "docs/handbook/2/typeof-types.html": "8dfaefd1a991a606",
+      "docs/handbook/compiler-options-in-msbuild.html": "92f34568b2c9e178",
+      "docs/handbook/esm-node.html": "e3b0c44298fc1c14",
+      "docs/handbook/integrating-with-build-tools.html": "f2f00559fa3ab996",
+      "docs/handbook/iterators-and-generators.html": "ee2210331437152a",
+      "docs/handbook/jsdoc-supported-types.html": "ff48f62391e2eb35",
+      "docs/handbook/release-notes/typescript-1-6.html": "ffe8cb6e3952c574",
+      "docs/handbook/release-notes/typescript-2-2.html": "50706cf23a971e26",
+      "docs/handbook/release-notes/typescript-3-3.html": "a4387331895fe677",
+      "docs/handbook/release-notes/typescript-3-5.html": "cdf580c4b133459e",
+      "docs/handbook/release-notes/typescript-3-9.html": "90cffbe7b5571785",
+      "docs/handbook/release-notes/typescript-4-0.html": "48700425ac2c2510",
+      "docs/handbook/release-notes/typescript-4-1.html": "78a70da2c0382557",
+      "docs/handbook/release-notes/typescript-5-1.html": "e5733b98fb723f29",
+      "docs/handbook/typescript-in-5-minutes-func.html": "ac744f6941f92ec0",
+      "docs/handbook/writing-declaration-files.html": "e3b0c44298fc1c14",
+      "index.html": "be8064dff69b0dfd",
+      "play/3-7/types-and-code-flow/recursive-type-references.ts.html": "d9b8def9e46c76b4",
+      "play/4-0/new-js-features/jsdoc-deprecated.ts.html": "fc4ff5e3fe3b2749",
+      "play/4-2/fixits/create-function-from-call.ts.html": "0242686e77f59cc7",
+      "play/javascript/external-apis/typescript-with-webgl.js.html": "7ea1e96c08fc37d3",
+      "play/javascript/functions-with-javascript/function-chaining.ts.html": "0de455a3462b70bf",
+      "tsconfig/diagnostics.html": "f6fec755f3ac9133",
+      "tsconfig/disableSourceOfProjectReferenceRedirect.html": "b5c0298866e5e53d",
+      "tsconfig/exclude.html": "12b9791c8d073667",
+      "tsconfig/extends.html": "320f76ccca18b0b4",
+      "tsconfig/listFiles.html": "7e8b5cccb1891ca5",
+      "tsconfig/moduleDetection.html": "e1fc1316c30e38ad",
+      "tsconfig/noImplicitReturns.html": "75afe591ec7c2cb4",
+      "tsconfig/noStrictGenericChecks.html": "7bd0292954d78910",
+      "tsconfig/noUnusedLocals.html": "56d9dbce173f9cc8",
+      "tsconfig/paths.html": "cd3ca23e2884358b",
+      "tsconfig/resolvePackageJsonImports.html": "01ae7af3370fa9c6",
+      "tsconfig/rootDirs.html": "83043e07c90b74be",
+      "tsconfig/synchronousWatchDirectory.html": "0dfd405803c07311",
+      "tsconfig/target.html": "0518203b03de97fd",
+      "tsconfig/tsBuildInfoFile.html": "f7a4c0a68b0965e9",
+      "tsconfig/useDefineForClassFields.html": "55e66a0acadc157b",
+      "tsconfig/useUnknownInCatchVariables.html": "daa58160ec532290"
+    }
+  },
+  "parity": {
+    "pages": {
+      "gatsby": 384,
+      "goatly": 384
+    },
+    "sitemap": {
+      "equal": true,
+      "missing": 0,
+      "extra": 0,
+      "examples": []
+    },
+    "html": {
+      "sampled": 40,
+      "equal": 40,
+      "different": []
+    }
+  },
+  "adjustments": {
+    "commits": [
+      {
+        "sha": "41aecef0e27638fb2351498d8dfc0973e4263f99",
+        "kind": "dep",
+        "subject": "install goatly 0.4.0 as gatsby",
+        "added": 1,
+        "removed": 88
+      },
+      {
+        "sha": "1d1561fe1a33ff2e3f5ad485b3fd69b240edcae1",
+        "kind": "config",
+        "subject": "define global for the browser bundles",
+        "added": 2,
+        "removed": 0
+      },
+      {
+        "sha": "70239bade26d83161adf7b04d5d8ebbd998eed04",
+        "kind": "source",
+        "subject": "load gray-matter and the meetup logos in a way goatly supports",
+        "added": 4,
+        "removed": 2
+      }
+    ],
+    "lines": {
+      "dep": {
+        "added": 1,
+        "removed": 88
+      },
+      "config": {
+        "added": 2,
+        "removed": 0
+      },
+      "source": {
+        "added": 4,
+        "removed": 2
+      }
+    },
+    "files": {
+      "dep": 4,
+      "config": 1,
+      "source": 2
+    }
+  }
+}

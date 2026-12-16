@@ -16,7 +16,7 @@ const USAGE = `goatly-monitor: what goatly needs, and what it gains, on real Gat
 
   monitor check [site…] [--goatly x.y.z]     do the goatly branches keep the branch rules?
   monitor bench [site…] --goatly x.y.z       measure Gatsby and goatly, write data/
-                [--runs 3] [--reuse-baseline]
+                [--runs 3] [--reuse-baseline] [--develop-only]
   monitor develop [site…] [--goatly x.y.z]   try the development server alone
   monitor record <site>                      record the remote data of a site's build
   monitor setup [site…] [--goatly x.y.z]     clone and install the sites, as bench does first
@@ -32,6 +32,7 @@ const { positionals, values } = parseArgs({
     goatly: { type: "string" },
     runs: { type: "string", default: "3" },
     "reuse-baseline": { type: "boolean", default: false },
+    "develop-only": { type: "boolean", default: false },
     help: { type: "boolean", short: "h", default: false },
   },
 })
@@ -40,6 +41,7 @@ const options: Options = {
   goatly: values.goatly,
   runs: Number(values.runs),
   reuseBaseline: values["reuse-baseline"],
+  developOnly: values["develop-only"],
 }
 /** the sites a command works on: the named ones, or all that have a goatly branch */
 const sites = (names: string[]) => loadSites(names).filter((site) => names.length || !site.pending)
@@ -54,6 +56,7 @@ function measureOffline(names: string[]): boolean {
   const flags = [
     ...(options.goatly ? ["--goatly", options.goatly] : []),
     ...(options.reuseBaseline ? ["--reuse-baseline"] : []),
+    ...(options.developOnly ? ["--develop-only"] : []),
     "--runs",
     String(options.runs),
   ]

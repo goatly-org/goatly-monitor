@@ -22,6 +22,8 @@ export interface Options {
   runs: number
   /** skip the Gatsby baseline and compare with its stored result */
   reuseBaseline?: boolean
+  /** repeat only the develop check, and keep the builds of the stored results */
+  developOnly?: boolean
 }
 
 export const targetsOf = (options: Options) => [
@@ -162,7 +164,7 @@ export async function measure(site: Site, options: Options): Promise<Result[]> {
     const builds = new Map(
       targets.map((target) => [target, { cold: [] as Run[], warm: [] as Run[] }]),
     )
-    for (let round = 1; round <= options.runs; round++) {
+    for (let round = 1; round <= (options.developOnly ? 0 : options.runs); round++) {
       for (const target of targets) {
         const { cold, warm } = builds.get(target)!
         if (cold.some((r) => r.exit !== 0)) continue // a build that failed once is not repeated
@@ -187,7 +189,7 @@ export async function measure(site: Site, options: Options): Promise<Result[]> {
     const prints = new Map<string, Fingerprint>()
     for (const target of targets) {
       const output = path.join(cwd(target), "public")
-      if (!builds.get(target)!.cold.every((r) => r.exit === 0)) continue
+      if (options.developOnly || !builds.get(target)!.cold.every((r) => r.exit === 0)) continue
       const sample =
         target === "gatsby"
           ? undefined
@@ -205,6 +207,15 @@ export async function measure(site: Site, options: Options): Promise<Result[]> {
     for (const target of targets) {
       const { cold, warm } = builds.get(target)!
       const dir = path.join(siteWork(site), target)
+      const commit = execFileSync("git", ["rev-parse", "HEAD"], {
+        cwd: dir,
+        encoding: "utf8",
+      }).trim()
+      const stored = options.developOnly ? loadResult(site.id, target) : undefined
+      if (options.developOnly && stored?.commit !== commit)
+        throw new Error(
+          `${site.id} ${target}: there is no result of ${commit.slice(0, 12)} to keep`,
+        )
       console.log(`${site.id} ${target}: develop`)
       const develop = await checkDevelop(
         site,
@@ -215,23 +226,25 @@ export async function measure(site: Site, options: Options): Promise<Result[]> {
       )
       collectBlocked(target)
       const print = prints.get(target)
-      const result: Result = {
-        schema: 1,
-        site: site.id,
-        target,
-        version: installedVersion(cwd(target)),
-        commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: dir, encoding: "utf8" }).trim(),
-        base: site.base.commit,
-        date: new Date().toISOString().slice(0, 10),
-        machine: machine(node),
-        offline: process.env.GOATLY_MONITOR_OFFLINE === "netns" ? "netns" : "proxy",
-        blocked: [...blocked.get(target)!].sort(),
-        installMB: installSize(dir),
-        build: { cold: summarize(cold), warm: summarize(warm.length ? warm : cold) },
-        develop,
-        output: print?.output ?? null,
-      }
-      if (target !== "gatsby") {
+      const result: Result = stored
+        ? { ...stored, develop }
+        : {
+            schema: 1,
+            site: site.id,
+            target,
+            version: installedVersion(cwd(target)),
+            commit,
+            base: site.base.commit,
+            date: new Date().toISOString().slice(0, 10),
+            machine: machine(node),
+            offline: process.env.GOATLY_MONITOR_OFFLINE === "netns" ? "netns" : "proxy",
+            blocked: [...blocked.get(target)!].sort(),
+            installMB: installSize(dir),
+            build: { cold: summarize(cold), warm: summarize(warm.length ? warm : cold) },
+            develop,
+            output: print?.output ?? null,
+          }
+      if (!stored && target !== "gatsby") {
         const gatsby = prints.get("gatsby")
         if (print && gatsby) result.parity = compare(gatsby, print)
         else if (print && baseline?.output) result.parity = compareStored(baseline.output, print)

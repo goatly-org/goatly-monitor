@@ -14,8 +14,6 @@ const FIRST_PAGE_TIMEOUT = 20 * 60_000
  * without one: a build is measured without a network, `monitor develop` runs with one.
  */
 const LOCAL_ONLY = ["--no-proxy-server", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"]
-/** What a page reports when a request of its own did not get through. */
-const NETWORK_ERROR = /failed to fetch|network ?error|load failed|net::ERR_/i
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 function freePort(): Promise<number> {
@@ -71,38 +69,46 @@ async function render(browser: Browser, url: string): Promise<void> {
 
 /**
  * Loads a route and returns what broke: uncaught errors, Vite's error overlay, an empty page.
- * What a request to another host breaks is not the development server's failure, so a network
- * error on a page that asked for another host is left out.
+ * The browser cannot reach other hosts. A promise that a page leaves rejected after it asked for
+ * one (a fetch, a script that did not load) is not the development server's failure, and neither
+ * is an overlay that reports it.
  */
 async function browse(browser: Browser, url: string): Promise<string[]> {
   const page = await browser.newPage()
+  const line = (text: string) => text.split("\n")[0]!.slice(0, 200)
   const errors = new Set<string>()
   let unreachable = false
-  page.on("pageerror", (error) => errors.add(error.message.split("\n")[0]!.slice(0, 200)))
+  page.on("pageerror", (error) => errors.add(line(error.message)))
   page.on("requestfailed", (request) => {
     if (/^https?:/.test(request.url()) && new URL(request.url()).origin !== new URL(url).origin)
       unreachable = true
   })
+  await page.addInitScript(() => {
+    const rejections: string[] = ((window as { rejections?: string[] }).rejections = [])
+    addEventListener("unhandledrejection", ({ reason }) =>
+      rejections.push(String(reason?.message ?? reason)),
+    )
+  })
   try {
     await page.goto(url, { waitUntil: "load", timeout: 120_000 })
     await page.waitForLoadState("networkidle", { timeout: 30_000 }).catch(() => {})
-    const state = await page.evaluate(() => {
-      const overlay = document.querySelector("vite-error-overlay")?.shadowRoot
-      return {
-        empty: !document.getElementById("___gatsby")?.hasChildNodes(),
-        overlay: overlay?.querySelector(".message")?.textContent,
-        overlayText: overlay?.querySelector(".window")?.textContent ?? "",
-      }
-    })
-    if (state.overlay && !(unreachable && NETWORK_ERROR.test(state.overlayText)))
-      errors.add(`error overlay: ${state.overlay.split("\n")[0]!.slice(0, 200)}`)
+    const state = await page.evaluate(() => ({
+      empty: !document.getElementById("___gatsby")?.hasChildNodes(),
+      overlay: document.querySelector("vite-error-overlay")?.shadowRoot?.querySelector(".message")
+        ?.textContent,
+      rejections: (window as { rejections?: string[] }).rejections ?? [],
+    }))
+    const expected = unreachable ? state.rejections.map(line).filter(Boolean) : []
+    for (const message of expected) errors.delete(message)
+    if (state.overlay && !expected.some((message) => state.overlay!.includes(message)))
+      errors.add(`error overlay: ${line(state.overlay)}`)
     if (state.empty) errors.add("the page rendered nothing")
   } catch (error) {
-    return [(error as Error).message.split("\n")[0]!.slice(0, 200)] // the page did not load
+    return [line((error as Error).message)] // the page did not load
   } finally {
     await page.close()
   }
-  return [...errors].filter((error) => !(unreachable && NETWORK_ERROR.test(error)))
+  return [...errors]
 }
 
 /**

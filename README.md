@@ -56,6 +56,9 @@ pnpm monitor dashboard                                 # build dist/index.html f
 | `dashboard`                        | Builds the page from `data/` into `dist/`.                                   |
 | `validate`                         | Checks the manifests and the results.                                        |
 
+`bench --reuse-baseline` measures goatly alone and compares it with the stored baseline.
+`bench --develop-only` repeats the develop check and keeps the builds of the stored results.
+
 The monitor clones, installs, and builds the sites in `../goatly-monitor-work`, a directory next to
 the repository (`GOATLY_MONITOR_WORK` sets another one). It is not inside the repository, because
 a site must not find the monitor's own packages.
@@ -79,7 +82,9 @@ a site must not find the monitor's own packages.
    that takes longer than five minutes is measured once. Then it opens the manifest's `routes` and
    fails a route that returns an error, shows the error overlay, throws, or renders nothing. Last,
    it edits a source file three times and takes the time until the open page shows each edit. The
-   browser reaches only the development server, so pick routes that work without other hosts.
+   browser reaches only the development server. A promise that a page leaves rejected after it
+   asked for another host does not fail the route, but routes that need no other host are the
+   better sample.
 5. **Parity.** Page count, the sitemap's URL set, and the visible text of 40 pages (home, 404, and
    38 picked by a hash of the path) are compared with the baseline's.
 

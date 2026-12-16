@@ -7,7 +7,7 @@ import { test } from "node:test"
 import { checkDevelop } from "../src/develop.ts"
 import type { Site } from "../src/types.ts"
 
-// a development server of three pages: one asks another host, one throws, one is edited
+// a development server of three pages: one asks another host, one breaks, one is edited
 const server = `
 import fs from "node:fs"
 import http from "node:http"
@@ -15,8 +15,10 @@ const page = (body) => '<div id="___gatsby"><p>' + body + "</p></div>"
 const pages = {
   "/": () =>
     page("home") +
-    '<script>fetch("https://other.example/a"); fetch("https://other.example/b").catch(() => { throw new Error("Network Error") })</script>',
-  "/broken/": () => page("broken") + '<script>throw new Error("boom")</script>',
+    '<script>fetch("https://other.example/a"); fetch("https://other.example/b").catch(() => { throw new Error("no data") })</script>',
+  "/broken/": () =>
+    page("broken") +
+    '<script>Promise.reject(new Error("rejected")); throw new Error("boom")</script>',
   "/edited/": () =>
     page("") +
     '<script>setInterval(async () => (document.querySelector("p").textContent = await (await fetch("/text")).text()), 800)</script>',
@@ -40,7 +42,7 @@ async function hasBrowser(): Promise<boolean> {
   }
 }
 
-test("develop: a page that cannot reach another host is not broken, a page that throws is", async (t) => {
+test("develop: what a page loses without another host is not an error, what it breaks itself is", async (t) => {
   if (!(await hasBrowser())) return t.skip("Chromium is not installed")
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "monitor-develop-"))
   fs.writeFileSync(path.join(cwd, "server.mjs"), server)
@@ -57,7 +59,7 @@ test("develop: a page that cannot reach another host is not broken, a page that 
     result.routes.map((route) => [route.path, route.status, route.errors]),
     [
       ["/", 200, []],
-      ["/broken/", 200, ["boom"]],
+      ["/broken/", 200, ["boom", "rejected"]],
       ["/missing/", 404, []],
     ],
   )

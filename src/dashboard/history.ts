@@ -4,7 +4,7 @@
 // one. Each version is measured next to Gatsby, which does not change. So the charts show these
 // numbers as a share of Gatsby's number from the same machine, and that share compares.
 import { PHASES, phaseSeconds } from "../phases.ts"
-import type { Result, Site } from "../types.ts"
+import type { Result, Site, Stat } from "../types.ts"
 import {
   DEPENDENCIES,
   LINES,
@@ -27,15 +27,34 @@ import {
 import type { Report } from "./report.ts"
 
 const METRICS = [...PERFORMANCE, LINES, ...DEPENDENCIES]
+const COLD = PERFORMANCE.find((metric) => metric.id === "cold")!
 
-/** "▼ 8%" against the version before: lower is better for every measure of the page. */
-function delta(before: number, after: number): Raw {
+/**
+ * "▼ 8%" against the version before: lower is better for every measure of the page. A change that
+ * is not more than `noise`, the spread of the runs, can be chance: it has a hollow arrow and no color.
+ */
+function delta(before: number, after: number, noise = 0): Raw {
   if (!before) return raw("")
   const change = (after / before - 1) * 100
   if (Math.abs(change) < 0.5) return html`<span class="delta">no change</span>`
+  if (Math.abs(change) <= noise * 100)
+    return html`<span class="delta">${change < 0 ? "▽" : "△"} ${percent(Math.abs(change))}</span>`
   return html`<span class="delta ${change < 0 ? "better" : "worse"}"
     >${change < 0 ? "▼" : "▲"} ${percent(Math.abs(change))}</span
   >`
+}
+
+/**
+ * The lowest and the highest share of Gatsby's number that the runs give, in percent. The rounds
+ * of a build pair run by run. Other runs do not pair, so they give the widest range.
+ */
+function spread(metric: Metric, stat: Stat, baseline: Stat): [number, number] {
+  const shares =
+    metric.rounds && stat.runs.length === baseline.runs.length
+      ? stat.runs.map((run, i) => run / baseline.runs[i]!)
+      : [stat.min / baseline.max, stat.max / baseline.min]
+  const all = [stat.median / baseline.median, ...shares].filter(Number.isFinite)
+  return [Math.min(...all) * 100, Math.max(...all) * 100]
 }
 
 /** One line of numbers per version: the typical site against Gatsby. */
@@ -111,6 +130,8 @@ interface Point {
   version: string
   /** what the chart draws: the share of Gatsby's number in percent, or the number itself */
   value: number
+  /** the spread of the runs as a part of the value: a change that is not larger can be chance */
+  noise: number
   tip: string
 }
 
@@ -124,17 +145,21 @@ function points(metric: Metric, site: Site, reports: Report[]): Point[] {
         {
           version,
           value: stat.median,
+          noise: 0,
           tip: `goatly ${version}|${metric.format(stat.median)}|${metric.detail?.(goatly!) ?? ""}`,
         },
       ]
     const baseline = gatsby && metric.pick(gatsby)
     if (!baseline?.median) return []
     const share = (stat.median / baseline.median) * 100
+    const [low, high] = spread(metric, stat, baseline)
+    const runs = percent(low) === percent(high) ? "" : `, runs ${percent(low)} to ${percent(high)}`
     return [
       {
         version,
         value: share,
-        tip: `goatly ${version}|${percent(share)} of Gatsby|${metric.format(stat.median)}, Gatsby ${metric.format(baseline.median)}`,
+        noise: (high - low) / share,
+        tip: `goatly ${version}|${percent(share)} of Gatsby|${metric.format(stat.median)}, Gatsby ${metric.format(baseline.median)}${runs}`,
       },
     ]
   })
@@ -163,7 +188,8 @@ function trends(metric: Metric, sites: Site[], reports: Report[]): Raw {
     const close = reference !== undefined && Math.abs(y(last.value) - y(reference)) < 12
     const end = close ? y(reference!) + (last.value > reference! ? -12 : 12) : y(last.value)
     return html`<div class="trend">
-      <b>${site.name}</b>${previous ? delta(previous.value, last.value) : ""}
+      <b>${site.name}</b
+      >${previous ? delta(previous.value, last.value, Math.max(previous.noise, last.noise)) : ""}
       <svg
         viewBox="0 0 ${width} ${height}"
         role="img"
@@ -226,7 +252,11 @@ function phases(sites: Site[], reports: Report[]): Raw {
       if (!gatsby?.build.cold.ok || !goatly?.build.cold.ok) return []
       const whole = gatsby.build.cold.seconds.median
       const measured = phaseSeconds(goatly.build.cold)
-      return [{ version, whole, measured, share: (id: string) => (measured[id]! / whole) * 100 }]
+      // a phase has one number, so the spread of the whole build stands in for its own
+      const [low, high] = spread(COLD, goatly.build.cold.seconds, gatsby.build.cold.seconds)
+      const noise = (high - low) / ((goatly.build.cold.seconds.median / whole) * 100)
+      const share = (id: string) => (measured[id]! / whole) * 100
+      return [{ version, whole, measured, noise, share }]
     })
     return lines.length ? [{ site, lines }] : []
   })
@@ -234,8 +264,9 @@ function phases(sites: Site[], reports: Report[]): Raw {
   return html`<h3 class="sub">Cold build by phase</h3>
     <p class="intro">
       The phases of goatly's cold build, version by version. Each number is the share of Gatsby's
-      whole cold build of the same site and machine, and the arrow compares with the version before.
-      Phases can overlap, so their sum can be more than the build.
+      whole cold build of the same site and machine, and the arrow compares with the version before
+      (hollow where the change is not larger than the spread of the build). Phases can overlap, so
+      their sum can be more than the build.
     </p>
     <div class="card scroll">
       <table class="phases">
@@ -268,7 +299,11 @@ function phases(sites: Site[], reports: Report[]): Raw {
                       >
                         <i></i>${time < 0.05 ? "–" : percent(share)}
                       </div>
-                      ${before !== undefined && steady ? delta(before, share) : ""}
+                      ${
+                        before !== undefined && steady
+                          ? delta(before, share, Math.max(lines[i - 1]!.noise, line.noise))
+                          : ""
+                      }
                     </td>`
                   })}
                 </tr>`,
@@ -303,7 +338,9 @@ export function renderHistory(sites: Site[], reports: Report[]): Raw {
             <p class="intro">
               Lower is better for every measure. A time or a size in memory is drawn as its share of
               Gatsby's number from the same machine, because two versions are not always measured on
-              the same machine. The arrow compares the newest version with the one before.
+              the same machine. The arrow compares the newest version with the one before. A hollow
+              arrow marks a change that is not larger than the spread of the runs, so it can be
+              chance.
             </p>
             ${choice(
               "history",

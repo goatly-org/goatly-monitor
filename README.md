@@ -143,6 +143,10 @@ not compare as they are. Gatsby does not change, and each version is measured ne
 dashboard therefore compares versions by their share of the baseline inside the same result.
 Compare absolute numbers only between results whose `machine` is the same.
 
+A share has a spread, because the runs of one session differ. The rounds of a build alternate
+between Gatsby and goatly, so each round gives one share. The dashboard draws a hollow arrow for a
+change between two versions that is not larger than this spread: such a change can be chance.
+
 ## Branch rules
 
 `monitor check` and CI test every `goatly-x.y.z` branch:

@@ -191,6 +191,21 @@ test("follows each site from version to version", () => {
   assert.match(history, /data-tip="goatly 0\.10\.0: Queries and HTML\|12 s\|12% of Gatsby/)
 })
 
+test("marks a change that is not larger than the spread of the runs", () => {
+  const noisy = session(first, "0.5.0", 120, 36)
+  // goatly was slow in the first round only: 38% of Gatsby there, 30% and 31% in the other rounds
+  noisy.build.cold.seconds = { median: 36, min: 36, max: 48, runs: [48, 36, 36] }
+  const results: Record<string, Result[]> = {
+    [first.id]: [result(first, "gatsby", 120), session(first, "0.4.0", 120, 40), noisy],
+  }
+  const page = renderDashboard(sites, (site) => results[site] ?? [])
+  assert.match(page, /\|30% of Gatsby\|36 s, Gatsby 120 s, runs 30% to 38%"/)
+  // the cold build went from 33% to 30% of Gatsby, which is less than the spread of 8 points
+  assert.match(page, /class="delta"\s*>▽ 10%</)
+  // the warm build has equal rounds, so the same change counts there
+  assert.match(page, /class="delta better"\s*>▼ 10%</)
+})
+
 test("renders without any result", () => {
   const page = renderDashboard(sites, () => [])
   assert.match(page, /goatly on real Gatsby sites/)

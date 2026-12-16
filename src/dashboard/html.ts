@@ -19,7 +19,7 @@ export const count = (n: number) => n.toLocaleString("en-US")
 export const seconds = (n: number) => `${n < 10 ? n.toFixed(1) : count(Math.round(n))} s`
 export const megabytes = (n: number) =>
   n >= 1000 ? `${(n / 1024).toFixed(1)} GB` : `${Math.round(n)} MB`
-export const percent = (n: number) => `${n < 10 ? n.toFixed(1) : Math.round(n)}%`
+export const percent = (n: number) => `${n < 9.95 ? n.toFixed(1) : Math.round(n)}%`
 const single = (n: number): Stat => ({ median: n, min: n, max: n, runs: [n] })
 
 /** A version as a part of an id: "0.5.0" is "v0-5-0". */
@@ -39,6 +39,11 @@ export interface Metric {
    * on different machines compare by their share of the Gatsby baseline of the same machine.
    */
   relative?: boolean
+  /**
+   * Measured in rounds that alternate between Gatsby and goatly, so run 1 of goatly pairs with
+   * run 1 of Gatsby: both had the machine in the same state.
+   */
+  rounds?: boolean
   /** the third line of a tooltip, in place of the range of the runs */
   detail?: (result: Result) => string
 }
@@ -70,6 +75,7 @@ export const PERFORMANCE: Metric[] = [
     format: seconds,
     words: ["faster", "slower"],
     relative: true,
+    rounds: true,
   },
   {
     id: "warm",
@@ -79,6 +85,7 @@ export const PERFORMANCE: Metric[] = [
     format: seconds,
     words: ["faster", "slower"],
     relative: true,
+    rounds: true,
   },
   {
     id: "memory",
@@ -88,6 +95,7 @@ export const PERFORMANCE: Metric[] = [
     format: megabytes,
     words: ["less", "more"],
     relative: true,
+    rounds: true,
   },
   {
     id: "develop",

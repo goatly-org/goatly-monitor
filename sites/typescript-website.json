@@ -20,5 +20,6 @@
     "file": "src/copy/en/index2.ts",
     "find": "What is TypeScript?",
     "route": "/"
-  }
+  },
+  "volatile": ["Last updated: \\w+ \\d+, \\d{4}"]
 }

@@ -354,7 +354,7 @@ function compatibility(rows: Row[]): Raw {
               ${!parity ? chip("none", "") : pages ? chip("good", count(parity.pages.goatly)) : chip("bad", `${count(parity.pages.goatly)} of ${count(parity.pages.gatsby)}`)}
             </td>
             <td>
-              ${!parity?.sitemap ? chip("none", "none") : parity.sitemap.equal ? chip("good", "same URLs") : chip("bad", `${parity.sitemap.missing} missing, ${parity.sitemap.extra} extra`)}
+              ${!parity?.sitemap ? chip("none", "none") : parity.sitemap.equal ? chip("good", "same URLs") : chip("bad", parity.sitemap.missing + parity.sitemap.extra ? `${parity.sitemap.missing} missing, ${parity.sitemap.extra} extra` : "other URLs")}
             </td>
             <td>
               ${!parity ? chip("none", "") : chip(parity.html.equal === parity.html.sampled ? "good" : "warn", `${parity.html.equal} of ${parity.html.sampled} equal`)}

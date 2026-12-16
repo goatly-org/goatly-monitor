@@ -123,16 +123,16 @@
   "develop": {
     "ok": true,
     "firstPageSeconds": {
-      "median": 64.01,
-      "min": 63.1,
-      "max": 64.61,
-      "runs": [63.1, 64.01, 64.61]
+      "median": 69.51,
+      "min": 68.33,
+      "max": 113.04,
+      "runs": [113.04, 68.33, 69.51]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.01,
+        "seconds": 0.05,
         "errors": []
       },
       {
@@ -155,10 +155,10 @@
       }
     ],
     "hmrMs": {
-      "median": 757,
-      "min": 748,
-      "max": 2755,
-      "runs": [2755, 757, 748]
+      "median": 888,
+      "min": 823,
+      "max": 3393,
+      "runs": [3393, 888, 823]
     }
   },
   "output": {

@@ -79,22 +79,22 @@
   "develop": {
     "ok": true,
     "firstPageSeconds": {
-      "median": 8.31,
-      "min": 8.17,
-      "max": 8.39,
-      "runs": [8.17, 8.31, 8.39]
+      "median": 9.37,
+      "min": 9.21,
+      "max": 14.73,
+      "runs": [14.73, 9.21, 9.37]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.11,
+        "seconds": 0.07,
         "errors": []
       },
       {
         "path": "/components/button/",
         "status": 200,
-        "seconds": 0.17,
+        "seconds": 0.2,
         "errors": []
       },
       {
@@ -105,10 +105,10 @@
       }
     ],
     "hmrMs": {
-      "median": 181,
-      "min": 129,
-      "max": 219,
-      "runs": [219, 181, 129]
+      "median": 172,
+      "min": 158,
+      "max": 288,
+      "runs": [288, 172, 158]
     }
   },
   "output": {

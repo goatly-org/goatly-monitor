@@ -75,42 +75,42 @@
   "develop": {
     "ok": true,
     "firstPageSeconds": {
-      "median": 7.75,
-      "min": 7.4,
-      "max": 10.07,
-      "runs": [10.07, 7.75, 7.4]
+      "median": 10,
+      "min": 9.2,
+      "max": 29.8,
+      "runs": [29.8, 9.2, 10]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.15,
+        "seconds": 0.16,
         "errors": []
       },
       {
         "path": "/components/button/",
         "status": 200,
-        "seconds": 0.28,
+        "seconds": 0.38,
         "errors": []
       },
       {
         "path": "/foundation/typography/overview/",
         "status": 200,
-        "seconds": 0.12,
+        "seconds": 0.14,
         "errors": []
       },
       {
         "path": "/blog/",
         "status": 200,
-        "seconds": 0.15,
+        "seconds": 0.16,
         "errors": []
       }
     ],
     "hmrMs": {
-      "median": 34,
-      "min": 33,
-      "max": 58,
-      "runs": [58, 34, 33]
+      "median": 49,
+      "min": 45,
+      "max": 63,
+      "runs": [63, 45, 49]
     }
   },
   "output": {

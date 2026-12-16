@@ -115,16 +115,16 @@
   "develop": {
     "ok": true,
     "firstPageSeconds": {
-      "median": 96.17,
-      "min": 92.11,
-      "max": 103.45,
-      "runs": [103.45, 96.17, 92.11]
+      "median": 118.7,
+      "min": 117.24,
+      "max": 229.23,
+      "runs": [229.23, 117.24, 118.7]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.02,
+        "seconds": 0.03,
         "errors": []
       },
       {
@@ -136,7 +136,7 @@
       {
         "path": "/foundation/typography/overview/",
         "status": 200,
-        "seconds": 0.01,
+        "seconds": 0.02,
         "errors": []
       },
       {
@@ -147,10 +147,10 @@
       }
     ],
     "hmrMs": {
-      "median": 3885,
-      "min": 3232,
-      "max": 10196,
-      "runs": [10196, 3885, 3232]
+      "median": 4063,
+      "min": 3998,
+      "max": 10766,
+      "runs": [10766, 4063, 3998]
     }
   },
   "output": {

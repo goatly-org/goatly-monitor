@@ -12,6 +12,7 @@ const FIRST_PAGE_TIMEOUT = 20 * 60_000
 /** The browser reaches only this machine: see `openPage`. */
 const LOCAL_ONLY = ["--no-proxy-server", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"]
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+const line = (text: string) => text.split("\n")[0]!.slice(0, 200)
 
 function freePort(): Promise<number> {
   return new Promise((resolve) => {
@@ -55,7 +56,8 @@ async function launchBrowser(): Promise<Browser | undefined> {
  * request to another host gets an empty answer. A stylesheet or a script from there then counts
  * as loaded, which Gatsby needs to apply a hot update of a site that imports such a stylesheet.
  * What cannot be answered (plain HTTP, a preflight, a WebSocket) fails at once. `asked` tells
- * whether the page made a request to another host.
+ * whether the page made a request to another host. `errors` and `rejected` have the messages of
+ * its uncaught errors and of the promises that it left rejected.
  */
 async function openPage(browser: Browser) {
   const page = await browser.newPage()
@@ -75,7 +77,20 @@ async function openPage(browser: Browser) {
       .catch(() => {}) // the page is gone
   })
   await session.send("Fetch.enable", { patterns: [{ urlPattern: "https://*" }] })
-  return { page, asked: () => asked }
+  // from the browser, not from the page: its own event does not fire for every rejection that
+  // a request causes
+  const errors = new Set<string>()
+  const rejected = new Set<string>()
+  session.on("Runtime.exceptionThrown", ({ exceptionDetails: thrown }) => {
+    const promise = thrown.text.includes("(in promise)")
+    const { description, value } = thrown.exception ?? {}
+    const message =
+      description?.replace(/^\w+: /, "") ??
+      String(value ?? thrown.text.replace(/^Uncaught( \(in promise\))? ?(\w+: )?/, ""))
+    ;(promise ? rejected : errors).add(line(message) || "an error without a message")
+  })
+  await session.send("Runtime.enable")
+  return { page, asked: () => asked, errors, rejected }
 }
 
 /** Opens a page and waits until React has rendered it. */
@@ -100,16 +115,7 @@ async function render(browser: Browser, url: string): Promise<void> {
  * it.
  */
 async function browse(browser: Browser, url: string): Promise<string[]> {
-  const { page, asked } = await openPage(browser)
-  const line = (text: string) => text.split("\n")[0]!.slice(0, 200)
-  const errors = new Set<string>()
-  page.on("pageerror", (error) => errors.add(line(error.message)))
-  await page.addInitScript(() => {
-    const rejections: string[] = ((window as { rejections?: string[] }).rejections = [])
-    addEventListener("unhandledrejection", ({ reason }) =>
-      rejections.push(String(reason?.message ?? reason)),
-    )
-  })
+  const { page, asked, errors, rejected } = await openPage(browser)
   try {
     await page.goto(url, { waitUntil: "load", timeout: 120_000 })
     await page.waitForLoadState("networkidle", { timeout: 30_000 }).catch(() => {})
@@ -117,19 +123,18 @@ async function browse(browser: Browser, url: string): Promise<string[]> {
       empty: !document.getElementById("___gatsby")?.hasChildNodes(),
       overlay: document.querySelector("vite-error-overlay")?.shadowRoot?.querySelector(".message")
         ?.textContent,
-      rejections: (window as { rejections?: string[] }).rejections ?? [],
     }))
-    const expected = asked() ? state.rejections.map(line).filter(Boolean) : []
-    for (const message of expected) errors.delete(message)
+    const expected = asked() ? [...rejected] : []
+    const broken = asked() ? [...errors] : [...errors, ...rejected]
     if (state.overlay && !expected.some((message) => state.overlay!.includes(message)))
-      errors.add(`error overlay: ${line(state.overlay)}`)
-    if (state.empty) errors.add("the page rendered nothing")
+      broken.push(`error overlay: ${line(state.overlay)}`)
+    if (state.empty) broken.push("the page rendered nothing")
+    return [...new Set(broken)]
   } catch (error) {
     return [line((error as Error).message)] // the page did not load
   } finally {
     await page.close()
   }
-  return [...errors]
 }
 
 /** Takes the edit of a hot update check that was stopped out of the source file. */
@@ -233,7 +238,7 @@ export async function checkDevelop(
           try {
             result.hmrMs = await hotUpdate(browser, origin, cwd, site.hmr)
           } catch (error) {
-            hmrError = (error as Error).message.split("\n")[0]!.slice(0, 200)
+            hmrError = line((error as Error).message)
           }
         }
       } finally {

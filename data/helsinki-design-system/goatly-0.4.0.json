@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "site": "helsinki-design-system",
+  "target": "goatly-0.4.0",
+  "version": "0.4.0",
+  "commit": "b0d23341b91091a410717d5efac454d6e3baf77e",
+  "base": "077eafbe842ba28062b2032f5a364585ec54adc5",
+  "date": "2026-12-16",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4,
+    "memoryGB": 16,
+    "os": "Ubuntu 24.04.5 LTS",
+    "node": "24.22.3"
+  },
+  "offline": "netns",
+  "blocked": [],
+  "installMB": 863,
+  "build": {
+    "cold": {
+      "ok": true,
+      "seconds": {
+        "median": 10.32,
+        "min": 9.57,
+        "max": 14.51,
+        "runs": [14.51, 10.32, 9.57]
+      },
+      "peakMemoryMB": {
+        "median": 1501,
+        "min": 1321,
+        "max": 1505,
+        "runs": [1501, 1321, 1505]
+      },
+      "steps": [
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 3.58
+        },
+        {
+          "name": "build static HTML for pages",
+          "seconds": 1.104
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.704
+        },
+        {
+          "name": "createPages",
+          "seconds": 0.51
+        }
+      ]
+    },
+    "warm": {
+      "ok": true,
+      "seconds": {
+        "median": 5.97,
+        "min": 5.94,
+        "max": 6.5,
+        "runs": [5.97, 6.5, 5.94]
+      },
+      "peakMemoryMB": {
+        "median": 1296,
+        "min": 1274,
+        "max": 1419,
+        "runs": [1296, 1419, 1274]
+      },
+      "steps": [
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 3.458
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.642
+        }
+      ]
+    }
+  },
+  "develop": {
+    "ok": true,
+    "firstPageSeconds": {
+      "median": 8.31,
+      "min": 8.17,
+      "max": 8.39,
+      "runs": [8.17, 8.31, 8.39]
+    },
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "seconds": 0.11,
+        "errors": []
+      },
+      {
+        "path": "/components/button/",
+        "status": 200,
+        "seconds": 0.17,
+        "errors": []
+      },
+      {
+        "path": "/foundation/design-tokens/colour/",
+        "status": 200,
+        "seconds": 0.13,
+        "errors": []
+      }
+    ],
+    "hmrMs": {
+      "median": 181,
+      "min": 129,
+      "max": 219,
+      "runs": [219, 181, 129]
+    }
+  },
+  "output": {
+    "pages": 275,
+    "htmlFiles": 275,
+    "sizeMB": 65.9,
+    "jsMB": 5.4,
+    "sitemap": null,
+    "sample": {
+      "404.html": "e3b0c44298fc1c14",
+      "about/releases/index.html": "e3b0c44298fc1c14",
+      "components/accordion/index.html": "e3b0c44298fc1c14",
+      "components/breadcrumb/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/breadcrumb/customisation/index.html": "e3b0c44298fc1c14",
+      "components/breadcrumb/tabs/index.html": "e3b0c44298fc1c14",
+      "components/button/code/index.html": "e3b0c44298fc1c14",
+      "components/checkbox/code/index.html": "e3b0c44298fc1c14",
+      "components/checkbox/customisation/index.html": "e3b0c44298fc1c14",
+      "components/date-input/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/date-input/tabs/index.html": "e3b0c44298fc1c14",
+      "components/dialog/index.html": "e3b0c44298fc1c14",
+      "components/dialog/tabs/index.html": "e3b0c44298fc1c14",
+      "components/file-input/code/index.html": "e3b0c44298fc1c14",
+      "components/hero/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/icon/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/icon/index.html": "e3b0c44298fc1c14",
+      "components/koros/customisation/index.html": "e3b0c44298fc1c14",
+      "components/linkbox/index.html": "e3b0c44298fc1c14",
+      "components/login/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/notification/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/notification/code/index.html": "e3b0c44298fc1c14",
+      "components/notification/scss/index.html": "e3b0c44298fc1c14",
+      "components/notification/tabs/index.html": "e3b0c44298fc1c14",
+      "components/phone-input/code/index.html": "e3b0c44298fc1c14",
+      "components/radio-button/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/radio-button/tabs/index.html": "e3b0c44298fc1c14",
+      "components/select/tabs/index.html": "e3b0c44298fc1c14",
+      "components/selection-group/tabs/index.html": "e3b0c44298fc1c14",
+      "components/side-navigation/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/step-by-step/tabs/index.html": "e3b0c44298fc1c14",
+      "components/tag/customisation/index.html": "e3b0c44298fc1c14",
+      "components/text-area/code/index.html": "e3b0c44298fc1c14",
+      "components/text-area/tabs/index.html": "e3b0c44298fc1c14",
+      "components/text-input/accessibility/index.html": "e3b0c44298fc1c14",
+      "foundation/guidelines/checkbox-radiobutton-toggle/index.html": "e3b0c44298fc1c14",
+      "getting-started/tutorials/migrate-to-3.0.0/index.html": "e3b0c44298fc1c14",
+      "getting-started/tutorials/migrate-to-5.0.0/index.html": "e3b0c44298fc1c14",
+      "index.html": "e3b0c44298fc1c14",
+      "patterns/index.html": "e3b0c44298fc1c14"
+    }
+  },
+  "parity": {
+    "pages": {
+      "gatsby": 275,
+      "goatly": 275
+    },
+    "sitemap": null,
+    "html": {
+      "sampled": 40,
+      "equal": 40,
+      "different": []
+    }
+  },
+  "adjustments": {
+    "commits": [
+      {
+        "sha": "42996d8e4fcada5a511ea30160aedeff3868a2d9",
+        "kind": "dep",
+        "subject": "install goatly 0.4.0 as gatsby and @goatly/mdx as gatsby-plugin-mdx",
+        "added": 5,
+        "removed": 3
+      },
+      {
+        "sha": "3c8c7d71f4ef9d27cfe758f6fa3407a3d1d27440",
+        "kind": "config",
+        "subject": "replace webpack features with Vite settings",
+        "added": 46,
+        "removed": 1
+      },
+      {
+        "sha": "b0d23341b91091a410717d5efac454d6e3baf77e",
+        "kind": "source",
+        "subject": "remove imports of names that hds-react does not export",
+        "added": 3,
+        "removed": 6
+      }
+    ],
+    "lines": {
+      "dep": {
+        "added": 5,
+        "removed": 3
+      },
+      "config": {
+        "added": 46,
+        "removed": 1
+      },
+      "source": {
+        "added": 3,
+        "removed": 6
+      }
+    },
+    "files": {
+      "dep": 2,
+      "config": 1,
+      "source": 6
+    }
+  }
+}

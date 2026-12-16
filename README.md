@@ -23,15 +23,15 @@ version.
 
 ## Sites
 
-| Site                                               | Proof repository                                                                           | Pages   |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------- |
-| [freeCodeCamp](https://www.freecodecamp.org/learn) | [proof_freecodecamp](https://github.com/goatly-org/proof_freecodecamp)                     | 19,500  |
-| [Jenkins plugin site](https://plugins.jenkins.io)  | [proof_jenkins-plugin-site](https://github.com/goatly-org/proof_jenkins-plugin-site)       | 10,900  |
-| [PostHog](https://posthog.com)                     | [proof_posthog.com](https://github.com/goatly-org/proof_posthog.com)                       | pending |
-| [eBPF](https://ebpf.io)                            | [proof_ebpf.io-website](https://github.com/goatly-org/proof_ebpf.io-website)               | 2,300   |
-| [TypeScript](https://www.typescriptlang.org)       | [proof_typescript-website](https://github.com/goatly-org/proof_typescript-website)         | 400     |
-| [Helsinki Design System](https://hds.hel.fi)       | [proof_helsinki-design-system](https://github.com/goatly-org/proof_helsinki-design-system) | 300     |
-| [CMS Design System](https://design.cms.gov)        | [proof_cmsgov-design-system](https://github.com/goatly-org/proof_cmsgov-design-system)     | 100     |
+| Site                                               | Proof repository                                                                           | Pages  |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------ |
+| [freeCodeCamp](https://www.freecodecamp.org/learn) | [proof_freeCodeCamp](https://github.com/goatly-org/proof_freeCodeCamp)                     | 19,500 |
+| [Jenkins plugin site](https://plugins.jenkins.io)  | [proof_jenkins-plugin-site](https://github.com/goatly-org/proof_jenkins-plugin-site)       | 10,900 |
+| [PostHog](https://posthog.com)                     | [proof_posthog.com](https://github.com/goatly-org/proof_posthog.com)                       | 3,900  |
+| [eBPF](https://ebpf.io)                            | [proof_ebpf.io-website](https://github.com/goatly-org/proof_ebpf.io-website)               | 2,300  |
+| [TypeScript](https://www.typescriptlang.org)       | [proof_TypeScript-Website](https://github.com/goatly-org/proof_TypeScript-Website)         | 400    |
+| [Helsinki Design System](https://hds.hel.fi)       | [proof_helsinki-design-system](https://github.com/goatly-org/proof_helsinki-design-system) | 300    |
+| [CMS Design System](https://design.cms.gov)        | [proof_cmsgov-design-system](https://github.com/goatly-org/proof_cmsgov-design-system)     | 100    |
 
 ## Use
 
@@ -80,6 +80,10 @@ a site must not find the monitor's own packages.
    a source file three times and takes the time until the open page shows each edit.
 5. **Parity.** Page count, the sitemap's URL set, and the visible text of 40 pages (home, 404, and
    38 picked by a hash of the path) are compared with the baseline's.
+
+`monitor record <site>` builds the baseline with the network and writes the snapshot. `bench`
+does this first for a site that has no snapshot in the repository. That is the case for PostHog:
+its API data contains community profiles and posts, so its snapshot is not committed.
 
 Peak memory is the highest proportional set size (PSS) of the build's whole process tree, sampled
 once per second. Compare absolute numbers only between results whose `machine` is the same.

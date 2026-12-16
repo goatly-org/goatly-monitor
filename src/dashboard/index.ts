@@ -560,7 +560,9 @@ export function renderDashboard(sites: Site[], resultsOf: (site: string) => Resu
   const sample =
     (rows.find((row) => row.goatly) ?? rows.find((row) => row.gatsby))?.goatly ??
     rows.find((row) => row.gatsby)?.gatsby
-  const gatsbyVersion = rows.find((row) => row.gatsby)?.gatsby?.version
+  // the sites are on different versions of Gatsby: name the version only if it is one
+  const gatsbyVersions = new Set(rows.flatMap((row) => (row.gatsby ? [row.gatsby.version] : [])))
+  const gatsbyName = gatsbyVersions.size === 1 ? `Gatsby ${[...gatsbyVersions][0]}` : "Gatsby"
 
   const page = html`<!DOCTYPE html>
     <html lang="en">
@@ -600,8 +602,8 @@ ${raw(metrics.map((m) => `#performance:has(#metric-${m.id}:checked) #panel-${m.i
           <p class="lead">
             Each site is an open-source Gatsby site at a pinned commit. For every goatly release, a
             branch holds only the changes that goatly needs. This page shows how large those changes
-            are, whether goatly builds the same pages, and how its builds compare with
-            Gatsby${gatsbyVersion ? ` ${gatsbyVersion}` : ""} on the same machine.
+            are, whether goatly builds the same pages, and how its builds compare with ${gatsbyName}
+            on the same machine.
           </p>
 
           ${
@@ -664,7 +666,7 @@ ${raw(metrics.map((m) => `#performance:has(#metric-${m.id}:checked) #panel-${m.i
                 html`<div class="card panel" id="panel-${metric.id}">
                   <p>${metric.explain}</p>
                   <ul class="legend">
-                    <li class="gatsby"><i></i>Gatsby ${gatsbyVersion}</li>
+                    <li class="gatsby"><i></i>${gatsbyName}</li>
                     <li class="goatly"><i></i>goatly ${latest}</li>
                   </ul>
                   ${bars(metric, measured)}${trends(metric, measured, versions)}

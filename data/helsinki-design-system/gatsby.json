@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "site": "helsinki-design-system",
+  "target": "gatsby",
+  "version": "5.16.1",
+  "commit": "077eafbe842ba28062b2032f5a364585ec54adc5",
+  "base": "077eafbe842ba28062b2032f5a364585ec54adc5",
+  "date": "2026-12-16",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4,
+    "memoryGB": 16,
+    "os": "Ubuntu 24.04.5 LTS",
+    "node": "24.22.3"
+  },
+  "offline": "netns",
+  "blocked": [],
+  "installMB": 1155,
+  "build": {
+    "cold": {
+      "ok": true,
+      "seconds": {
+        "median": 70.79,
+        "min": 67.01,
+        "max": 82.23,
+        "runs": [82.23, 67.01, 70.79]
+      },
+      "peakMemoryMB": {
+        "median": 3200,
+        "min": 3106,
+        "max": 3445,
+        "runs": [3445, 3106, 3200]
+      },
+      "steps": [
+        {
+          "name": "Building production JavaScript and CSS bundles",
+          "seconds": 35.88
+        },
+        {
+          "name": "Building HTML renderer",
+          "seconds": 22.914
+        },
+        {
+          "name": "Building static HTML for pages",
+          "seconds": 2.219
+        },
+        {
+          "name": "compile gatsby files",
+          "seconds": 1.284
+        },
+        {
+          "name": "createPages",
+          "seconds": 1.117
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 0.963
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 0.755
+        },
+        {
+          "name": "stitching slices",
+          "seconds": 0.723
+        }
+      ]
+    },
+    "warm": {
+      "ok": true,
+      "seconds": {
+        "median": 49.53,
+        "min": 49.14,
+        "max": 49.73,
+        "runs": [49.14, 49.73, 49.53]
+      },
+      "peakMemoryMB": {
+        "median": 3016,
+        "min": 2904,
+        "max": 3037,
+        "runs": [3016, 3037, 2904]
+      },
+      "steps": [
+        {
+          "name": "Building production JavaScript and CSS bundles",
+          "seconds": 24.843
+        },
+        {
+          "name": "Building HTML renderer",
+          "seconds": 13.246
+        },
+        {
+          "name": "Building static HTML for pages",
+          "seconds": 2.323
+        },
+        {
+          "name": "compile gatsby files",
+          "seconds": 1.982
+        },
+        {
+          "name": "createPages",
+          "seconds": 1.177
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 0.943
+        },
+        {
+          "name": "stitching slices",
+          "seconds": 0.559
+        }
+      ]
+    }
+  },
+  "develop": {
+    "ok": true,
+    "firstPageSeconds": {
+      "median": 54.39,
+      "min": 52.7,
+      "max": 54.99,
+      "runs": [54.99, 54.39, 52.7]
+    },
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "seconds": 0.01,
+        "errors": []
+      },
+      {
+        "path": "/components/button/",
+        "status": 200,
+        "seconds": 0.01,
+        "errors": []
+      },
+      {
+        "path": "/foundation/design-tokens/colour/",
+        "status": 200,
+        "seconds": 0.01,
+        "errors": []
+      }
+    ],
+    "hmrMs": {
+      "median": 1753,
+      "min": 1726,
+      "max": 1772,
+      "runs": [1772, 1726, 1753]
+    }
+  },
+  "output": {
+    "pages": 275,
+    "htmlFiles": 276,
+    "sizeMB": 172.8,
+    "jsMB": 13.5,
+    "sitemap": null,
+    "sample": {
+      "404.html": "e3b0c44298fc1c14",
+      "about/releases/index.html": "e3b0c44298fc1c14",
+      "components/accordion/index.html": "e3b0c44298fc1c14",
+      "components/breadcrumb/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/breadcrumb/customisation/index.html": "e3b0c44298fc1c14",
+      "components/breadcrumb/tabs/index.html": "e3b0c44298fc1c14",
+      "components/button/code/index.html": "e3b0c44298fc1c14",
+      "components/checkbox/code/index.html": "e3b0c44298fc1c14",
+      "components/checkbox/customisation/index.html": "e3b0c44298fc1c14",
+      "components/date-input/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/date-input/tabs/index.html": "e3b0c44298fc1c14",
+      "components/dialog/index.html": "e3b0c44298fc1c14",
+      "components/dialog/tabs/index.html": "e3b0c44298fc1c14",
+      "components/file-input/code/index.html": "e3b0c44298fc1c14",
+      "components/hero/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/icon/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/icon/index.html": "e3b0c44298fc1c14",
+      "components/koros/customisation/index.html": "e3b0c44298fc1c14",
+      "components/linkbox/index.html": "e3b0c44298fc1c14",
+      "components/login/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/notification/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/notification/code/index.html": "e3b0c44298fc1c14",
+      "components/notification/scss/index.html": "e3b0c44298fc1c14",
+      "components/notification/tabs/index.html": "e3b0c44298fc1c14",
+      "components/phone-input/code/index.html": "e3b0c44298fc1c14",
+      "components/radio-button/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/radio-button/tabs/index.html": "e3b0c44298fc1c14",
+      "components/select/tabs/index.html": "e3b0c44298fc1c14",
+      "components/selection-group/tabs/index.html": "e3b0c44298fc1c14",
+      "components/side-navigation/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/step-by-step/tabs/index.html": "e3b0c44298fc1c14",
+      "components/tag/customisation/index.html": "e3b0c44298fc1c14",
+      "components/text-area/code/index.html": "e3b0c44298fc1c14",
+      "components/text-area/tabs/index.html": "e3b0c44298fc1c14",
+      "components/text-input/accessibility/index.html": "e3b0c44298fc1c14",
+      "foundation/guidelines/checkbox-radiobutton-toggle/index.html": "e3b0c44298fc1c14",
+      "getting-started/tutorials/migrate-to-3.0.0/index.html": "e3b0c44298fc1c14",
+      "getting-started/tutorials/migrate-to-5.0.0/index.html": "e3b0c44298fc1c14",
+      "index.html": "e3b0c44298fc1c14",
+      "patterns/index.html": "e3b0c44298fc1c14"
+    }
+  }
+}

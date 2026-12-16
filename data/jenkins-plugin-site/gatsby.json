@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "site": "jenkins-plugin-site",
+  "target": "gatsby",
+  "version": "5.16.1",
+  "commit": "d289b83b24e3278bd9fb11c1dcae6dc2321ab4d1",
+  "base": "d289b83b24e3278bd9fb11c1dcae6dc2321ab4d1",
+  "date": "2026-12-16",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4,
+    "memoryGB": 16,
+    "os": "Ubuntu 24.04.5 LTS",
+    "node": "22.23.5"
+  },
+  "offline": "netns",
+  "blocked": [],
+  "installMB": 1107,
+  "build": {
+    "cold": {
+      "ok": true,
+      "seconds": {
+        "median": 111.93,
+        "min": 108.27,
+        "max": 119.92,
+        "runs": [119.92, 108.27, 111.93]
+      },
+      "peakMemoryMB": {
+        "median": 2857,
+        "min": 2559,
+        "max": 3140,
+        "runs": [2857, 3140, 2559]
+      },
+      "steps": [
+        {
+          "name": "Running gatsby-plugin-sharp.IMAGE_PROCESSING jobs",
+          "seconds": 33.685
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 27.065
+        },
+        {
+          "name": "building schema",
+          "seconds": 23.266
+        },
+        {
+          "name": "fetch plugins info",
+          "seconds": 21.101
+        },
+        {
+          "name": "Building HTML renderer",
+          "seconds": 15.477
+        },
+        {
+          "name": "Building production JavaScript and CSS bundles",
+          "seconds": 10.143
+        },
+        {
+          "name": "Building static HTML for pages",
+          "seconds": 9.287
+        },
+        {
+          "name": "run queries in workers",
+          "seconds": 7.853
+        },
+        {
+          "name": "Fetching 'https://raw.githubusercontent.com/jenkinsci/bom/master/bom-weekly/pom.xml'",
+          "seconds": 7.59
+        },
+        {
+          "name": "fetch plugin versions",
+          "seconds": 5.887
+        },
+        {
+          "name": "stitching slices",
+          "seconds": 4.121
+        },
+        {
+          "name": "createPages",
+          "seconds": 3.376
+        }
+      ]
+    },
+    "warm": {
+      "ok": true,
+      "seconds": {
+        "median": 65.73,
+        "min": 58.86,
+        "max": 65.97,
+        "runs": [58.86, 65.97, 65.73]
+      },
+      "peakMemoryMB": {
+        "median": 2173,
+        "min": 1927,
+        "max": 2175,
+        "runs": [2173, 2175, 1927]
+      },
+      "steps": [
+        {
+          "name": "building schema",
+          "seconds": 20.958
+        },
+        {
+          "name": "Building static HTML for pages",
+          "seconds": 11.377
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 10.064
+        },
+        {
+          "name": "fetch plugins info",
+          "seconds": 6.459
+        },
+        {
+          "name": "stitching slices",
+          "seconds": 4.173
+        },
+        {
+          "name": "createPages",
+          "seconds": 3.406
+        },
+        {
+          "name": "compile gatsby files",
+          "seconds": 2.933
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 2.78
+        },
+        {
+          "name": "fetch plugin versions",
+          "seconds": 2.757
+        },
+        {
+          "name": "run queries in workers",
+          "seconds": 2.08
+        },
+        {
+          "name": "load plugins",
+          "seconds": 1.294
+        },
+        {
+          "name": "Fetching 'https://updates.jenkins.io/plugin-versions.json'",
+          "seconds": 0.951
+        }
+      ]
+    }
+  },
+  "develop": {
+    "ok": false,
+    "firstPageSeconds": {
+      "median": 101.99,
+      "min": 99.95,
+      "max": 103.62,
+      "runs": [101.99, 99.95, 103.62]
+    },
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "seconds": 0.08,
+        "errors": [
+          "Network Error"
+        ]
+      },
+      {
+        "path": "/git/",
+        "status": 200,
+        "seconds": 0.06,
+        "errors": []
+      },
+      {
+        "path": "/ui/search/",
+        "status": 200,
+        "seconds": 0.05,
+        "errors": []
+      }
+    ],
+    "hmrMs": null,
+    "error": "/: Network Error; the page did not show an edit of src/templates/index.jsx within 60 seconds"
+  },
+  "output": {
+    "pages": 10930,
+    "htmlFiles": 10931,
+    "sizeMB": 650.6,
+    "jsMB": 1.3,
+    "sitemap": {
+      "urls": 10928,
+      "hash": "7d61c45c3bbb24ae"
+    },
+    "sample": {
+      "404.html": "d098b92f92c1304f",
+      "appdynamics-dashboard/index.html": "ae8c3799ec07f958",
+      "aws-codecommit-trigger/index.html": "3f160fc301466d0a",
+      "azure-commons/issues/index.html": "facd13c2d5cbe584",
+      "azure-sdk/releases/index.html": "827f129609f37467",
+      "bitkeeper/healthscore/index.html": "f920884afa83d450",
+      "blueocean-dashboard/releases/index.html": "d87105c47b20353f",
+      "blueocean-events/dependencies/index.html": "e8d94f18f85c01f1",
+      "buckminster/issues/index.html": "69bdeb3c838b81e1",
+      "build-symlink/index.html": "9a3c952e3a6b261f",
+      "checks-api/issues/index.html": "f1f5f245a8758b02",
+      "cloudfoundry/dependencies/index.html": "ecd6db55653cf081",
+      "compuware-strobe-measurement/dependencies/index.html": "03c07f5d4f627e29",
+      "dbforge-devops-automation-for-sqlserver/issues/index.html": "e6385a916faf257c",
+      "deployment-sphere/dependencies/index.html": "36727ae9b0f1be43",
+      "file-operations/releases/index.html": "f992394b4095a628",
+      "files-found-trigger/dependencies/index.html": "c48b3b047b0e4904",
+      "github-issues/index.html": "6fec5ba8ef4b1c61",
+      "gitlab-kubernetes-credentials/index.html": "bbe2a1e1124b24c1",
+      "index.html": "daa0cd6abe5d82d6",
+      "influxdb-query/issues/index.html": "f479e6e4e8568195",
+      "ivy-report/healthscore/index.html": "cd54941c5c8f55f4",
+      "jdcloud-codedeploy/issues/index.html": "f68aa08320bce59d",
+      "jetbrains-space/releases/index.html": "89f8ab0e16e89fb0",
+      "list-command/dependencies/index.html": "ca82ad7b61e366ca",
+      "ontrack/issues/index.html": "d245fc92a0d14cc3",
+      "pangolin-testrail-connector/issues/index.html": "e0ca4e67ce70b295",
+      "pipeline-deploymon/index.html": "3d0eee2e05397cb0",
+      "pipeline-input-notification/index.html": "6b2361fb3677038a",
+      "proxmox-cloud/releases/index.html": "614cbeb79289790a",
+      "qrebel/issues/index.html": "9481435d39bf74e6",
+      "rapid7-insightvm-container-assessment/healthscore/index.html": "db600accd5bf0a49",
+      "rest-list-parameter/dependencies/index.html": "2e9b52b37f8e380e",
+      "selenium-builder/dependencies/index.html": "01c3b702bcbf03c5",
+      "sonar/dependencies/index.html": "63d86767eda3d84c",
+      "sweagle/dependencies/index.html": "f344e0805ff17de8",
+      "transifex/issues/index.html": "85773e5c45aac294",
+      "tuxdroid/releases/index.html": "1a70f562d4eadfe5",
+      "variables-replace-plugin/dependencies/index.html": "557c33d04c6bcc6b",
+      "view-job-filters/issues/index.html": "d9ac2e6efeccdf0a"
+    }
+  }
+}

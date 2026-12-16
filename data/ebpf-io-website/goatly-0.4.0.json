@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "site": "ebpf-io-website",
+  "target": "goatly-0.4.0",
+  "version": "0.4.0",
+  "commit": "ef4ac9d400077185aad731e6eae0811803a7a63e",
+  "base": "2fe81354d57314daaa0d2dc58843b5d9fd20c406",
+  "date": "2026-12-16",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4,
+    "memoryGB": 16,
+    "os": "Ubuntu 24.04.5 LTS",
+    "node": "22.23.5"
+  },
+  "offline": "netns",
+  "blocked": [],
+  "installMB": 432,
+  "build": {
+    "cold": {
+      "ok": true,
+      "seconds": {
+        "median": 95.78,
+        "min": 94.52,
+        "max": 135.66,
+        "runs": [135.66, 94.52, 95.78]
+      },
+      "peakMemoryMB": {
+        "median": 2878,
+        "min": 2735,
+        "max": 2931,
+        "runs": [2931, 2735, 2878]
+      },
+      "steps": [
+        {
+          "name": "Waiting for jobs to finish",
+          "seconds": 44.929
+        },
+        {
+          "name": "run page queries and build static HTML",
+          "seconds": 32.287
+        },
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 14.402
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 1.203
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.562
+        }
+      ]
+    },
+    "warm": {
+      "ok": true,
+      "seconds": {
+        "median": 7.81,
+        "min": 7.23,
+        "max": 7.98,
+        "runs": [7.81, 7.23, 7.98]
+      },
+      "peakMemoryMB": {
+        "median": 1145,
+        "min": 1096,
+        "max": 1195,
+        "runs": [1096, 1195, 1145]
+      },
+      "steps": [
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 4.9
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.577
+        }
+      ]
+    }
+  },
+  "develop": {
+    "ok": false,
+    "firstPageSeconds": {
+      "median": 130.46,
+      "min": 130.33,
+      "max": 131.69,
+      "runs": [131.69, 130.33, 130.46]
+    },
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "seconds": 0.05,
+        "errors": [
+          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=b00f692e' does not provide an export named 'useTranslation'",
+          "the page rendered nothing"
+        ]
+      },
+      {
+        "path": "/what-is-ebpf/",
+        "status": 200,
+        "seconds": 1.84,
+        "errors": [
+          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=b00f692e' does not provide an export named 'useI18next'",
+          "the page rendered nothing"
+        ]
+      },
+      {
+        "path": "/blog/",
+        "status": 200,
+        "seconds": 0.45,
+        "errors": [
+          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=b00f692e' does not provide an export named 'useI18next'",
+          "the page rendered nothing"
+        ]
+      }
+    ],
+    "hmrMs": null,
+    "error": "/: The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=b00f692e' does not provide an export named 'useTranslation'; the page did not show an edit of src/pages/index.jsx within 60 seconds"
+  },
+  "output": {
+    "pages": 2280,
+    "htmlFiles": 2288,
+    "sizeMB": 600.9,
+    "jsMB": 3.3,
+    "sitemap": {
+      "urls": 2278,
+      "hash": "6bf3b278786ea3e5"
+    },
+    "sample": {
+      "404.html": "8b157098c9c11fca",
+      "blog/categories/technology/16/index.html": "9a8ae5fde460a6a5",
+      "es/blog/41/index.html": "aef56aff224b4b65",
+      "es/blog/46/index.html": "e37af0785d22533b",
+      "es/blog/categories/external/21/index.html": "d97020351c15004a",
+      "es/summit-2027/index.html": "9d0771358466dee3",
+      "fosdem-2025.html": "8f6a02792fd91b3e",
+      "fr-fr/blog/12/index.html": "81ba2375c69120ec",
+      "fr-fr/blog/categories/external/31/index.html": "224301c9e8a0f128",
+      "hi-in/blog/ebpf-updates-2021-02/index.html": "774fb06e821b503b",
+      "index.html": "3bb7c5fd66776302",
+      "it-it/blog/categories/external/22/index.html": "fa8da5599c004bc1",
+      "it-it/blog/categories/technology/20/index.html": "4abae0979e1065ee",
+      "ja/blog/categories/external/21/index.html": "7e6792a7dc673617",
+      "ja/blog/cloudflare-replatforming-2/index.html": "208d5e30b1e3572e",
+      "ja/blog/cloudflare-replatforming-5/index.html": "8c9a28f7c48901cf",
+      "ja/blog/ebpf-updates-intro/index.html": "3ee6c2af5c944ae6",
+      "ja/blog/support-for-tolkien-ring/index.html": "7636a138a43f4f3c",
+      "ja/summit-2023-talks/index.html": "7fc44452ade3f497",
+      "ko-kr/blog/categories/external/12/index.html": "4470ad7bf92b8c9b",
+      "ko-kr/blog/launching-excel-bpf/index.html": "77683efd531d71c0",
+      "ko-kr/summit-2024-talks/index.html": "a68b0a3d5df61b23",
+      "pt-br/blog/11/index.html": "de5ccae60bd01178",
+      "pt-br/blog/43/index.html": "4979af205235f64a",
+      "pt-br/blog/7/index.html": "16b1df5715c8ec4a",
+      "pt/blog/25/index.html": "d570ae89c90a9fd0",
+      "pt/blog/categories/technology/4/index.html": "c2c124b3280b5016",
+      "pt/blog/categories/technology/6/index.html": "6dc842d1c2336521",
+      "sw/404.html": "cba6b83924d282d5",
+      "sw/blog/19/index.html": "e578a527429aa98b",
+      "sw/blog/25/index.html": "223b6215bf8e6db5",
+      "sw/blog/9/index.html": "6c6fd65d10567d92",
+      "zh-hans/blog/14/index.html": "81faff6029b68be2",
+      "zh-hans/blog/49/index.html": "5d0e7968c80973e9",
+      "zh-hans/blog/categories/how-to/5/index.html": "19f1a6fe441a4a82",
+      "zh-hans/blog/categories/how-to/9/index.html": "be7fdab53e0570bf",
+      "zh-hans/blog/categories/technology/2/index.html": "237862f00f6839ce",
+      "zh-hant/blog/47/index.html": "99bbbec1052ab78c",
+      "zh-hant/blog/categories/external/30/index.html": "2f1725416e12db91",
+      "zh-hant/summit-2027/index.html": "9d0771358466dee3"
+    }
+  },
+  "parity": {
+    "pages": {
+      "gatsby": 2280,
+      "goatly": 2280
+    },
+    "sitemap": {
+      "equal": true,
+      "missing": 0,
+      "extra": 0,
+      "examples": []
+    },
+    "html": {
+      "sampled": 40,
+      "equal": 21,
+      "different": [
+        {
+          "path": "es/blog/41/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "es/blog/46/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "es/blog/categories/external/21/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "fr-fr/blog/12/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "hi-in/blog/ebpf-updates-2021-02/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "it-it/blog/categories/technology/20/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "ja/blog/categories/external/21/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "ko-kr/blog/categories/external/12/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "pt-br/blog/11/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "pt-br/blog/43/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "pt-br/blog/7/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "pt/blog/25/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "pt/blog/categories/technology/4/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "pt/blog/categories/technology/6/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "sw/blog/19/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "sw/blog/25/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "sw/blog/9/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "zh-hans/blog/14/index.html",
+          "gatsby": "",
+          "goatly": ""
+        },
+        {
+          "path": "zh-hans/blog/categories/how-to/5/index.html",
+          "gatsby": "",
+          "goatly": ""
+        }
+      ]
+    }
+  },
+  "adjustments": {
+    "commits": [
+      {
+        "sha": "53916f4023c6e6f3dc0ccb216894488ad9f92ea8",
+        "kind": "dep",
+        "subject": "install goatly 0.4.0 as gatsby and @goatly/mdx as gatsby-plugin-mdx",
+        "added": 9,
+        "removed": 4
+      },
+      {
+        "sha": "ce0e7d7b100d03e64371b9f6590544233265d58e",
+        "kind": "config",
+        "subject": "adapt gatsby-config to goatly 0.4.0",
+        "added": 28,
+        "removed": 15
+      },
+      {
+        "sha": "93912a5f6e33f14e568e068dedc05d9612d59f8e",
+        "kind": "source",
+        "subject": "declare MdxFields.author and give gatsby-plugin-netlify its stats file",
+        "added": 11,
+        "removed": 0
+      },
+      {
+        "sha": "ef4ac9d400077185aad731e6eae0811803a7a63e",
+        "kind": "source",
+        "subject": "close unterminated frontmatter and escape {{preview}} in 16 posts",
+        "added": 25,
+        "removed": 18
+      }
+    ],
+    "lines": {
+      "dep": {
+        "added": 9,
+        "removed": 4
+      },
+      "config": {
+        "added": 28,
+        "removed": 15
+      },
+      "source": {
+        "added": 36,
+        "removed": 18
+      }
+    },
+    "files": {
+      "dep": 1,
+      "config": 1,
+      "source": 18
+    }
+  }
+}

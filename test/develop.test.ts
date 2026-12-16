@@ -13,7 +13,9 @@ import fs from "node:fs"
 import http from "node:http"
 const page = (body) => '<div id="___gatsby"><p>' + body + "</p></div>"
 const pages = {
-  "/": () => page("home") + '<script>fetch("https://other.example/data.json")</script>',
+  "/": () =>
+    page("home") +
+    '<script>fetch("https://other.example/a"); fetch("https://other.example/b").catch(() => { throw new Error("Network Error") })</script>',
   "/broken/": () => page("broken") + '<script>throw new Error("boom")</script>',
   "/edited/": () =>
     page("") +

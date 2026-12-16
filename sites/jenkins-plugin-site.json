@@ -16,9 +16,9 @@
   "routes": ["/", "/git/", "/ui/search/"],
   "pages": 10930,
   "hmr": {
-    "file": "src/templates/index.jsx",
-    "find": "Discover the 2300+ community contributed Jenkins plugins",
-    "route": "/"
+    "file": "src/components/PluginPageLayout.jsx",
+    "find": "Maintainers",
+    "route": "/git/"
   },
   "remote": "Plugin data from updates.jenkins.io, plugins.jenkins.io and other Jenkins services",
   "volatile": ["\\b(a|an|\\d+) (second|minute|hour|day|month|year)s? ago\\b"]

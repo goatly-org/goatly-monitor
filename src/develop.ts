@@ -15,7 +15,7 @@ const FIRST_PAGE_TIMEOUT = 20 * 60_000
  */
 const LOCAL_ONLY = ["--no-proxy-server", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"]
 /** What a page reports when a request of its own did not get through. */
-const NETWORK_ERROR = /failed to fetch|networkerror|load failed|net::ERR_/i
+const NETWORK_ERROR = /failed to fetch|network ?error|load failed|net::ERR_/i
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 function freePort(): Promise<number> {

@@ -108,7 +108,8 @@ A site is one file in `sites/`. [`src/types.ts`](src/types.ts) documents every f
   "develop": "yarn gatsby develop -p {port}",
   "routes": ["/", "/git/", "/ui/search/"], // develop must serve these
   "pages": 10930, // pages of the baseline
-  "hmr": { "file": "src/templates/index.jsx", "find": "Discover the", "route": "/" }, // an edit
+  // the hot update check puts a marker after `find` and waits for it on the page at `route`
+  "hmr": { "file": "src/components/PluginPageLayout.jsx", "find": "Maintainers", "route": "/git/" },
   "remote": "Plugin data from updates.jenkins.io…", // replayed from snapshots/
 }
 ```

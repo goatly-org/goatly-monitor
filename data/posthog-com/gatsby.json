@@ -35,101 +35,105 @@
     "cold": {
       "ok": true,
       "seconds": {
-        "median": 631.14,
-        "min": 606.71,
-        "max": 660.82,
-        "runs": [660.82, 606.71, 631.14]
+        "median": 637.9,
+        "min": 635.85,
+        "max": 697.59,
+        "runs": [637.9, 635.85, 697.59]
       },
       "peakMemoryMB": {
-        "median": 10027,
-        "min": 9204,
-        "max": 10302,
-        "runs": [9204, 10302, 10027]
+        "median": 9157,
+        "min": 9124,
+        "max": 9534,
+        "runs": [9157, 9124, 9534]
       },
       "steps": [
         {
           "name": "Building production JavaScript and CSS bundles",
-          "seconds": 198.658
+          "seconds": 209.203
         },
         {
           "name": "Building HTML renderer",
-          "seconds": 119.315
+          "seconds": 116.801
         },
         {
           "name": "run queries in workers",
-          "seconds": 100.977
+          "seconds": 95.568
         },
         {
           "name": "Building static HTML for pages",
-          "seconds": 69.69
+          "seconds": 64.827
         },
         {
           "name": "onPostBuild",
-          "seconds": 53.069
+          "seconds": 49.125
         },
         {
           "name": "source and transform nodes",
-          "seconds": 36.979
-        },
-        {
-          "name": "createPages",
-          "seconds": 12.244
+          "seconds": 39.089
         },
         {
           "name": "onPreBootstrap",
-          "seconds": 10.271
+          "seconds": 11.209
+        },
+        {
+          "name": "createPages",
+          "seconds": 10.806
         },
         {
           "name": "extract queries from components",
-          "seconds": 7.741
+          "seconds": 7.638
         },
         {
           "name": "compile gatsby files",
-          "seconds": 3.469
+          "seconds": 6.594
         },
         {
           "name": "building schema",
-          "seconds": 2.703
+          "seconds": 2.549
         },
         {
           "name": "Writing page-data.json files to public directory",
-          "seconds": 1.52
-        },
-        {
-          "name": "createPagesStatefully",
-          "seconds": 0.595
-        },
-        {
-          "name": "load plugins",
-          "seconds": 0.572
-        },
-        {
-          "name": "Compiling Gatsby Functions",
-          "seconds": 0.569
+          "seconds": 1.292
         },
         {
           "name": "Execute page configs",
-          "seconds": 0.521
+          "seconds": 0.972
         },
         {
-          "name": "write out requires",
-          "seconds": 0.112
+          "name": "createPagesStatefully",
+          "seconds": 0.83
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.814
+        },
+        {
+          "name": "Compiling Gatsby Functions",
+          "seconds": 0.752
         },
         {
           "name": "copy gatsby files",
-          "seconds": 0.111
+          "seconds": 0.561
         },
         {
-          "name": "Merge worker state",
-          "seconds": 0.097
+          "name": "onPreInit",
+          "seconds": 0.282
         },
         {
-          "name": "load gatsby config",
-          "seconds": 0.078
+          "name": "write out requires",
+          "seconds": 0.151
         },
         {
           "name": "onPostBootstrap",
-          "seconds": 0.073
+          "seconds": 0.123
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.087
+        },
+        {
+          "name": "Merge worker state",
+          "seconds": 0.069
         },
         {
           "name": "initialize cache",
@@ -140,97 +144,93 @@
     "warm": {
       "ok": true,
       "seconds": {
-        "median": 264.94,
-        "min": 261.93,
-        "max": 273.29,
-        "runs": [273.29, 264.94, 261.93]
+        "median": 260.68,
+        "min": 232.55,
+        "max": 286.87,
+        "runs": [286.87, 260.68, 232.55]
       },
       "peakMemoryMB": {
-        "median": 7157,
-        "min": 6979,
-        "max": 7234,
-        "runs": [7157, 7234, 6979]
+        "median": 7250,
+        "min": 6799,
+        "max": 7441,
+        "runs": [6799, 7441, 7250]
       },
       "steps": [
         {
           "name": "Building production JavaScript and CSS bundles",
-          "seconds": 113.701
+          "seconds": 108.267
         },
         {
           "name": "Building HTML renderer",
-          "seconds": 55.129
+          "seconds": 53.736
         },
         {
           "name": "onPostBuild",
-          "seconds": 45.017
+          "seconds": 48.121
         },
         {
           "name": "createPages",
-          "seconds": 12.874
+          "seconds": 12.22
         },
         {
           "name": "source and transform nodes",
-          "seconds": 10.235
+          "seconds": 9.908
         },
         {
           "name": "extract queries from components",
-          "seconds": 6.602
+          "seconds": 6.248
         },
         {
           "name": "compile gatsby files",
-          "seconds": 5.703
+          "seconds": 3.704
         },
         {
           "name": "building schema",
-          "seconds": 1.881
+          "seconds": 2.109
         },
         {
           "name": "Execute page configs",
-          "seconds": 1.246
+          "seconds": 1.204
         },
         {
           "name": "run queries in workers",
-          "seconds": 0.759
+          "seconds": 0.862
         },
         {
           "name": "createPagesStatefully",
-          "seconds": 0.596
+          "seconds": 0.62
         },
         {
           "name": "onPreBootstrap",
-          "seconds": 0.57
+          "seconds": 0.582
         },
         {
           "name": "load plugins",
-          "seconds": 0.473
+          "seconds": 0.394
         },
         {
           "name": "Compiling Gatsby Functions",
-          "seconds": 0.355
-        },
-        {
-          "name": "copy gatsby files",
-          "seconds": 0.138
-        },
-        {
-          "name": "Writing page-data.json files to public directory",
-          "seconds": 0.111
+          "seconds": 0.376
         },
         {
           "name": "write out requires",
-          "seconds": 0.103
+          "seconds": 0.112
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.091
         },
         {
           "name": "onPostBootstrap",
-          "seconds": 0.073
+          "seconds": 0.075
         },
         {
           "name": "Cleaning up stale page-data",
-          "seconds": 0.059
+          "seconds": 0.066
         },
         {
           "name": "Checking for changed pages",
-          "seconds": 0.053
+          "seconds": 0.057
         }
       ]
     }
@@ -238,16 +238,16 @@
   "develop": {
     "ok": true,
     "firstPageSeconds": {
-      "median": 704.59,
-      "min": 704.59,
-      "max": 704.59,
-      "runs": [704.59]
+      "median": 484.35,
+      "min": 484.35,
+      "max": 484.35,
+      "runs": [484.35]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 34.57,
+        "seconds": 24.61,
         "errors": []
       },
       {
@@ -259,27 +259,27 @@
       {
         "path": "/pricing/",
         "status": 200,
-        "seconds": 0.03,
+        "seconds": 0.01,
         "errors": []
       },
       {
         "path": "/blog/",
         "status": 200,
-        "seconds": 0.03,
+        "seconds": 0.01,
         "errors": []
       },
       {
         "path": "/handbook/",
         "status": 200,
-        "seconds": 0.02,
+        "seconds": 0.01,
         "errors": []
       }
     ],
     "hmrMs": {
-      "median": 11141,
-      "min": 10572,
-      "max": 11792,
-      "runs": [11792, 10572, 11141]
+      "median": 8621,
+      "min": 8050,
+      "max": 9070,
+      "runs": [8621, 9070, 8050]
     }
   },
   "output": {

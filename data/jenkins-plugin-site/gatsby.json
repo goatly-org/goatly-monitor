@@ -32,230 +32,230 @@
     "cold": {
       "ok": true,
       "seconds": {
-        "median": 111.93,
-        "min": 108.27,
-        "max": 119.92,
-        "runs": [119.92, 108.27, 111.93]
+        "median": 133.69,
+        "min": 112.77,
+        "max": 136.04,
+        "runs": [136.04, 133.69, 112.77]
       },
       "peakMemoryMB": {
-        "median": 2857,
-        "min": 2559,
-        "max": 3140,
-        "runs": [2857, 3140, 2559]
+        "median": 2661,
+        "min": 2568,
+        "max": 3097,
+        "runs": [2568, 3097, 2661]
       },
       "steps": [
         {
           "name": "Running gatsby-plugin-sharp.IMAGE_PROCESSING jobs",
-          "seconds": 33.685
+          "seconds": 42.946
         },
         {
           "name": "source and transform nodes",
-          "seconds": 27.065
-        },
-        {
-          "name": "building schema",
-          "seconds": 23.266
+          "seconds": 32.584
         },
         {
           "name": "fetch plugins info",
-          "seconds": 21.101
+          "seconds": 25.839
+        },
+        {
+          "name": "building schema",
+          "seconds": 22.652
         },
         {
           "name": "Building HTML renderer",
-          "seconds": 15.477
+          "seconds": 20.198
         },
         {
           "name": "Building production JavaScript and CSS bundles",
-          "seconds": 10.143
+          "seconds": 12.465
         },
         {
           "name": "Building static HTML for pages",
-          "seconds": 9.287
+          "seconds": 11.695
         },
         {
           "name": "run queries in workers",
-          "seconds": 7.853
+          "seconds": 10.041
         },
         {
           "name": "Fetching 'https://raw.githubusercontent.com/jenkinsci/bom/master/bom-weekly/pom.xml'",
-          "seconds": 7.59
+          "seconds": 9.309
         },
         {
           "name": "fetch plugin versions",
-          "seconds": 5.887
+          "seconds": 6.662
         },
         {
           "name": "stitching slices",
-          "seconds": 4.121
+          "seconds": 4.971
         },
         {
           "name": "createPages",
-          "seconds": 3.376
+          "seconds": 4.476
         },
         {
           "name": "extract queries from components",
-          "seconds": 2.902
+          "seconds": 3.669
         },
         {
           "name": "Writing page-data.json and slice-data.json files to public directory",
-          "seconds": 2.372
+          "seconds": 2.947
         },
         {
           "name": "Fetching 'https://updates.jenkins.io/plugin-versions.json'",
-          "seconds": 2.224
+          "seconds": 2.252
         },
         {
           "name": "load plugins",
-          "seconds": 1.287
-        },
-        {
-          "name": "compile gatsby files",
-          "seconds": 1.077
+          "seconds": 1.698
         },
         {
           "name": "fetch plugin health score",
-          "seconds": 1.033
+          "seconds": 1.279
         },
         {
-          "name": "Fetching 'https://stats.jenkins.io/jenkins-stats/svg/202512-plugins.csv'",
-          "seconds": 0.913
+          "name": "compile gatsby files",
+          "seconds": 1.259
         },
         {
           "name": "onPostBuild",
-          "seconds": 0.759
+          "seconds": 1.145
         },
         {
-          "name": "Fetching 'https://stats.jenkins.io/jenkins-stats/svg/202510-plugins.csv'",
-          "seconds": 0.515
+          "name": "Fetching 'https://stats.jenkins.io/jenkins-stats/svg/202512-plugins.csv'",
+          "seconds": 1.112
         },
         {
           "name": "onPreBootstrap",
-          "seconds": 0.187
+          "seconds": 0.177
         },
         {
           "name": "Compiling Gatsby Functions",
-          "seconds": 0.147
+          "seconds": 0.123
         },
         {
           "name": "initialize cache",
-          "seconds": 0.102
+          "seconds": 0.108
         },
         {
           "name": "copy gatsby files",
-          "seconds": 0.064
+          "seconds": 0.067
         },
         {
           "name": "createPagesStatefully",
-          "seconds": 0.052
+          "seconds": 0.061
         },
         {
           "name": "Execute page configs",
-          "seconds": 0.052
+          "seconds": 0.058
         }
       ]
     },
     "warm": {
       "ok": true,
       "seconds": {
-        "median": 65.73,
-        "min": 58.86,
-        "max": 65.97,
-        "runs": [58.86, 65.97, 65.73]
+        "median": 68.53,
+        "min": 63.17,
+        "max": 73.02,
+        "runs": [68.53, 73.02, 63.17]
       },
       "peakMemoryMB": {
-        "median": 2173,
-        "min": 1927,
-        "max": 2175,
-        "runs": [2173, 2175, 1927]
+        "median": 2087,
+        "min": 2081,
+        "max": 2179,
+        "runs": [2087, 2179, 2081]
       },
       "steps": [
         {
           "name": "building schema",
-          "seconds": 20.958
+          "seconds": 22.251
         },
         {
           "name": "Building static HTML for pages",
-          "seconds": 11.377
+          "seconds": 11.345
         },
         {
           "name": "source and transform nodes",
-          "seconds": 10.064
+          "seconds": 11.148
         },
         {
           "name": "fetch plugins info",
-          "seconds": 6.459
+          "seconds": 7.395
         },
         {
           "name": "stitching slices",
-          "seconds": 4.173
+          "seconds": 3.769
         },
         {
           "name": "createPages",
-          "seconds": 3.406
+          "seconds": 3.125
         },
         {
           "name": "compile gatsby files",
-          "seconds": 2.933
+          "seconds": 3.09
         },
         {
           "name": "extract queries from components",
-          "seconds": 2.78
+          "seconds": 2.853
         },
         {
           "name": "fetch plugin versions",
-          "seconds": 2.757
+          "seconds": 2.816
         },
         {
           "name": "run queries in workers",
-          "seconds": 2.08
+          "seconds": 2.319
         },
         {
           "name": "load plugins",
-          "seconds": 1.294
+          "seconds": 1.641
         },
         {
           "name": "Fetching 'https://updates.jenkins.io/plugin-versions.json'",
-          "seconds": 0.951
-        },
-        {
-          "name": "Building production JavaScript and CSS bundles",
-          "seconds": 0.923
-        },
-        {
-          "name": "Building HTML renderer",
-          "seconds": 0.882
+          "seconds": 1.095
         },
         {
           "name": "onPostBuild",
-          "seconds": 0.875
+          "seconds": 1.015
+        },
+        {
+          "name": "Building production JavaScript and CSS bundles",
+          "seconds": 0.996
+        },
+        {
+          "name": "Building HTML renderer",
+          "seconds": 0.887
         },
         {
           "name": "Clean up stale nodes",
-          "seconds": 0.732
+          "seconds": 0.863
         },
         {
           "name": "fetch plugin health score",
-          "seconds": 0.54
+          "seconds": 0.609
         },
         {
           "name": "onPreBootstrap",
-          "seconds": 0.205
+          "seconds": 0.173
         },
         {
           "name": "Compiling Gatsby Functions",
-          "seconds": 0.159
+          "seconds": 0.133
         },
         {
           "name": "Cleaning up stale page-data",
-          "seconds": 0.11
+          "seconds": 0.124
         },
         {
           "name": "copy gatsby files",
-          "seconds": 0.077
+          "seconds": 0.06
         },
         {
-          "name": "createPagesStatefully",
-          "seconds": 0.051
+          "name": "Checking for changed pages",
+          "seconds": 0.057
+        },
+        {
+          "name": "Execute page configs",
+          "seconds": 0.054
         }
       ]
     }
@@ -263,36 +263,36 @@
   "develop": {
     "ok": true,
     "firstPageSeconds": {
-      "median": 86.01,
-      "min": 85.6,
-      "max": 91.51,
-      "runs": [91.51, 85.6, 86.01]
+      "median": 103.21,
+      "min": 98.74,
+      "max": 104.78,
+      "runs": [104.78, 103.21, 98.74]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.03,
+        "seconds": 0.05,
         "errors": []
       },
       {
         "path": "/git/",
         "status": 200,
-        "seconds": 0.05,
+        "seconds": 0.04,
         "errors": []
       },
       {
         "path": "/ui/search/",
         "status": 200,
-        "seconds": 0.04,
+        "seconds": 0.06,
         "errors": []
       }
     ],
     "hmrMs": {
-      "median": 798,
-      "min": 780,
-      "max": 814,
-      "runs": [814, 780, 798]
+      "median": 1049,
+      "min": 948,
+      "max": 1079,
+      "runs": [1079, 1049, 948]
     }
   },
   "output": {
@@ -305,13 +305,13 @@
       "hash": "7d61c45c3bbb24ae"
     },
     "sample": {
-      "404.html": "d098b92f92c1304f",
+      "404.html": "2895c6040c948856",
       "appdynamics-dashboard/index.html": "ae8c3799ec07f958",
       "aws-codecommit-trigger/index.html": "3f160fc301466d0a",
       "azure-commons/issues/index.html": "facd13c2d5cbe584",
       "azure-sdk/releases/index.html": "827f129609f37467",
-      "bitkeeper/healthscore/index.html": "f920884afa83d450",
-      "blueocean-dashboard/releases/index.html": "d87105c47b20353f",
+      "bitkeeper/healthscore/index.html": "3fd5456e2c2b9283",
+      "blueocean-dashboard/releases/index.html": "d3860f11088e28df",
       "blueocean-events/dependencies/index.html": "e8d94f18f85c01f1",
       "buckminster/issues/index.html": "69bdeb3c838b81e1",
       "build-symlink/index.html": "9a3c952e3a6b261f",
@@ -326,7 +326,7 @@
       "gitlab-kubernetes-credentials/index.html": "bbe2a1e1124b24c1",
       "index.html": "daa0cd6abe5d82d6",
       "influxdb-query/issues/index.html": "f479e6e4e8568195",
-      "ivy-report/healthscore/index.html": "cd54941c5c8f55f4",
+      "ivy-report/healthscore/index.html": "baa29544c0a17fc3",
       "jdcloud-codedeploy/issues/index.html": "f68aa08320bce59d",
       "jetbrains-space/releases/index.html": "89f8ab0e16e89fb0",
       "list-command/dependencies/index.html": "ca82ad7b61e366ca",
@@ -336,7 +336,7 @@
       "pipeline-input-notification/index.html": "6b2361fb3677038a",
       "proxmox-cloud/releases/index.html": "614cbeb79289790a",
       "qrebel/issues/index.html": "9481435d39bf74e6",
-      "rapid7-insightvm-container-assessment/healthscore/index.html": "db600accd5bf0a49",
+      "rapid7-insightvm-container-assessment/healthscore/index.html": "cdfec3f57cf3a3f0",
       "rest-list-parameter/dependencies/index.html": "2e9b52b37f8e380e",
       "selenium-builder/dependencies/index.html": "01c3b702bcbf03c5",
       "sonar/dependencies/index.html": "63d86767eda3d84c",

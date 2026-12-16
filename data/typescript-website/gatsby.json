@@ -20,119 +20,119 @@
     "cold": {
       "ok": true,
       "seconds": {
-        "median": 203.8,
-        "min": 192.01,
-        "max": 233.55,
-        "runs": [233.55, 192.01, 203.8]
+        "median": 227.27,
+        "min": 225.46,
+        "max": 228.99,
+        "runs": [228.99, 227.27, 225.46]
       },
       "peakMemoryMB": {
-        "median": 5114,
-        "min": 5061,
-        "max": 5141,
-        "runs": [5141, 5061, 5114]
+        "median": 5303,
+        "min": 5245,
+        "max": 5309,
+        "runs": [5303, 5245, 5309]
       },
       "steps": [
         {
           "name": "run queries in workers",
-          "seconds": 132.889
+          "seconds": 153.696
         },
         {
           "name": "createPages",
-          "seconds": 26.883
+          "seconds": 28.091
         },
         {
           "name": "Building HTML renderer",
-          "seconds": 21.041
+          "seconds": 21.648
         },
         {
           "name": "Building production JavaScript and CSS bundles",
-          "seconds": 9.117
-        },
-        {
-          "name": "Building static HTML for pages",
-          "seconds": 2.473
+          "seconds": 9.467
         },
         {
           "name": "load plugins",
-          "seconds": 2.272
+          "seconds": 2.753
+        },
+        {
+          "name": "Building static HTML for pages",
+          "seconds": 2.499
         },
         {
           "name": "source and transform nodes",
-          "seconds": 1.315
+          "seconds": 1.361
         },
         {
           "name": "compile gatsby files",
-          "seconds": 1.103
+          "seconds": 1.358
         },
         {
           "name": "stitching slices",
-          "seconds": 0.721
+          "seconds": 0.673
         }
       ]
     },
     "warm": {
       "ok": true,
       "seconds": {
-        "median": 17.06,
-        "min": 16.72,
-        "max": 20.77,
-        "runs": [20.77, 16.72, 17.06]
+        "median": 18.47,
+        "min": 16.91,
+        "max": 18.7,
+        "runs": [18.47, 18.7, 16.91]
       },
       "peakMemoryMB": {
-        "median": 2748,
-        "min": 2737,
-        "max": 2774,
-        "runs": [2774, 2737, 2748]
+        "median": 2758,
+        "min": 2719,
+        "max": 2763,
+        "runs": [2719, 2758, 2763]
       },
       "steps": [
         {
           "name": "load plugins",
-          "seconds": 2.457
-        },
-        {
-          "name": "Building production JavaScript and CSS bundles",
-          "seconds": 1.714
+          "seconds": 2.407
         },
         {
           "name": "Building HTML renderer",
-          "seconds": 1.661
+          "seconds": 2.355
         },
         {
           "name": "compile gatsby files",
-          "seconds": 1.658
+          "seconds": 1.723
+        },
+        {
+          "name": "Building production JavaScript and CSS bundles",
+          "seconds": 1.613
         },
         {
           "name": "run queries in workers",
-          "seconds": 1.545
+          "seconds": 1.402
         },
         {
           "name": "stitching slices",
-          "seconds": 0.922
+          "seconds": 0.927
         },
         {
           "name": "extract queries from components",
-          "seconds": 0.656
+          "seconds": 0.595
         },
         {
           "name": "source and transform nodes",
-          "seconds": 0.511
+          "seconds": 0.574
         }
       ]
     }
   },
   "develop": {
-    "ok": false,
+    "ok": true,
     "firstPageSeconds": {
-      "median": 61.41,
-      "min": 60.34,
-      "max": 61.71,
-      "runs": [61.71, 60.34, 61.41]
+      "median": 64.01,
+      "min": 63.1,
+      "max": 64.61,
+      "runs": [63.1, 64.01, 64.61]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.02,
+        "seconds": 0.01,
         "errors": []
       },
       {
@@ -148,21 +148,18 @@
         "errors": []
       },
       {
-        "path": "/play/",
+        "path": "/download/",
         "status": 200,
         "seconds": 0.01,
-        "errors": [
-          "Failed to fetch"
-        ]
+        "errors": []
       }
     ],
     "hmrMs": {
-      "median": 734,
-      "min": 690,
-      "max": 2753,
-      "runs": [2753, 734, 690]
-    },
-    "error": "/play/: Failed to fetch"
+      "median": 757,
+      "min": 748,
+      "max": 2755,
+      "runs": [2755, 757, 748]
+    }
   },
   "output": {
     "pages": 384,

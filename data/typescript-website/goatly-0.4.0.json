@@ -20,62 +20,62 @@
     "cold": {
       "ok": true,
       "seconds": {
-        "median": 221.34,
-        "min": 215.89,
-        "max": 227,
-        "runs": [227, 215.89, 221.34]
+        "median": 234.14,
+        "min": 226.33,
+        "max": 258.4,
+        "runs": [258.4, 234.14, 226.33]
       },
       "peakMemoryMB": {
-        "median": 1975,
-        "min": 1905,
-        "max": 1998,
-        "runs": [1975, 1998, 1905]
+        "median": 1853,
+        "min": 1842,
+        "max": 1914,
+        "runs": [1842, 1853, 1914]
       },
       "steps": [
         {
           "name": "run page queries",
-          "seconds": 194.006
+          "seconds": 206.018
         },
         {
           "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
-          "seconds": 187.872
+          "seconds": 199.493
         },
         {
           "name": "createPages",
-          "seconds": 22.49
+          "seconds": 23.056
         },
         {
           "name": "build static HTML for pages",
-          "seconds": 1.021
+          "seconds": 0.917
         },
         {
           "name": "load plugins",
-          "seconds": 0.634
+          "seconds": 0.686
         }
       ]
     },
     "warm": {
       "ok": true,
       "seconds": {
-        "median": 6.48,
-        "min": 6.28,
-        "max": 6.68,
-        "runs": [6.48, 6.28, 6.68]
+        "median": 6.73,
+        "min": 6.4,
+        "max": 6.79,
+        "runs": [6.79, 6.73, 6.4]
       },
       "peakMemoryMB": {
-        "median": 969,
-        "min": 967,
-        "max": 1051,
-        "runs": [967, 1051, 969]
+        "median": 962,
+        "min": 957,
+        "max": 1012,
+        "runs": [962, 957, 1012]
       },
       "steps": [
         {
           "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
-          "seconds": 2.931
+          "seconds": 2.989
         },
         {
           "name": "load plugins",
-          "seconds": 0.63
+          "seconds": 0.692
         }
       ]
     }
@@ -83,16 +83,16 @@
   "develop": {
     "ok": false,
     "firstPageSeconds": {
-      "median": 7.88,
-      "min": 7.73,
-      "max": 8.4,
-      "runs": [8.4, 7.88, 7.73]
+      "median": 8.29,
+      "min": 8.28,
+      "max": 8.39,
+      "runs": [8.39, 8.28, 8.29]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.1,
+        "seconds": 0.08,
         "errors": []
       },
       {
@@ -104,24 +104,21 @@
       {
         "path": "/tsconfig/",
         "status": 200,
-        "seconds": 2.24,
+        "seconds": 2.35,
         "errors": []
       },
       {
-        "path": "/play/",
+        "path": "/download/",
         "status": 200,
-        "seconds": 0.17,
-        "errors": [
-          "Failed to fetch",
-          "error overlay: Unhandled runtime error in getLoaderScript.onload (src/templates/play.tsx:129)"
-        ]
+        "seconds": 0.05,
+        "errors": []
       }
     ],
     "hmrMs": {
-      "median": 48,
-      "min": 42,
-      "max": 97,
-      "runs": [97, 48, 42]
+      "median": 80,
+      "min": 44,
+      "max": 83,
+      "runs": [80, 83, 44]
     },
     "error": "/docs/handbook/intro.html: status 404"
   },

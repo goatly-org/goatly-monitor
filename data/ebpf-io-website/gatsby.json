@@ -20,114 +20,118 @@
     "cold": {
       "ok": true,
       "seconds": {
-        "median": 166.42,
-        "min": 165.93,
-        "max": 195.76,
-        "runs": [195.76, 165.93, 166.42]
+        "median": 192.28,
+        "min": 185.68,
+        "max": 211.22,
+        "runs": [211.22, 185.68, 192.28]
       },
       "peakMemoryMB": {
-        "median": 5137,
-        "min": 5056,
-        "max": 5170,
-        "runs": [5137, 5056, 5170]
+        "median": 5235,
+        "min": 4980,
+        "max": 5334,
+        "runs": [5334, 4980, 5235]
       },
       "steps": [
         {
           "name": "Running gatsby-plugin-sharp.IMAGE_PROCESSING jobs",
-          "seconds": 144.055
+          "seconds": 167.679
         },
         {
           "name": "Building production JavaScript and CSS bundles",
-          "seconds": 36.709
+          "seconds": 44.961
         },
         {
           "name": "Building HTML renderer",
-          "seconds": 31.191
+          "seconds": 36.297
         },
         {
           "name": "run queries in workers",
-          "seconds": 30.153
+          "seconds": 34.462
         },
         {
           "name": "Building static HTML for pages",
-          "seconds": 7.286
+          "seconds": 8.49
         },
         {
           "name": "stitching slices",
-          "seconds": 5.561
+          "seconds": 4.859
         },
         {
           "name": "source and transform nodes",
-          "seconds": 3.692
+          "seconds": 4.767
         },
         {
           "name": "extract queries from components",
-          "seconds": 1.996
+          "seconds": 2.098
         },
         {
           "name": "Writing page-data.json and slice-data.json files to public directory",
-          "seconds": 1.546
+          "seconds": 1.666
         },
         {
           "name": "createPages",
-          "seconds": 1.339
+          "seconds": 1.454
         },
         {
           "name": "compile gatsby files",
-          "seconds": 1.03
+          "seconds": 1.111
         },
         {
           "name": "createPagesStatefully",
-          "seconds": 0.778
+          "seconds": 0.767
         }
       ]
     },
     "warm": {
       "ok": true,
       "seconds": {
-        "median": 23.99,
-        "min": 23.94,
-        "max": 25.46,
-        "runs": [25.46, 23.99, 23.94]
+        "median": 28.22,
+        "min": 28.14,
+        "max": 29.24,
+        "runs": [29.24, 28.22, 28.14]
       },
       "peakMemoryMB": {
-        "median": 2067,
-        "min": 1997,
-        "max": 2452,
-        "runs": [2452, 2067, 1997]
+        "median": 2167,
+        "min": 2162,
+        "max": 2188,
+        "runs": [2162, 2167, 2188]
       },
       "steps": [
         {
           "name": "run queries in workers",
-          "seconds": 6.202
+          "seconds": 7.225
         },
         {
           "name": "stitching slices",
-          "seconds": 4.092
+          "seconds": 4.999
         },
         {
           "name": "compile gatsby files",
-          "seconds": 1.799
+          "seconds": 2.358
         },
         {
           "name": "Building production JavaScript and CSS bundles",
-          "seconds": 1.79
-        },
-        {
-          "name": "extract queries from components",
-          "seconds": 1.523
+          "seconds": 2.012
         },
         {
           "name": "createPages",
-          "seconds": 1.491
+          "seconds": 1.693
         },
         {
           "name": "Building HTML renderer",
-          "seconds": 1.339
+          "seconds": 1.628
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 1.527
         },
         {
           "name": "source and transform nodes",
-          "seconds": 1.226
+          "seconds": 1.314
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.581
         }
       ]
     }
@@ -135,36 +139,36 @@
   "develop": {
     "ok": true,
     "firstPageSeconds": {
-      "median": 137.21,
-      "min": 133.02,
-      "max": 140.17,
-      "runs": [140.17, 137.21, 133.02]
+      "median": 174.13,
+      "min": 165.97,
+      "max": 180.72,
+      "runs": [165.97, 180.72, 174.13]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 1.88,
+        "seconds": 1.93,
         "errors": []
       },
       {
         "path": "/what-is-ebpf/",
         "status": 200,
-        "seconds": 4.24,
+        "seconds": 3.41,
         "errors": []
       },
       {
         "path": "/blog/",
         "status": 200,
-        "seconds": 1.71,
+        "seconds": 3.6,
         "errors": []
       }
     ],
     "hmrMs": {
-      "median": 1673,
-      "min": 1634,
-      "max": 1877,
-      "runs": [1877, 1634, 1673]
+      "median": 2097,
+      "min": 2054,
+      "max": 2676,
+      "runs": [2676, 2054, 2097]
     }
   },
   "output": {
@@ -179,37 +183,37 @@
     "sample": {
       "404.html": "8b157098c9c11fca",
       "blog/categories/technology/16/index.html": "9a8ae5fde460a6a5",
-      "es/blog/41/index.html": "e9c819f304bd01a1",
+      "es/blog/41/index.html": "6a12be5646cf704e",
       "es/blog/46/index.html": "1a37e08b59896b25",
-      "es/blog/categories/external/21/index.html": "91c9a0fe9d001c71",
+      "es/blog/categories/external/21/index.html": "fce6c968ccb0f968",
       "es/summit-2027/index.html": "9d0771358466dee3",
       "fosdem-2025.html": "8f6a02792fd91b3e",
-      "fr-fr/blog/12/index.html": "c287b1a9095c711c",
+      "fr-fr/blog/12/index.html": "81ba2375c69120ec",
       "fr-fr/blog/categories/external/31/index.html": "224301c9e8a0f128",
       "hi-in/blog/ebpf-updates-2021-02/index.html": "1ff3d494c9b96ce0",
       "index.html": "3bb7c5fd66776302",
-      "it-it/blog/categories/external/22/index.html": "fa8da5599c004bc1",
-      "it-it/blog/categories/technology/20/index.html": "5b597426f1465424",
-      "ja/blog/categories/external/21/index.html": "625e5771e08aca9a",
+      "it-it/blog/categories/external/22/index.html": "98abb1d358219150",
+      "it-it/blog/categories/technology/20/index.html": "4abae0979e1065ee",
+      "ja/blog/categories/external/21/index.html": "e14e86e5d303a4b9",
       "ja/blog/cloudflare-replatforming-2/index.html": "208d5e30b1e3572e",
       "ja/blog/cloudflare-replatforming-5/index.html": "8c9a28f7c48901cf",
       "ja/blog/ebpf-updates-intro/index.html": "3ee6c2af5c944ae6",
       "ja/blog/support-for-tolkien-ring/index.html": "7636a138a43f4f3c",
       "ja/summit-2023-talks/index.html": "7fc44452ade3f497",
-      "ko-kr/blog/categories/external/12/index.html": "08dc5dfa0466566a",
+      "ko-kr/blog/categories/external/12/index.html": "44be258c3f738319",
       "ko-kr/blog/launching-excel-bpf/index.html": "77683efd531d71c0",
       "ko-kr/summit-2024-talks/index.html": "a68b0a3d5df61b23",
-      "pt-br/blog/11/index.html": "aa7721afd9387c99",
+      "pt-br/blog/11/index.html": "35a6aa57a0f7625f",
       "pt-br/blog/43/index.html": "26028aea653716e4",
       "pt-br/blog/7/index.html": "2f0fa57953e845ea",
-      "pt/blog/25/index.html": "35d4ae6eeb91a6f7",
-      "pt/blog/categories/technology/4/index.html": "72ec64b6f73c4e4f",
-      "pt/blog/categories/technology/6/index.html": "907794fcec261878",
+      "pt/blog/25/index.html": "d570ae89c90a9fd0",
+      "pt/blog/categories/technology/4/index.html": "c2c124b3280b5016",
+      "pt/blog/categories/technology/6/index.html": "6dc842d1c2336521",
       "sw/404.html": "cba6b83924d282d5",
       "sw/blog/19/index.html": "7305891f4413c1a6",
-      "sw/blog/25/index.html": "9018d9ed58c56322",
+      "sw/blog/25/index.html": "223b6215bf8e6db5",
       "sw/blog/9/index.html": "a40472ac9de49a30",
-      "zh-hans/blog/14/index.html": "1dd6454a594a4922",
+      "zh-hans/blog/14/index.html": "355bcc9e69683c56",
       "zh-hans/blog/49/index.html": "5d0e7968c80973e9",
       "zh-hans/blog/categories/how-to/5/index.html": "9b671d4d58e96426",
       "zh-hans/blog/categories/how-to/9/index.html": "be7fdab53e0570bf",

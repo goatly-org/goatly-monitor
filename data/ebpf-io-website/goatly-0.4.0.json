@@ -20,62 +20,62 @@
     "cold": {
       "ok": true,
       "seconds": {
-        "median": 95.78,
-        "min": 94.52,
-        "max": 135.66,
-        "runs": [135.66, 94.52, 95.78]
+        "median": 106.67,
+        "min": 104.88,
+        "max": 114.31,
+        "runs": [114.31, 106.67, 104.88]
       },
       "peakMemoryMB": {
-        "median": 2878,
-        "min": 2735,
-        "max": 2931,
-        "runs": [2931, 2735, 2878]
+        "median": 2864,
+        "min": 2825,
+        "max": 2870,
+        "runs": [2870, 2825, 2864]
       },
       "steps": [
         {
           "name": "Waiting for jobs to finish",
-          "seconds": 44.929
+          "seconds": 47.459
         },
         {
           "name": "run page queries and build static HTML",
-          "seconds": 32.287
+          "seconds": 37.488
         },
         {
           "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
-          "seconds": 14.402
+          "seconds": 16.36
         },
         {
           "name": "source and transform nodes",
-          "seconds": 1.203
+          "seconds": 1.439
         },
         {
           "name": "load plugins",
-          "seconds": 0.562
+          "seconds": 0.697
         }
       ]
     },
     "warm": {
       "ok": true,
       "seconds": {
-        "median": 7.81,
-        "min": 7.23,
-        "max": 7.98,
-        "runs": [7.81, 7.23, 7.98]
+        "median": 8.46,
+        "min": 8.32,
+        "max": 8.48,
+        "runs": [8.48, 8.46, 8.32]
       },
       "peakMemoryMB": {
-        "median": 1145,
-        "min": 1096,
-        "max": 1195,
-        "runs": [1096, 1195, 1145]
+        "median": 1231,
+        "min": 1073,
+        "max": 1259,
+        "runs": [1231, 1073, 1259]
       },
       "steps": [
         {
           "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
-          "seconds": 4.9
+          "seconds": 5.376
         },
         {
           "name": "load plugins",
-          "seconds": 0.577
+          "seconds": 0.668
         }
       ]
     }
@@ -83,42 +83,42 @@
   "develop": {
     "ok": false,
     "firstPageSeconds": {
-      "median": 130.46,
-      "min": 130.33,
-      "max": 131.69,
-      "runs": [131.69, 130.33, 130.46]
+      "median": 132.96,
+      "min": 132.5,
+      "max": 135.17,
+      "runs": [132.5, 132.96, 135.17]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.05,
+        "seconds": 0.06,
         "errors": [
-          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=b00f692e' does not provide an export named 'useTranslation'",
+          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=5e2b649f' does not provide an export named 'useTranslation'",
           "the page rendered nothing"
         ]
       },
       {
         "path": "/what-is-ebpf/",
         "status": 200,
-        "seconds": 1.84,
+        "seconds": 2.34,
         "errors": [
-          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=b00f692e' does not provide an export named 'useI18next'",
+          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=5e2b649f' does not provide an export named 'useI18next'",
           "the page rendered nothing"
         ]
       },
       {
         "path": "/blog/",
         "status": 200,
-        "seconds": 0.45,
+        "seconds": 0.52,
         "errors": [
-          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=b00f692e' does not provide an export named 'useI18next'",
+          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=5e2b649f' does not provide an export named 'useI18next'",
           "the page rendered nothing"
         ]
       }
     ],
     "hmrMs": null,
-    "error": "/: The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=b00f692e' does not provide an export named 'useTranslation'; the page did not show an edit of src/pages/index.jsx within 60 seconds"
+    "error": "/: The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=5e2b649f' does not provide an export named 'useTranslation'; the page did not show an edit of src/pages/index.jsx within 60 seconds"
   },
   "output": {
     "pages": 2280,
@@ -132,7 +132,7 @@
     "sample": {
       "404.html": "8b157098c9c11fca",
       "blog/categories/technology/16/index.html": "9a8ae5fde460a6a5",
-      "es/blog/41/index.html": "aef56aff224b4b65",
+      "es/blog/41/index.html": "cbcc2c15f6dbdc94",
       "es/blog/46/index.html": "e37af0785d22533b",
       "es/blog/categories/external/21/index.html": "d97020351c15004a",
       "es/summit-2027/index.html": "9d0771358466dee3",
@@ -141,7 +141,7 @@
       "fr-fr/blog/categories/external/31/index.html": "224301c9e8a0f128",
       "hi-in/blog/ebpf-updates-2021-02/index.html": "774fb06e821b503b",
       "index.html": "3bb7c5fd66776302",
-      "it-it/blog/categories/external/22/index.html": "fa8da5599c004bc1",
+      "it-it/blog/categories/external/22/index.html": "f1323a7a090ae780",
       "it-it/blog/categories/technology/20/index.html": "4abae0979e1065ee",
       "ja/blog/categories/external/21/index.html": "7e6792a7dc673617",
       "ja/blog/cloudflare-replatforming-2/index.html": "208d5e30b1e3572e",
@@ -149,25 +149,25 @@
       "ja/blog/ebpf-updates-intro/index.html": "3ee6c2af5c944ae6",
       "ja/blog/support-for-tolkien-ring/index.html": "7636a138a43f4f3c",
       "ja/summit-2023-talks/index.html": "7fc44452ade3f497",
-      "ko-kr/blog/categories/external/12/index.html": "4470ad7bf92b8c9b",
+      "ko-kr/blog/categories/external/12/index.html": "4be36ceee8c9bc54",
       "ko-kr/blog/launching-excel-bpf/index.html": "77683efd531d71c0",
       "ko-kr/summit-2024-talks/index.html": "a68b0a3d5df61b23",
-      "pt-br/blog/11/index.html": "de5ccae60bd01178",
+      "pt-br/blog/11/index.html": "f31ac472a78fb803",
       "pt-br/blog/43/index.html": "4979af205235f64a",
-      "pt-br/blog/7/index.html": "16b1df5715c8ec4a",
-      "pt/blog/25/index.html": "d570ae89c90a9fd0",
+      "pt-br/blog/7/index.html": "2f0fa57953e845ea",
+      "pt/blog/25/index.html": "35d4ae6eeb91a6f7",
       "pt/blog/categories/technology/4/index.html": "c2c124b3280b5016",
       "pt/blog/categories/technology/6/index.html": "6dc842d1c2336521",
       "sw/404.html": "cba6b83924d282d5",
-      "sw/blog/19/index.html": "e578a527429aa98b",
-      "sw/blog/25/index.html": "223b6215bf8e6db5",
+      "sw/blog/19/index.html": "8eca9d402821a755",
+      "sw/blog/25/index.html": "9018d9ed58c56322",
       "sw/blog/9/index.html": "6c6fd65d10567d92",
-      "zh-hans/blog/14/index.html": "81faff6029b68be2",
+      "zh-hans/blog/14/index.html": "3696f0eca6e96e04",
       "zh-hans/blog/49/index.html": "5d0e7968c80973e9",
       "zh-hans/blog/categories/how-to/5/index.html": "19f1a6fe441a4a82",
       "zh-hans/blog/categories/how-to/9/index.html": "be7fdab53e0570bf",
       "zh-hans/blog/categories/technology/2/index.html": "237862f00f6839ce",
-      "zh-hant/blog/47/index.html": "99bbbec1052ab78c",
+      "zh-hant/blog/47/index.html": "c39c2641de2efcd3",
       "zh-hant/blog/categories/external/30/index.html": "2f1725416e12db91",
       "zh-hant/summit-2027/index.html": "9d0771358466dee3"
     }
@@ -185,102 +185,87 @@
     },
     "html": {
       "sampled": 40,
-      "equal": 21,
+      "equal": 24,
       "different": [
         {
           "path": "es/blog/41/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "…語 Blog page Community How-To Technology How-To External 02 Feb, 2023 Tracing the Linux kernel using Exein Pulsar: a 5 Mi",
+          "goatly": "…語 Blog page Community How-To Technology Technology External 02 Feb, 2023 Tracing Locks in Postgres using eBPF programs L"
         },
         {
           "path": "es/blog/46/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "…d more Technology External 27 Sep, 2022 Data-Centric Tracing eBPF can facilitate observability of kernel function execut",
+          "goatly": "…d more Technology External 27 Sep, 2022 Building an eBPF-Based Profiler Learn how to build an eBPF profiler for both for"
         },
         {
           "path": "es/blog/categories/external/21/index.html",
-          "gatsby": "",
-          "goatly": ""
-        },
-        {
-          "path": "fr-fr/blog/12/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "…d more Technology External 31 Jan, 2024 Explorando eBPF: Uma Revolução na Observabilidade e Segurança de Sistemas uma br",
+          "goatly": "…d more Technology External 31 Jan, 2024 eBPF has opened many doors for Linux, will continue to do so for many years ITOp"
         },
         {
           "path": "hi-in/blog/ebpf-updates-2021-02/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "…ड़ी नवीनतम ख़बरों और जानकारी से अपडेट रह\u0000\u0000ें। Subscribe सदस्यता लें eBPF logo Twitter Kernel Slack Stack Overflow Reddit",
+          "goatly": "…ड़ी नवीनतम ख़बरों और जानकारी से अपडेट रहें। Subscribe सदस्यता लें eBPF logo Twitter Kernel Slack Stack Overflow Reddit M"
         },
         {
-          "path": "it-it/blog/categories/technology/20/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "path": "it-it/blog/categories/external/22/index.html",
+          "gatsby": "… Diving into an eBPF + Go Example: Part 3 (Bonus Round) The final part of a three-parter on using eBPF and Go Read more ",
+          "goatly": "… Diving into an eBPF + Go Example: Part 2 The second part of a three-parter on using eBPF and Go Read more Technology Ex"
         },
         {
           "path": "ja/blog/categories/external/21/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "…d more Technology External 31 Jan, 2024 Explorando eBPF: Uma Revolução na Observabilidade e Segurança de Sistemas uma br",
+          "goatly": "…d more Technology External 31 Jan, 2024 eBPF has opened many doors for Linux, will continue to do so for many years ITOp"
         },
         {
           "path": "ko-kr/blog/categories/external/12/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "… Kubernetes using Go and eBPF Read more How-To External 02 Jul, 2024 Hello eBPF: BPF Type Format and 13 Thousand Generat",
+          "goatly": "… Kubernetes using Go and eBPF Read more Technology External 02 Jul, 2024 The coming eBPF revolution and why Kubernetes m"
         },
         {
           "path": "pt-br/blog/11/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "…ology External 19 Jul, 2024 Recent CrowdStrike Outage Emphasizes the Need for eBPF-Based Sensors Global IT disruption ca",
+          "goatly": "…ology External 19 Jul, 2024 Recent Crowdstrike Outage Emphasizes the Need for Less Intrusive Malware Behavior Detection "
         },
         {
           "path": "pt-br/blog/43/index.html",
-          "gatsby": "",
-          "goatly": ""
-        },
-        {
-          "path": "pt-br/blog/7/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "…offer immediate time-to-value Read more Community External 06 Jan, 2023 Why a DevOps/SRE or Network Engineer should know",
+          "goatly": "…offer immediate time-to-value Read more Technology External 06 Jan, 2023 Finally making use of bpftrace A simple example"
         },
         {
           "path": "pt/blog/25/index.html",
-          "gatsby": "",
-          "goatly": ""
-        },
-        {
-          "path": "pt/blog/categories/technology/4/index.html",
-          "gatsby": "",
-          "goatly": ""
-        },
-        {
-          "path": "pt/blog/categories/technology/6/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "… External 21 Dec, 2023 Cisco to Acquire Isovalent to Define the Future of Multicloud Networking and Security Cisco annou",
+          "goatly": "… External 21 Dec, 2023 Cisco to Acquire Cloud Native Networking & Security Leader Isovalent Learn about Cisco's planned "
         },
         {
           "path": "sw/blog/19/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "…nology Technology External 10 Mar, 2024 k8spacket - fully based on eBPF right now Learn about k8sPacket's transition to ",
+          "goatly": "…nology Technology External 10 Mar, 2024 eBPF Documentary Brendan Gregg reminisces on the events covered in the recently "
         },
         {
           "path": "sw/blog/25/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "… External 21 Dec, 2023 Cisco to Acquire Isovalent to Define the Future of Multicloud Networking and Security Cisco annou",
+          "goatly": "… External 21 Dec, 2023 Cisco to Acquire Cloud Native Networking & Security Leader Isovalent Learn about Cisco's planned "
         },
         {
           "path": "sw/blog/9/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "…e Java using TC and XDP hooks Read more Technology External 12 Aug, 2024 ‍eBPF TLS tracing: The Past, Present and Future",
+          "goatly": "…e Java using TC and XDP hooks Read more How-To External 12 Aug, 2024 ‍Writing eBPF RawTracepoint Program with Rust Aya L"
         },
         {
           "path": "zh-hans/blog/14/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "…re Technology External 19 Jun, 2024 eBPF 如何重塑可观察性工程（第一部分 了解领先的可观察性平台如何在其工具中利用 eBPF 的强大功能 Read more How-To External 19 Ju",
+          "goatly": "…re Technology External 19 Jun, 2024 eBPF: Enabling security and performance to co-exist Explore how eBPF enhances Linux "
         },
         {
           "path": "zh-hans/blog/categories/how-to/5/index.html",
-          "gatsby": "",
-          "goatly": ""
+          "gatsby": "… more How-To External 07 Feb, 2024 eBPF Up and Running: Part 1 A simple introduction to writing your first eBPF program ",
+          "goatly": "… more How-To External 07 Feb, 2024 eBPF program creation in practice – PID concealment (Part 1) Learn how to create an e"
+        },
+        {
+          "path": "zh-hant/blog/47/index.html",
+          "gatsby": "…nology Technology External 08 Sep, 2022 Why You Should Pay Attention to eBPF Redmonk gives the heads up that eBPF is a t",
+          "goatly": "…nology Technology External 08 Sep, 2022 Porting an eBPF-based application to arm64: our experience with Inspektor Gadget"
         }
       ]
     }

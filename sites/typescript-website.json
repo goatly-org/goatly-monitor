@@ -14,7 +14,7 @@
   "build": "pnpm build",
   "develop": "pnpm exec gatsby develop -p {port}",
   "caches": ["../../node_modules/.cache/twoslash"],
-  "routes": ["/", "/docs/handbook/intro.html", "/tsconfig/", "/play/"],
+  "routes": ["/", "/docs/handbook/intro.html", "/tsconfig/", "/download/"],
   "pages": 384,
   "hmr": {
     "file": "src/copy/en/index2.ts",

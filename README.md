@@ -77,7 +77,8 @@ a site must not find the monitor's own packages.
 4. **Develop.** The development server starts from an empty cache. The monitor takes the time
    until Chromium has rendered the first page, then opens the manifest's `routes` and fails a
    route that returns an error, shows the error overlay, throws, or renders nothing. Then it edits
-   a source file three times and takes the time until the open page shows each edit.
+   a source file three times and takes the time until the open page shows each edit. The browser
+   reaches only the development server, so pick routes that work without other hosts.
 5. **Parity.** Page count, the sitemap's URL set, and the visible text of 40 pages (home, 404, and
    38 picked by a hash of the path) are compared with the baseline's.
 

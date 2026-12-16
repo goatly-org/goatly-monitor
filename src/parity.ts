@@ -17,9 +17,13 @@ const ENTITIES: Record<string, string> = {
   nbsp: " ",
 }
 
-/** What a reader sees of a page: its text without markup, scripts, styles and volatile parts. */
+/**
+ * What a reader sees of a page: its text without markup, scripts, styles and volatile parts.
+ * NUL characters go too, because a browser drops them from the text.
+ */
 export function pageText(html: string, volatile: RegExp[] = []): string {
   let text = html
+    .replaceAll("\0", "")
     .replace(/<(script|style|noscript|template)\b[^>]*>.*?<\/\1\s*>/gis, " ")
     .replace(/<!--.*?-->/gs, "")
     .replace(/<[^>]+>/g, " ")

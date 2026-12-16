@@ -28,6 +28,7 @@ test("page text ignores markup, scripts, entities and volatile text", () => {
     "T Tom & Jerry's café built",
   )
   assert.equal(pageText('<p data-a="1">a</p><noscript><img></noscript><p>b</p>'), "a b")
+  assert.equal(pageText("<p>wo\0\0rd</p>"), "word")
 })
 
 test("the sample is stable and holds the home page and the 404 page", () => {

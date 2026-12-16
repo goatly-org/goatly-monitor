@@ -185,7 +185,7 @@
     },
     "html": {
       "sampled": 40,
-      "equal": 24,
+      "equal": 25,
       "different": [
         {
           "path": "es/blog/41/index.html",
@@ -201,11 +201,6 @@
           "path": "es/blog/categories/external/21/index.html",
           "gatsby": "…d more Technology External 31 Jan, 2024 Explorando eBPF: Uma Revolução na Observabilidade e Segurança de Sistemas uma br",
           "goatly": "…d more Technology External 31 Jan, 2024 eBPF has opened many doors for Linux, will continue to do so for many years ITOp"
-        },
-        {
-          "path": "hi-in/blog/ebpf-updates-2021-02/index.html",
-          "gatsby": "…ड़ी नवीनतम ख़बरों और जानकारी से अपडेट रह\u0000\u0000ें। Subscribe सदस्यता लें eBPF logo Twitter Kernel Slack Stack Overflow Reddit",
-          "goatly": "…ड़ी नवीनतम ख़बरों और जानकारी से अपडेट रहें। Subscribe सदस्यता लें eBPF logo Twitter Kernel Slack Stack Overflow Reddit M"
         },
         {
           "path": "it-it/blog/categories/external/22/index.html",

@@ -47,7 +47,8 @@ test("develop: what a page loses without another host is not an error, what it b
   if (!(await hasBrowser())) return t.skip("Chromium is not installed")
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "monitor-develop-"))
   fs.writeFileSync(path.join(cwd, "server.mjs"), server)
-  fs.writeFileSync(path.join(cwd, "text.txt"), "A text")
+  // the edit of a check that was stopped is still in the file
+  fs.writeFileSync(path.join(cwd, "text.txt"), "A text monitor-edit-2")
   const site = {
     develop: "node server.mjs {port}",
     routes: ["/", "/broken/", "/missing/"],

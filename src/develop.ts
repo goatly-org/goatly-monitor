@@ -132,6 +132,15 @@ async function browse(browser: Browser, url: string): Promise<string[]> {
   return [...errors]
 }
 
+/** Takes the edit of a hot update check that was stopped out of the source file. */
+export function restoreSource(site: Site, cwd: string): void {
+  if (!site.hmr) return
+  const file = path.join(cwd, site.hmr.file)
+  const source = fs.readFileSync(file, "utf8")
+  const restored = source.replace(/ monitor-edit-\d+/g, "")
+  if (restored !== source) fs.writeFileSync(file, restored)
+}
+
 /**
  * Edits the source file three times, a second apart, while a page is open, and times how long the
  * page takes to show each edit: a marker that is put after `find`, where the page renders it as
@@ -181,6 +190,7 @@ export async function checkDevelop(
   runs: number,
 ): Promise<Develop> {
   const result: Develop = { ok: false, firstPageSeconds: null, routes: [], hmrMs: null }
+  restoreSource(site, cwd)
   const browser = await launchBrowser()
   const seconds: number[] = []
   let hmrError: string | undefined

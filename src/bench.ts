@@ -8,7 +8,7 @@ import fs from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
 import { inspect } from "./adjustments.ts"
-import { checkDevelop } from "./develop.ts"
+import { checkDevelop, restoreSource } from "./develop.ts"
 import { checkout, fetchRepo, mirrors, siteWork } from "./git.ts"
 import { machine, run, stat, type Run } from "./measure.ts"
 import { compare, compareStored, fingerprint, type Fingerprint } from "./parity.ts"
@@ -161,6 +161,7 @@ export async function measure(site: Site, options: Options): Promise<Result[]> {
   }
 
   try {
+    for (const target of targets) restoreSource(site, cwd(target))
     const builds = new Map(
       targets.map((target) => [target, { cold: [] as Run[], warm: [] as Run[] }]),
     )

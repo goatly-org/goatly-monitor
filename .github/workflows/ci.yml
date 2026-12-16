@@ -29,6 +29,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm fmt:check
       - run: pnpm typecheck
+      # the test of the develop check needs a browser
+      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test
       # the manifests and the results in data/ fit together, and the page builds from them
       - run: pnpm monitor validate

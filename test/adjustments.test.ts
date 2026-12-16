@@ -10,6 +10,7 @@ import { commitKind, goatlySpecs, inspect, isLockfile } from "../src/adjustments
 function repository(commits: [string, Record<string, string | null>][]): {
   repo: string
   base: string
+  git: (...args: string[]) => string
 } {
   const repo = fs.mkdtempSync(path.join(os.tmpdir(), "monitor-"))
   const git = (...args: string[]) =>
@@ -35,7 +36,7 @@ function repository(commits: [string, Record<string, string | null>][]): {
     "index.md": "one\ntwo\n",
   })
   for (const [subject, files] of commits) commit(subject, files)
-  return { repo, base }
+  return { repo, base, git }
 }
 
 const goatly = (version: string) =>
@@ -104,11 +105,10 @@ test("reports the rules that a branch breaks", () => {
 })
 
 test("a branch must start from the base commit", () => {
-  const { repo, base } = repository([["dep: install goatly", { "package.json": goatly("0.4.0") }]])
-  const other = execFileSync("git", ["commit-tree", "-m", "unrelated", `${base}^{tree}`], {
-    cwd: repo,
-    encoding: "utf8",
-  }).trim()
+  const { repo, base, git } = repository([
+    ["dep: install goatly", { "package.json": goatly("0.4.0") }],
+  ])
+  const other = git("commit-tree", "-m", "unrelated", `${base}^{tree}`)
   assert.match(
     inspect(repo, other, "HEAD", "0.4.0").problems[0]!,
     /does not start from the base commit/,

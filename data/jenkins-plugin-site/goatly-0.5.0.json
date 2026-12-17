@@ -5,7 +5,7 @@
   "version": "0.5.0",
   "commit": "37d8bb26e682c5e0d668c5d5874a3c3f9a13d6e5",
   "base": "d289b83b24e3278bd9fb11c1dcae6dc2321ab4d1",
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "machine": {
     "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
     "cores": 4,
@@ -32,146 +32,138 @@
     "cold": {
       "ok": true,
       "seconds": {
-        "median": 39.38,
-        "min": 37.85,
-        "max": 48.36,
-        "runs": [48.36, 37.85, 39.38]
+        "median": 36.19,
+        "min": 35.96,
+        "max": 42.43,
+        "runs": [42.43, 35.96, 36.19]
       },
       "peakMemoryMB": {
-        "median": 1902,
-        "min": 1890,
-        "max": 2098,
-        "runs": [2098, 1902, 1890]
+        "median": 1914,
+        "min": 1889,
+        "max": 1954,
+        "runs": [1954, 1914, 1889]
       },
       "steps": [
         {
           "name": "source and transform nodes",
-          "seconds": 20.201
+          "seconds": 18.667
         },
         {
           "name": "run page queries and build static HTML",
-          "seconds": 14.108
+          "seconds": 12.524
         },
         {
           "name": "fetch plugins info",
-          "seconds": 10.933
+          "seconds": 9.544
         },
         {
           "name": "fetch plugin versions",
-          "seconds": 9.187
+          "seconds": 9.052
         },
         {
           "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
-          "seconds": 5.404
+          "seconds": 4.932
         },
         {
           "name": "load plugins",
-          "seconds": 1.448
+          "seconds": 1.401
         },
         {
           "name": "Fetching 'https://updates.jenkins.io/plugin-versions.json'",
-          "seconds": 1.123
+          "seconds": 1.046
         },
         {
           "name": "building schema",
-          "seconds": 0.858
+          "seconds": 0.877
         },
         {
           "name": "onPostBuild",
-          "seconds": 0.757
+          "seconds": 0.8
         },
         {
           "name": "fetch plugin health score",
-          "seconds": 0.659
+          "seconds": 0.654
         },
         {
           "name": "Fetching 'https://stats.jenkins.io/jenkins-stats/svg/202512-plugins.csv'",
-          "seconds": 0.593
+          "seconds": 0.601
         },
         {
           "name": "createPages",
-          "seconds": 0.13
-        },
-        {
-          "name": "extract queries from components",
-          "seconds": 0.102
+          "seconds": 0.123
         },
         {
           "name": "run static queries",
-          "seconds": 0.1
+          "seconds": 0.111
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 0.101
         }
       ]
     },
     "warm": {
       "ok": true,
       "seconds": {
-        "median": 19.87,
-        "min": 19.54,
-        "max": 23.1,
-        "runs": [23.1, 19.87, 19.54]
+        "median": 16.64,
+        "min": 16.15,
+        "max": 16.88,
+        "runs": [16.64, 16.15, 16.88]
       },
       "peakMemoryMB": {
-        "median": 1147,
-        "min": 1118,
-        "max": 1154,
-        "runs": [1147, 1118, 1154]
+        "median": 1175,
+        "min": 1172,
+        "max": 1182,
+        "runs": [1172, 1182, 1175]
       },
       "steps": [
         {
           "name": "build static HTML for pages",
-          "seconds": 6.255
+          "seconds": 5.202
         },
         {
           "name": "source and transform nodes",
-          "seconds": 5.531
+          "seconds": 4.485
         },
         {
           "name": "fetch plugins info",
-          "seconds": 4.682
+          "seconds": 3.717
         },
         {
           "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
-          "seconds": 3.839
+          "seconds": 3.054
         },
         {
           "name": "load plugins",
-          "seconds": 1.453
+          "seconds": 1.288
         },
         {
           "name": "fetch plugin versions",
-          "seconds": 0.788
+          "seconds": 0.719
         },
         {
           "name": "onPostBuild",
-          "seconds": 0.574
-        },
-        {
-          "name": "Fetching 'https://updates.jenkins.io/plugin-versions.json'",
-          "seconds": 0.5
+          "seconds": 0.535
         },
         {
           "name": "building schema",
-          "seconds": 0.451
+          "seconds": 0.424
         },
         {
           "name": "createPages",
-          "seconds": 0.211
+          "seconds": 0.241
         },
         {
           "name": "initialize cache",
-          "seconds": 0.138
+          "seconds": 0.108
         },
         {
           "name": "run static queries",
-          "seconds": 0.083
+          "seconds": 0.085
         },
         {
           "name": "extract queries from components",
-          "seconds": 0.058
-        },
-        {
-          "name": "load gatsby config",
-          "seconds": 0.051
+          "seconds": 0.065
         }
       ]
     }
@@ -179,36 +171,36 @@
   "develop": {
     "ok": true,
     "firstPageSeconds": {
-      "median": 29.2,
-      "min": 29.1,
-      "max": 30.95,
-      "runs": [29.1, 29.2, 30.95]
+      "median": 26.96,
+      "min": 26.7,
+      "max": 27.28,
+      "runs": [26.96, 27.28, 26.7]
     },
     "routes": [
       {
         "path": "/",
         "status": 200,
-        "seconds": 0.16,
+        "seconds": 0.17,
         "errors": []
       },
       {
         "path": "/git/",
         "status": 200,
-        "seconds": 0.41,
+        "seconds": 0.44,
         "errors": []
       },
       {
         "path": "/ui/search/",
         "status": 200,
-        "seconds": 0.48,
+        "seconds": 0.42,
         "errors": []
       }
     ],
     "hmrMs": {
-      "median": 96,
-      "min": 84,
-      "max": 134,
-      "runs": [134, 96, 84]
+      "median": 78,
+      "min": 75,
+      "max": 89,
+      "runs": [89, 78, 75]
     }
   },
   "output": {
@@ -344,7 +336,7 @@
     "version": "5.16.1",
     "commit": "d289b83b24e3278bd9fb11c1dcae6dc2321ab4d1",
     "base": "d289b83b24e3278bd9fb11c1dcae6dc2321ab4d1",
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "machine": {
       "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
       "cores": 4,
@@ -371,230 +363,214 @@
       "cold": {
         "ok": true,
         "seconds": {
-          "median": 133.69,
-          "min": 112.77,
-          "max": 136.04,
-          "runs": [136.04, 133.69, 112.77]
+          "median": 97.13,
+          "min": 97.02,
+          "max": 124.88,
+          "runs": [124.88, 97.13, 97.02]
         },
         "peakMemoryMB": {
-          "median": 2661,
-          "min": 2568,
-          "max": 3097,
-          "runs": [2568, 3097, 2661]
+          "median": 2556,
+          "min": 2529,
+          "max": 2665,
+          "runs": [2529, 2665, 2556]
         },
         "steps": [
           {
             "name": "Running gatsby-plugin-sharp.IMAGE_PROCESSING jobs",
-            "seconds": 42.946
-          },
-          {
-            "name": "source and transform nodes",
-            "seconds": 32.584
-          },
-          {
-            "name": "fetch plugins info",
-            "seconds": 25.839
+            "seconds": 27.928
           },
           {
             "name": "building schema",
-            "seconds": 22.652
+            "seconds": 23.076
+          },
+          {
+            "name": "source and transform nodes",
+            "seconds": 22.999
+          },
+          {
+            "name": "fetch plugins info",
+            "seconds": 17.922
           },
           {
             "name": "Building HTML renderer",
-            "seconds": 20.198
+            "seconds": 12.476
           },
           {
             "name": "Building production JavaScript and CSS bundles",
-            "seconds": 12.465
+            "seconds": 9.037
           },
           {
             "name": "Building static HTML for pages",
-            "seconds": 11.695
-          },
-          {
-            "name": "run queries in workers",
-            "seconds": 10.041
+            "seconds": 7.226
           },
           {
             "name": "Fetching 'https://raw.githubusercontent.com/jenkinsci/bom/master/bom-weekly/pom.xml'",
-            "seconds": 9.309
+            "seconds": 6.575
+          },
+          {
+            "name": "run queries in workers",
+            "seconds": 6.236
           },
           {
             "name": "fetch plugin versions",
-            "seconds": 6.662
+            "seconds": 5.019
           },
           {
             "name": "stitching slices",
-            "seconds": 4.971
+            "seconds": 3.537
           },
           {
             "name": "createPages",
-            "seconds": 4.476
+            "seconds": 2.92
           },
           {
             "name": "extract queries from components",
-            "seconds": 3.669
-          },
-          {
-            "name": "Writing page-data.json and slice-data.json files to public directory",
-            "seconds": 2.947
+            "seconds": 2.534
           },
           {
             "name": "Fetching 'https://updates.jenkins.io/plugin-versions.json'",
-            "seconds": 2.252
+            "seconds": 1.962
+          },
+          {
+            "name": "Writing page-data.json and slice-data.json files to public directory",
+            "seconds": 1.715
           },
           {
             "name": "load plugins",
-            "seconds": 1.698
+            "seconds": 1.167
           },
           {
             "name": "fetch plugin health score",
-            "seconds": 1.279
+            "seconds": 0.991
           },
           {
             "name": "compile gatsby files",
-            "seconds": 1.259
+            "seconds": 0.917
+          },
+          {
+            "name": "Fetching 'https://stats.jenkins.io/jenkins-stats/svg/202511-plugins.csv'",
+            "seconds": 0.88
           },
           {
             "name": "onPostBuild",
-            "seconds": 1.145
-          },
-          {
-            "name": "Fetching 'https://stats.jenkins.io/jenkins-stats/svg/202512-plugins.csv'",
-            "seconds": 1.112
+            "seconds": 0.773
           },
           {
             "name": "onPreBootstrap",
-            "seconds": 0.177
+            "seconds": 0.171
           },
           {
             "name": "Compiling Gatsby Functions",
-            "seconds": 0.123
+            "seconds": 0.138
           },
           {
             "name": "initialize cache",
-            "seconds": 0.108
+            "seconds": 0.077
           },
           {
             "name": "copy gatsby files",
-            "seconds": 0.067
-          },
-          {
-            "name": "createPagesStatefully",
-            "seconds": 0.061
-          },
-          {
-            "name": "Execute page configs",
-            "seconds": 0.058
+            "seconds": 0.057
           }
         ]
       },
       "warm": {
         "ok": true,
         "seconds": {
-          "median": 68.53,
-          "min": 63.17,
-          "max": 73.02,
-          "runs": [68.53, 73.02, 63.17]
+          "median": 58.94,
+          "min": 58.53,
+          "max": 60.27,
+          "runs": [58.94, 58.53, 60.27]
         },
         "peakMemoryMB": {
-          "median": 2087,
-          "min": 2081,
-          "max": 2179,
-          "runs": [2087, 2179, 2081]
+          "median": 2061,
+          "min": 1921,
+          "max": 2209,
+          "runs": [2061, 2209, 1921]
         },
         "steps": [
           {
             "name": "building schema",
-            "seconds": 22.251
-          },
-          {
-            "name": "Building static HTML for pages",
-            "seconds": 11.345
+            "seconds": 22.642
           },
           {
             "name": "source and transform nodes",
-            "seconds": 11.148
+            "seconds": 8.479
+          },
+          {
+            "name": "Building static HTML for pages",
+            "seconds": 8.284
           },
           {
             "name": "fetch plugins info",
-            "seconds": 7.395
+            "seconds": 5.458
           },
           {
             "name": "stitching slices",
-            "seconds": 3.769
+            "seconds": 2.897
           },
           {
             "name": "createPages",
-            "seconds": 3.125
+            "seconds": 2.866
           },
           {
             "name": "compile gatsby files",
-            "seconds": 3.09
-          },
-          {
-            "name": "extract queries from components",
-            "seconds": 2.853
+            "seconds": 2.862
           },
           {
             "name": "fetch plugin versions",
-            "seconds": 2.816
+            "seconds": 2.442
+          },
+          {
+            "name": "extract queries from components",
+            "seconds": 2.361
           },
           {
             "name": "run queries in workers",
-            "seconds": 2.319
+            "seconds": 1.555
           },
           {
             "name": "load plugins",
-            "seconds": 1.641
+            "seconds": 1.287
           },
           {
             "name": "Fetching 'https://updates.jenkins.io/plugin-versions.json'",
-            "seconds": 1.095
-          },
-          {
-            "name": "onPostBuild",
-            "seconds": 1.015
+            "seconds": 0.961
           },
           {
             "name": "Building production JavaScript and CSS bundles",
-            "seconds": 0.996
+            "seconds": 0.803
+          },
+          {
+            "name": "onPostBuild",
+            "seconds": 0.719
           },
           {
             "name": "Building HTML renderer",
-            "seconds": 0.887
+            "seconds": 0.568
           },
           {
             "name": "Clean up stale nodes",
-            "seconds": 0.863
-          },
-          {
-            "name": "fetch plugin health score",
-            "seconds": 0.609
+            "seconds": 0.51
           },
           {
             "name": "onPreBootstrap",
-            "seconds": 0.173
+            "seconds": 0.206
           },
           {
             "name": "Compiling Gatsby Functions",
-            "seconds": 0.133
+            "seconds": 0.17
           },
           {
             "name": "Cleaning up stale page-data",
-            "seconds": 0.124
+            "seconds": 0.123
           },
           {
             "name": "copy gatsby files",
-            "seconds": 0.06
+            "seconds": 0.056
           },
           {
             "name": "Checking for changed pages",
-            "seconds": 0.057
-          },
-          {
-            "name": "Execute page configs",
-            "seconds": 0.054
+            "seconds": 0.055
           }
         ]
       }
@@ -602,16 +578,16 @@
     "develop": {
       "ok": true,
       "firstPageSeconds": {
-        "median": 103.21,
-        "min": 98.74,
-        "max": 104.78,
-        "runs": [104.78, 103.21, 98.74]
+        "median": 94.02,
+        "min": 92.56,
+        "max": 94.39,
+        "runs": [94.02, 94.39, 92.56]
       },
       "routes": [
         {
           "path": "/",
           "status": 200,
-          "seconds": 0.05,
+          "seconds": 0.04,
           "errors": []
         },
         {
@@ -623,15 +599,15 @@
         {
           "path": "/ui/search/",
           "status": 200,
-          "seconds": 0.06,
+          "seconds": 0.03,
           "errors": []
         }
       ],
       "hmrMs": {
-        "median": 1049,
-        "min": 948,
-        "max": 1079,
-        "runs": [1079, 1049, 948]
+        "median": 799,
+        "min": 784,
+        "max": 810,
+        "runs": [799, 810, 784]
       }
     },
     "output": {

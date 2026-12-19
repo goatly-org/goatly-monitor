@@ -1,0 +1,37 @@
+{
+  "name": "PostHog",
+  "url": "https://posthog.com",
+  "repo": "goatly-org/proof_posthog.com",
+  "upstream": "PostHog/posthog.com",
+  "base": {
+    "branch": "master",
+    "commit": "897e8b84da0299cbb443c252e046618c5bd45b9b"
+  },
+  "node": 22,
+  "dir": ".",
+  "setup": ["pnpm install --frozen-lockfile", "pnpm generate-brand-assets"],
+  "relock": "pnpm install --lockfile-only",
+  "build": "pnpm exec gatsby build",
+  "develop": "pnpm exec gatsby develop -p {port}",
+  "env": {
+    "GATSBY_MINIMAL": "true",
+    "NODE_OPTIONS": "--max_old_space_size=8192"
+  },
+  "routes": ["/", "/docs/", "/pricing/", "/blog/", "/handbook/"],
+  "pages": 3866,
+  "hmr": {
+    "file": "src/pages/baa.tsx",
+    "find": "Want a countersigned BAA?",
+    "route": "/baa/"
+  },
+  "clones": {
+    "https://github.com/posthog/posthog.git": {
+      "branch": "master",
+      "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22"
+    }
+  },
+  "remote": "Community, roadmap, team and job data from the PostHog, GitHub and Ashby APIs",
+  "notes": [
+    "The snapshot of this site is not in the repository, because PostHog's API data has community profiles and posts. `bench` records it on first use, so the content can differ between two measurements."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "freeCodeCamp",
+  "url": "https://www.freecodecamp.org/learn",
+  "repo": "goatly-org/proof_freeCodeCamp",
+  "upstream": "freeCodeCamp/freeCodeCamp",
+  "base": {
+    "branch": "main",
+    "commit": "a17acfb0e36dfdbd86c43dcb62c77b6a3ca3b760"
+  },
+  "node": 26,
+  "dir": "client",
+  "setup": [
+    "cp sample.env .env",
+    "pnpm install --frozen-lockfile",
+    "pnpm turbo run setup --filter=@freecodecamp/client"
+  ],
+  "relock": "pnpm install --lockfile-only",
+  "build": "pnpm build",
+  "develop": "pnpm exec gatsby develop -p {port}",
+  "routes": ["/", "/learn/"],
+  "pages": 19533,
+  "hmr": {
+    "file": "src/components/landing/components/landing-top.tsx",
+    "find": "{t('landing.advance-career')}",
+    "route": "/"
+  }
+}

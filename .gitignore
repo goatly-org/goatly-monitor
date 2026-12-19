@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# PostHog API data with community profiles and posts: recorded on first use, not committed
+snapshots/posthog-com/

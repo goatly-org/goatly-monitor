@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "site": "ebpf-io-website",
+  "target": "gatsby",
+  "version": "5.16.1",
+  "commit": "2fe81354d57314daaa0d2dc58843b5d9fd20c406",
+  "base": "2fe81354d57314daaa0d2dc58843b5d9fd20c406",
+  "date": "2026-12-16",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4,
+    "memoryGB": 16,
+    "os": "Ubuntu 24.04.5 LTS",
+    "node": "22.23.5"
+  },
+  "offline": "netns",
+  "blocked": [],
+  "installMB": 809,
+  "dependencies": {
+    "direct": 70,
+    "installed": 1791
+  },
+  "vulnerabilities": {
+    "date": "2026-12-16",
+    "critical": 0,
+    "high": 43,
+    "moderate": 36,
+    "low": 11,
+    "packages": 55
+  },
+  "build": {
+    "cold": {
+      "ok": true,
+      "seconds": {
+        "median": 207.46,
+        "min": 200.02,
+        "max": 221.16,
+        "runs": [221.16, 207.46, 200.02]
+      },
+      "peakMemoryMB": {
+        "median": 5266,
+        "min": 5208,
+        "max": 5324,
+        "runs": [5208, 5266, 5324]
+      },
+      "steps": [
+        {
+          "name": "Running gatsby-plugin-sharp.IMAGE_PROCESSING jobs",
+          "seconds": 176.981
+        },
+        {
+          "name": "Building production JavaScript and CSS bundles",
+          "seconds": 45.115
+        },
+        {
+          "name": "Building HTML renderer",
+          "seconds": 41.327
+        },
+        {
+          "name": "run queries in workers",
+          "seconds": 37.969
+        },
+        {
+          "name": "Building static HTML for pages",
+          "seconds": 9.7
+        },
+        {
+          "name": "stitching slices",
+          "seconds": 8.342
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 5.381
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 2.259
+        },
+        {
+          "name": "Writing page-data.json and slice-data.json files to public directory",
+          "seconds": 1.656
+        },
+        {
+          "name": "createPages",
+          "seconds": 1.629
+        },
+        {
+          "name": "createPagesStatefully",
+          "seconds": 1.337
+        },
+        {
+          "name": "compile gatsby files",
+          "seconds": 1.256
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.694
+        },
+        {
+          "name": "onPostBootstrap",
+          "seconds": 0.387
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.348
+        },
+        {
+          "name": "onPostBuild",
+          "seconds": 0.259
+        },
+        {
+          "name": "onPreBootstrap",
+          "seconds": 0.177
+        },
+        {
+          "name": "Compiling Gatsby Functions",
+          "seconds": 0.162
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.081
+        },
+        {
+          "name": "write out requires",
+          "seconds": 0.067
+        },
+        {
+          "name": "initialize cache",
+          "seconds": 0.063
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.056
+        }
+      ]
+    },
+    "warm": {
+      "ok": true,
+      "seconds": {
+        "median": 28.63,
+        "min": 27.85,
+        "max": 29.41,
+        "runs": [28.63, 29.41, 27.85]
+      },
+      "peakMemoryMB": {
+        "median": 2334,
+        "min": 2100,
+        "max": 2522,
+        "runs": [2334, 2100, 2522]
+      },
+      "steps": [
+        {
+          "name": "run queries in workers",
+          "seconds": 7.636
+        },
+        {
+          "name": "stitching slices",
+          "seconds": 5.129
+        },
+        {
+          "name": "Building production JavaScript and CSS bundles",
+          "seconds": 2.104
+        },
+        {
+          "name": "compile gatsby files",
+          "seconds": 2.015
+        },
+        {
+          "name": "createPages",
+          "seconds": 1.871
+        },
+        {
+          "name": "Building HTML renderer",
+          "seconds": 1.746
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 1.511
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 1.437
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.566
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.479
+        },
+        {
+          "name": "Clean up stale nodes",
+          "seconds": 0.4
+        },
+        {
+          "name": "onPreBootstrap",
+          "seconds": 0.215
+        },
+        {
+          "name": "Compiling Gatsby Functions",
+          "seconds": 0.197
+        },
+        {
+          "name": "onPostBootstrap",
+          "seconds": 0.196
+        },
+        {
+          "name": "onPostBuild",
+          "seconds": 0.194
+        },
+        {
+          "name": "createPagesStatefully",
+          "seconds": 0.146
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.091
+        },
+        {
+          "name": "initialize cache",
+          "seconds": 0.05
+        }
+      ]
+    }
+  },
+  "develop": {
+    "ok": true,
+    "firstPageSeconds": {
+      "median": 171.28,
+      "min": 171.17,
+      "max": 178.82,
+      "runs": [171.17, 171.28, 178.82]
+    },
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "seconds": 1.95,
+        "errors": []
+      },
+      {
+        "path": "/what-is-ebpf/",
+        "status": 200,
+        "seconds": 3.43,
+        "errors": []
+      },
+      {
+        "path": "/blog/",
+        "status": 200,
+        "seconds": 7.55,
+        "errors": []
+      }
+    ],
+    "hmrMs": {
+      "median": 2102,
+      "min": 1925,
+      "max": 2194,
+      "runs": [2194, 1925, 2102]
+    }
+  },
+  "output": {
+    "pages": 2280,
+    "htmlFiles": 2289,
+    "sizeMB": 1019.6,
+    "jsMB": 3.9,
+    "sitemap": {
+      "urls": 2278,
+      "hash": "6bf3b278786ea3e5"
+    },
+    "sample": {
+      "404.html": "8b157098c9c11fca",
+      "blog/categories/technology/16/index.html": "9a8ae5fde460a6a5",
+      "es/blog/41/index.html": "6a12be5646cf704e",
+      "es/blog/46/index.html": "e37af0785d22533b",
+      "es/blog/categories/external/21/index.html": "fce6c968ccb0f968",
+      "es/summit-2027/index.html": "9d0771358466dee3",
+      "fosdem-2025.html": "8f6a02792fd91b3e",
+      "fr-fr/blog/12/index.html": "81ba2375c69120ec",
+      "fr-fr/blog/categories/external/31/index.html": "224301c9e8a0f128",
+      "hi-in/blog/ebpf-updates-2021-02/index.html": "774fb06e821b503b",
+      "index.html": "3bb7c5fd66776302",
+      "it-it/blog/categories/external/22/index.html": "f1323a7a090ae780",
+      "it-it/blog/categories/technology/20/index.html": "30c5c7cea865228f",
+      "ja/blog/categories/external/21/index.html": "e14e86e5d303a4b9",
+      "ja/blog/cloudflare-replatforming-2/index.html": "208d5e30b1e3572e",
+      "ja/blog/cloudflare-replatforming-5/index.html": "8c9a28f7c48901cf",
+      "ja/blog/ebpf-updates-intro/index.html": "3ee6c2af5c944ae6",
+      "ja/blog/support-for-tolkien-ring/index.html": "7636a138a43f4f3c",
+      "ja/summit-2023-talks/index.html": "7fc44452ade3f497",
+      "ko-kr/blog/categories/external/12/index.html": "4be36ceee8c9bc54",
+      "ko-kr/blog/launching-excel-bpf/index.html": "77683efd531d71c0",
+      "ko-kr/summit-2024-talks/index.html": "a68b0a3d5df61b23",
+      "pt-br/blog/11/index.html": "aa7721afd9387c99",
+      "pt-br/blog/43/index.html": "553cf8be036852db",
+      "pt-br/blog/7/index.html": "8196c8a337b7ae94",
+      "pt/blog/25/index.html": "0b9f22f90b24bc52",
+      "pt/blog/categories/technology/4/index.html": "c2c124b3280b5016",
+      "pt/blog/categories/technology/6/index.html": "6dc842d1c2336521",
+      "sw/404.html": "cba6b83924d282d5",
+      "sw/blog/19/index.html": "97b5280faef3396e",
+      "sw/blog/25/index.html": "4be356faf863c2e9",
+      "sw/blog/9/index.html": "a40472ac9de49a30",
+      "zh-hans/blog/14/index.html": "81faff6029b68be2",
+      "zh-hans/blog/49/index.html": "5d0e7968c80973e9",
+      "zh-hans/blog/categories/how-to/5/index.html": "19f1a6fe441a4a82",
+      "zh-hans/blog/categories/how-to/9/index.html": "be7fdab53e0570bf",
+      "zh-hans/blog/categories/technology/2/index.html": "237862f00f6839ce",
+      "zh-hant/blog/47/index.html": "99bbbec1052ab78c",
+      "zh-hant/blog/categories/external/30/index.html": "2f1725416e12db91",
+      "zh-hant/summit-2027/index.html": "9d0771358466dee3"
+    }
+  }
+}

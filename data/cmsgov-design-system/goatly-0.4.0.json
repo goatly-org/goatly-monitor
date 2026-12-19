@@ -1,0 +1,581 @@
+{
+  "schema": 1,
+  "site": "cmsgov-design-system",
+  "target": "goatly-0.4.0",
+  "version": "0.4.0",
+  "commit": "5f2a00b390c9c7d5676cfd82920134039b5fbb46",
+  "base": "f37d01d8af730977c02d8076225433b7edfa4a18",
+  "date": "2026-12-16",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4,
+    "memoryGB": 16,
+    "os": "Ubuntu 24.04.5 LTS",
+    "node": "22.23.5"
+  },
+  "offline": "netns",
+  "blocked": [],
+  "installMB": 1383,
+  "dependencies": {
+    "direct": 25,
+    "installed": 838
+  },
+  "vulnerabilities": {
+    "date": "2026-12-16",
+    "critical": 0,
+    "high": 9,
+    "moderate": 13,
+    "low": 3,
+    "packages": 15
+  },
+  "build": {
+    "cold": {
+      "ok": true,
+      "seconds": {
+        "median": 9.13,
+        "min": 9.08,
+        "max": 34.75,
+        "runs": [34.75, 9.13, 9.08]
+      },
+      "peakMemoryMB": {
+        "median": 1161,
+        "min": 1128,
+        "max": 1259,
+        "runs": [1259, 1161, 1128]
+      },
+      "steps": [
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 3.682
+        },
+        {
+          "name": "build static HTML for pages",
+          "seconds": 1.483
+        },
+        {
+          "name": "createPages",
+          "seconds": 0.534
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.343
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 0.316
+        },
+        {
+          "name": "run static queries",
+          "seconds": 0.142
+        },
+        {
+          "name": "run page queries",
+          "seconds": 0.072
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.063
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.063
+        }
+      ]
+    },
+    "warm": {
+      "ok": true,
+      "seconds": {
+        "median": 6.32,
+        "min": 6.28,
+        "max": 6.79,
+        "runs": [6.79, 6.32, 6.28]
+      },
+      "peakMemoryMB": {
+        "median": 1249,
+        "min": 1068,
+        "max": 1287,
+        "runs": [1068, 1287, 1249]
+      },
+      "steps": [
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 3.766
+        },
+        {
+          "name": "createPages",
+          "seconds": 0.572
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.365
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 0.232
+        },
+        {
+          "name": "run static queries",
+          "seconds": 0.159
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.066
+        }
+      ]
+    }
+  },
+  "develop": {
+    "ok": true,
+    "firstPageSeconds": {
+      "median": 10,
+      "min": 9.2,
+      "max": 29.8,
+      "runs": [29.8, 9.2, 10]
+    },
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "seconds": 0.16,
+        "errors": []
+      },
+      {
+        "path": "/components/button/",
+        "status": 200,
+        "seconds": 0.38,
+        "errors": []
+      },
+      {
+        "path": "/foundation/typography/overview/",
+        "status": 200,
+        "seconds": 0.14,
+        "errors": []
+      },
+      {
+        "path": "/blog/",
+        "status": 200,
+        "seconds": 0.16,
+        "errors": []
+      }
+    ],
+    "hmrMs": {
+      "median": 49,
+      "min": 45,
+      "max": 63,
+      "runs": [63, 45, 49]
+    }
+  },
+  "output": {
+    "pages": 133,
+    "htmlFiles": 141,
+    "sizeMB": 251.7,
+    "jsMB": 24,
+    "sitemap": {
+      "urls": 131,
+      "hash": "db4b752ff2b33a48"
+    },
+    "sample": {
+      "404.html": "2fc17ebec06facc6",
+      "blog/index.html": "0eb4834ced9ad014",
+      "blog/release-12.0/index.html": "614702c6735db3e8",
+      "blog/release-6.0/index.html": "d0597837e518bfdc",
+      "components/accordion/index.html": "c68e758425730e65",
+      "components/alert/index.html": "3d1f1cc658841e38",
+      "components/badge/index.html": "be375806edbb0c95",
+      "components/dialog/index.html": "e3b0c44298fc1c14",
+      "components/drawer/index.html": "45dae43bf98e37c9",
+      "components/footer/medicare-footer/index.html": "17874b428cf29e48",
+      "components/hint/index.html": "633e4988ce0275cb",
+      "components/icon/index.html": "74e0fa21ed92f96f",
+      "components/inline-error/index.html": "da06bfe49db3c045",
+      "components/label/index.html": "68302b0949cccef7",
+      "components/logos/hhs-logo/index.html": "f7d74c40a70a9ca2",
+      "components/modal-dialog/index.html": "4986c045bc526eac",
+      "components/month-picker/index.html": "ae5176c99028ace2",
+      "components/review/index.html": "ae3b2024e83132f5",
+      "components/text-field/index.html": "e3b0c44298fc1c14",
+      "foundation/base/index.html": "585d0a2bda9d1712",
+      "foundation/layout-grid/responsive-design/index.html": "b0f83ae905fa8068",
+      "foundation/list/index.html": "e3b0c44298fc1c14",
+      "foundation/system-color-tokens/index.html": "e83d603e24e577db",
+      "foundation/typography/lists/index.html": "bc300c9ca1e4886b",
+      "foundation/typography/overview/index.html": "ab9e4a57e7401ea4",
+      "index.html": "6c2994191f008e8c",
+      "migration-guides/migrating-to-v2/index.html": "ea50f430bba75de0",
+      "migration-guides/v7-spacing-updates/index.html": "5e791415fc9e419d",
+      "migration-guides/v9-label-updates/index.html": "2785c433da468867",
+      "patterns/Forms/error-validation/index.html": "acda2e9c10f457ac",
+      "patterns/html-table/index.html": "d57c5a46974f2471",
+      "patterns/phone-numbers/index.html": "5f484c7bd13f3acc",
+      "using-ai/llms-txt/index.html": "ac21eadad2b552d8",
+      "utilities/border/border/index.html": "1408eba9878c41d5",
+      "utilities/display/index.html": "ecea26d5c6708f80",
+      "utilities/float/index.html": "9343543038199aa9",
+      "utilities/focus/index.html": "2f799462aa813f00",
+      "utilities/text/line-height/index.html": "cdd19a1664e3c049",
+      "utilities/text/measure/index.html": "547e98efc75f3dfd",
+      "utilities/text/text-transform/index.html": "78d8de167b5d4c73"
+    }
+  },
+  "parity": {
+    "pages": {
+      "gatsby": 133,
+      "goatly": 133
+    },
+    "sitemap": {
+      "equal": false,
+      "missing": 12,
+      "extra": 12,
+      "examples": [
+        "- https://design.cms.gov/blog/design-release-6.0/",
+        "- https://design.cms.gov/blog/release-10.0/",
+        "- https://design.cms.gov/blog/release-10.1/",
+        "- https://design.cms.gov/blog/release-11.0/",
+        "- https://design.cms.gov/blog/release-12.0/",
+        "+ https://design.cms.gov/blog/design-release-6.0",
+        "+ https://design.cms.gov/blog/release-10.0",
+        "+ https://design.cms.gov/blog/release-10.1",
+        "+ https://design.cms.gov/blog/release-11.0",
+        "+ https://design.cms.gov/blog/release-12.0"
+      ]
+    },
+    "html": {
+      "sampled": 40,
+      "equal": 38,
+      "different": [
+        {
+          "path": "404.html",
+          "gatsby": "…0 Switch versions Cancel Page not found Sorry, the page you're looking for couldn't be found. It's possible that this pa",
+          "goatly": "…0 Switch versions Cancel Page not found Plain Writing Privacy settings Privacy Policy U.S. Web Design System Department "
+        },
+        {
+          "path": "foundation/system-color-tokens/index.html",
+          "gatsby": "…oes to an external site You are leaving undefined. You're about to connect to a third-party site. Select CONTINUE to pro",
+          "goatly": "…oes to an external site You are leaving . You're about to connect to a third-party site. Select CONTINUE to proceed or C"
+        }
+      ]
+    }
+  },
+  "adjustments": {
+    "commits": [
+      {
+        "sha": "5f2a00b390c9c7d5676cfd82920134039b5fbb46",
+        "kind": "dep",
+        "subject": "install goatly 0.4.0 as gatsby and @goatly/mdx as gatsby-plugin-mdx",
+        "added": 6,
+        "removed": 3
+      }
+    ],
+    "lines": {
+      "dep": {
+        "added": 6,
+        "removed": 3
+      },
+      "config": {
+        "added": 0,
+        "removed": 0
+      },
+      "source": {
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "files": {
+      "dep": 2,
+      "config": 0,
+      "source": 0
+    }
+  },
+  "baseline": {
+    "schema": 1,
+    "site": "cmsgov-design-system",
+    "target": "gatsby",
+    "version": "5.16.1",
+    "commit": "f37d01d8af730977c02d8076225433b7edfa4a18",
+    "base": "f37d01d8af730977c02d8076225433b7edfa4a18",
+    "date": "2026-12-16",
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cores": 4,
+      "memoryGB": 16,
+      "os": "Ubuntu 24.04.5 LTS",
+      "node": "22.23.5"
+    },
+    "offline": "netns",
+    "blocked": [],
+    "installMB": 1635,
+    "dependencies": {
+      "direct": 25,
+      "installed": 1654
+    },
+    "vulnerabilities": {
+      "date": "2026-12-16",
+      "critical": 1,
+      "high": 18,
+      "moderate": 18,
+      "low": 5,
+      "packages": 28
+    },
+    "build": {
+      "cold": {
+        "ok": true,
+        "seconds": {
+          "median": 63.5,
+          "min": 63.33,
+          "max": 124.17,
+          "runs": [124.17, 63.5, 63.33]
+        },
+        "peakMemoryMB": {
+          "median": 2210,
+          "min": 2167,
+          "max": 2438,
+          "runs": [2438, 2167, 2210]
+        },
+        "steps": [
+          {
+            "name": "Building HTML renderer",
+            "seconds": 27.418
+          },
+          {
+            "name": "Building production JavaScript and CSS bundles",
+            "seconds": 23.204
+          },
+          {
+            "name": "Building static HTML for pages",
+            "seconds": 2.133
+          },
+          {
+            "name": "source and transform nodes",
+            "seconds": 1.586
+          },
+          {
+            "name": "compile gatsby files",
+            "seconds": 1.513
+          },
+          {
+            "name": "run queries in workers",
+            "seconds": 1.427
+          },
+          {
+            "name": "createPages",
+            "seconds": 0.951
+          },
+          {
+            "name": "extract queries from components",
+            "seconds": 0.724
+          },
+          {
+            "name": "stitching slices",
+            "seconds": 0.395
+          },
+          {
+            "name": "building schema",
+            "seconds": 0.286
+          },
+          {
+            "name": "load plugins",
+            "seconds": 0.258
+          },
+          {
+            "name": "onPreBootstrap",
+            "seconds": 0.159
+          },
+          {
+            "name": "Compiling Gatsby Functions",
+            "seconds": 0.149
+          },
+          {
+            "name": "onPostBuild",
+            "seconds": 0.107
+          },
+          {
+            "name": "onPostBootstrap",
+            "seconds": 0.087
+          },
+          {
+            "name": "copy gatsby files",
+            "seconds": 0.055
+          },
+          {
+            "name": "createPagesStatefully",
+            "seconds": 0.053
+          }
+        ]
+      },
+      "warm": {
+        "ok": true,
+        "seconds": {
+          "median": 15.22,
+          "min": 14.68,
+          "max": 15.33,
+          "runs": [15.33, 15.22, 14.68]
+        },
+        "peakMemoryMB": {
+          "median": 1588,
+          "min": 1584,
+          "max": 1604,
+          "runs": [1588, 1584, 1604]
+        },
+        "steps": [
+          {
+            "name": "compile gatsby files",
+            "seconds": 2.752
+          },
+          {
+            "name": "Building production JavaScript and CSS bundles",
+            "seconds": 2.053
+          },
+          {
+            "name": "Building HTML renderer",
+            "seconds": 1.611
+          },
+          {
+            "name": "run queries in workers",
+            "seconds": 1.195
+          },
+          {
+            "name": "createPages",
+            "seconds": 1.188
+          },
+          {
+            "name": "source and transform nodes",
+            "seconds": 0.702
+          },
+          {
+            "name": "extract queries from components",
+            "seconds": 0.702
+          },
+          {
+            "name": "stitching slices",
+            "seconds": 0.43
+          },
+          {
+            "name": "load plugins",
+            "seconds": 0.261
+          },
+          {
+            "name": "building schema",
+            "seconds": 0.214
+          },
+          {
+            "name": "onPreBootstrap",
+            "seconds": 0.153
+          },
+          {
+            "name": "Compiling Gatsby Functions",
+            "seconds": 0.142
+          },
+          {
+            "name": "onPostBootstrap",
+            "seconds": 0.089
+          },
+          {
+            "name": "copy gatsby files",
+            "seconds": 0.062
+          },
+          {
+            "name": "onPostBuild",
+            "seconds": 0.056
+          },
+          {
+            "name": "createPagesStatefully",
+            "seconds": 0.053
+          }
+        ]
+      }
+    },
+    "develop": {
+      "ok": true,
+      "firstPageSeconds": {
+        "median": 118.7,
+        "min": 117.24,
+        "max": 229.23,
+        "runs": [229.23, 117.24, 118.7]
+      },
+      "routes": [
+        {
+          "path": "/",
+          "status": 200,
+          "seconds": 0.03,
+          "errors": []
+        },
+        {
+          "path": "/components/button/",
+          "status": 200,
+          "seconds": 0.02,
+          "errors": []
+        },
+        {
+          "path": "/foundation/typography/overview/",
+          "status": 200,
+          "seconds": 0.02,
+          "errors": []
+        },
+        {
+          "path": "/blog/",
+          "status": 200,
+          "seconds": 0.02,
+          "errors": []
+        }
+      ],
+      "hmrMs": {
+        "median": 4063,
+        "min": 3998,
+        "max": 10766,
+        "runs": [10766, 4063, 3998]
+      }
+    },
+    "output": {
+      "pages": 133,
+      "htmlFiles": 142,
+      "sizeMB": 274,
+      "jsMB": 11.8,
+      "sitemap": {
+        "urls": 131,
+        "hash": "01c3cb397a4cce43"
+      },
+      "sample": {
+        "404.html": "8258d4791ef59d19",
+        "blog/index.html": "0eb4834ced9ad014",
+        "blog/release-12.0/index.html": "614702c6735db3e8",
+        "blog/release-6.0/index.html": "d0597837e518bfdc",
+        "components/accordion/index.html": "c68e758425730e65",
+        "components/alert/index.html": "3d1f1cc658841e38",
+        "components/badge/index.html": "be375806edbb0c95",
+        "components/dialog/index.html": "e3b0c44298fc1c14",
+        "components/drawer/index.html": "45dae43bf98e37c9",
+        "components/footer/medicare-footer/index.html": "17874b428cf29e48",
+        "components/hint/index.html": "633e4988ce0275cb",
+        "components/icon/index.html": "74e0fa21ed92f96f",
+        "components/inline-error/index.html": "da06bfe49db3c045",
+        "components/label/index.html": "68302b0949cccef7",
+        "components/logos/hhs-logo/index.html": "f7d74c40a70a9ca2",
+        "components/modal-dialog/index.html": "4986c045bc526eac",
+        "components/month-picker/index.html": "ae5176c99028ace2",
+        "components/review/index.html": "ae3b2024e83132f5",
+        "components/text-field/index.html": "e3b0c44298fc1c14",
+        "foundation/base/index.html": "585d0a2bda9d1712",
+        "foundation/layout-grid/responsive-design/index.html": "b0f83ae905fa8068",
+        "foundation/list/index.html": "e3b0c44298fc1c14",
+        "foundation/system-color-tokens/index.html": "35805647060c3368",
+        "foundation/typography/lists/index.html": "bc300c9ca1e4886b",
+        "foundation/typography/overview/index.html": "ab9e4a57e7401ea4",
+        "index.html": "6c2994191f008e8c",
+        "migration-guides/migrating-to-v2/index.html": "ea50f430bba75de0",
+        "migration-guides/v7-spacing-updates/index.html": "5e791415fc9e419d",
+        "migration-guides/v9-label-updates/index.html": "2785c433da468867",
+        "patterns/Forms/error-validation/index.html": "acda2e9c10f457ac",
+        "patterns/html-table/index.html": "d57c5a46974f2471",
+        "patterns/phone-numbers/index.html": "5f484c7bd13f3acc",
+        "using-ai/llms-txt/index.html": "ac21eadad2b552d8",
+        "utilities/border/border/index.html": "1408eba9878c41d5",
+        "utilities/display/index.html": "ecea26d5c6708f80",
+        "utilities/float/index.html": "9343543038199aa9",
+        "utilities/focus/index.html": "2f799462aa813f00",
+        "utilities/text/line-height/index.html": "cdd19a1664e3c049",
+        "utilities/text/measure/index.html": "547e98efc75f3dfd",
+        "utilities/text/text-transform/index.html": "78d8de167b5d4c73"
+      }
+    }
+  }
+}

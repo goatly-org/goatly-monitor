@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "site": "freecodecamp",
+  "target": "gatsby",
+  "version": "5.16.1",
+  "commit": "a17acfb0e36dfdbd86c43dcb62c77b6a3ca3b760",
+  "base": "a17acfb0e36dfdbd86c43dcb62c77b6a3ca3b760",
+  "date": "2026-12-16",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4,
+    "memoryGB": 16,
+    "os": "Ubuntu 24.04.5 LTS",
+    "node": "26.15.0"
+  },
+  "offline": "netns",
+  "blocked": [],
+  "installMB": 1751,
+  "dependencies": {
+    "direct": 136,
+    "installed": 1807
+  },
+  "vulnerabilities": {
+    "date": "2026-12-16",
+    "critical": 2,
+    "high": 29,
+    "moderate": 33,
+    "low": 17,
+    "packages": 45
+  },
+  "build": {
+    "cold": {
+      "ok": true,
+      "seconds": {
+        "median": 257.36,
+        "min": 238.47,
+        "max": 279.07,
+        "runs": [279.07, 257.36, 238.47]
+      },
+      "peakMemoryMB": {
+        "median": 8716,
+        "min": 8515,
+        "max": 8757,
+        "runs": [8716, 8515, 8757]
+      },
+      "steps": [
+        {
+          "name": "Building production JavaScript and CSS bundles",
+          "seconds": 116.286
+        },
+        {
+          "name": "Building HTML renderer",
+          "seconds": 76.644
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 24.536
+        },
+        {
+          "name": "Building static HTML for pages",
+          "seconds": 7.283
+        },
+        {
+          "name": "run queries in workers",
+          "seconds": 6.939
+        },
+        {
+          "name": "createPagesStatefully",
+          "seconds": 4.548
+        },
+        {
+          "name": "Writing page-data.json and slice-data.json files to public directory",
+          "seconds": 4.166
+        },
+        {
+          "name": "compile gatsby files",
+          "seconds": 2.493
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 2.01
+        },
+        {
+          "name": "stitching slices",
+          "seconds": 1.779
+        },
+        {
+          "name": "Execute page configs",
+          "seconds": 0.363
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.246
+        },
+        {
+          "name": "onPreBootstrap",
+          "seconds": 0.193
+        },
+        {
+          "name": "write out requires",
+          "seconds": 0.192
+        },
+        {
+          "name": "Compiling Gatsby Functions",
+          "seconds": 0.179
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.171
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.07
+        },
+        {
+          "name": "Merge worker state",
+          "seconds": 0.058
+        },
+        {
+          "name": "initialize cache",
+          "seconds": 0.053
+        }
+      ]
+    },
+    "warm": {
+      "ok": true,
+      "seconds": {
+        "median": 76.88,
+        "min": 66.03,
+        "max": 81.4,
+        "runs": [81.4, 66.03, 76.88]
+      },
+      "peakMemoryMB": {
+        "median": 5594,
+        "min": 5421,
+        "max": 5831,
+        "runs": [5421, 5594, 5831]
+      },
+      "steps": [
+        {
+          "name": "source and transform nodes",
+          "seconds": 23.283
+        },
+        {
+          "name": "Building production JavaScript and CSS bundles",
+          "seconds": 12.811
+        },
+        {
+          "name": "Building HTML renderer",
+          "seconds": 9.383
+        },
+        {
+          "name": "createPagesStatefully",
+          "seconds": 6.184
+        },
+        {
+          "name": "compile gatsby files",
+          "seconds": 5.645
+        },
+        {
+          "name": "stitching slices",
+          "seconds": 2.986
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 2.177
+        },
+        {
+          "name": "Clean up stale nodes",
+          "seconds": 1.919
+        },
+        {
+          "name": "Cleaning up stale page-data",
+          "seconds": 0.533
+        },
+        {
+          "name": "Execute page configs",
+          "seconds": 0.34
+        },
+        {
+          "name": "Checking for changed pages",
+          "seconds": 0.27
+        },
+        {
+          "name": "write out requires",
+          "seconds": 0.252
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.25
+        },
+        {
+          "name": "onPreBootstrap",
+          "seconds": 0.2
+        },
+        {
+          "name": "Compiling Gatsby Functions",
+          "seconds": 0.188
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.136
+        },
+        {
+          "name": "copy gatsby files",
+          "seconds": 0.056
+        }
+      ]
+    }
+  },
+  "develop": {
+    "ok": true,
+    "firstPageSeconds": {
+      "median": 148.23,
+      "min": 139.58,
+      "max": 159.52,
+      "runs": [148.23, 159.52, 139.58]
+    },
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "seconds": 0.08,
+        "errors": []
+      },
+      {
+        "path": "/learn/",
+        "status": 200,
+        "seconds": 0.01,
+        "errors": []
+      }
+    ],
+    "hmrMs": {
+      "median": 3916,
+      "min": 3878,
+      "max": 3948,
+      "runs": [3878, 3916, 3948]
+    }
+  },
+  "output": {
+    "pages": 19533,
+    "htmlFiles": 19535,
+    "sizeMB": 641.2,
+    "jsMB": 49.7,
+    "sitemap": null,
+    "sample": {
+      "404.html": "e3b0c44298fc1c14",
+      "index.html": "77464e6f6a3e066e",
+      "learn/a1-professional-chinese/zh-a1-learn-initials/task-38/index.html": "e3b0c44298fc1c14",
+      "learn/a1-professional-spanish/es-a1-learn-greetings-during-the-day/task-11/index.html": "e3b0c44298fc1c14",
+      "learn/a2-english-for-developers/en-a2-quiz-first-day-conversations-at-work/en-a2-quiz-first-day-conversations-at-work/index.html": "e3b0c44298fc1c14",
+      "learn/a2-english-for-developers/learn-how-to-discuss-popular-trends-in-technology/task-62/index.html": "e3b0c44298fc1c14",
+      "learn/a2-english-for-developers/learn-how-to-request-and-receive-guidance/task-31/index.html": "e3b0c44298fc1c14",
+      "learn/a2-english-for-developers/learn-how-to-talk-about-hobbies-and-interests/task-7/index.html": "e3b0c44298fc1c14",
+      "learn/b1-english-for-developers/learn-about-speculation-and-requests/task-36/index.html": "e3b0c44298fc1c14",
+      "learn/b1-english-for-developers/learn-common-phrasal-verbs-and-idioms/task-3/index.html": "e3b0c44298fc1c14",
+      "learn/b1-english-for-developers/learn-determiners-and-advanced-use-of-articles/task-46/index.html": "e3b0c44298fc1c14",
+      "learn/b1-english-for-developers/learn-how-to-clarify-misunderstandings/task-25/index.html": "e3b0c44298fc1c14",
+      "learn/b1-english-for-developers/learn-how-to-clarify-misunderstandings/task-90/index.html": "e3b0c44298fc1c14",
+      "learn/b1-english-for-developers/learn-how-to-plan-future-events/task-93/index.html": "e3b0c44298fc1c14",
+      "learn/b1-english-for-developers/learn-how-to-share-your-opinion/task-82/index.html": "e3b0c44298fc1c14",
+      "learn/b1-english-for-developers/learn-how-to-talk-about-past-activities/task-17/index.html": "e3b0c44298fc1c14",
+      "learn/b1-english-for-developers/learn-how-to-use-prepositions-according-to-context/task-36/index.html": "e3b0c44298fc1c14",
+      "learn/data-visualization/data-visualization-with-d3/use-a-pre-defined-scale-to-place-elements/index.html": "e3b0c44298fc1c14",
+      "learn/data-visualization/data-visualization-with-d3/work-with-dynamic-data-in-d3/index.html": "e3b0c44298fc1c14",
+      "learn/introduction-to-arrays-in-javascript/workshop-shopping-list/step-18/index.html": "e3b0c44298fc1c14",
+      "learn/introduction-to-objects-in-javascript/workshop-recipe-tracker/step-13/index.html": "e3b0c44298fc1c14",
+      "learn/introduction-to-python-basics/lecture-booleans-and-conditionals/how-do-identity-operators-work/index.html": "e3b0c44298fc1c14",
+      "learn/javascript-algorithms-and-data-structures-v8/learn-fetch-and-promises-by-building-an-fcc-authors-page/step-25/index.html": "e3b0c44298fc1c14",
+      "learn/javascript-algorithms-and-data-structures-v8/learn-introductory-javascript-by-building-a-pyramid-generator/step-29/index.html": "e3b0c44298fc1c14",
+      "learn/javascript-algorithms-and-data-structures-v8/learn-modern-javascript-methods-by-building-football-team-cards/step-30/index.html": "e3b0c44298fc1c14",
+      "learn/javascript-v9/workshop-space-mission-roster/step-23/index.html": "e3b0c44298fc1c14",
+      "learn/javascript-v9/workshop-todo-app/step-62/index.html": "e3b0c44298fc1c14",
+      "learn/learn-javascript-debugging/workshop-library-search/step-3/index.html": "e3b0c44298fc1c14",
+      "learn/learn-recursion-with-javascript/workshop-decimal-to-binary-converter/step-73/index.html": "e3b0c44298fc1c14",
+      "learn/project-euler/project-euler-problems-301-to-400/problem-328-lowest-cost-search/index.html": "e3b0c44298fc1c14",
+      "learn/project-euler/project-euler-problems-401-to-480/problem-479-roots-on-the-rise/index.html": "e3b0c44298fc1c14",
+      "learn/python-v9/workshop-linked-list-class/step-7/index.html": "e3b0c44298fc1c14",
+      "learn/responsive-web-design-v9/lecture-what-is-css/what-is-the-difference-between-inline-and-block-level-elements-in-css/index.html": "e3b0c44298fc1c14",
+      "learn/responsive-web-design-v9/lecture-working-with-relative-and-absolute-units/what-are-absolute-units-in-css/index.html": "e3b0c44298fc1c14",
+      "learn/responsive-web-design-v9/workshop-cat-painting/step-37/index.html": "e3b0c44298fc1c14",
+      "learn/responsive-web-design-v9/workshop-cat-photo-app/step-38/index.html": "e3b0c44298fc1c14",
+      "learn/responsive-web-design-v9/workshop-parent-teacher-conference-form/step-22/index.html": "e3b0c44298fc1c14",
+      "learn/scientific-computing-with-python/learn-classes-and-objects-by-building-a-sudoku-solver/step-13/index.html": "e3b0c44298fc1c14",
+      "learn/scientific-computing-with-python/learn-recursion-by-solving-the-tower-of-hanoi-puzzle/step-48/index.html": "e3b0c44298fc1c14",
+      "learn/styling-forms/review-styling-forms/review-styling-forms/index.html": "e3b0c44298fc1c14"
+    }
+  }
+}

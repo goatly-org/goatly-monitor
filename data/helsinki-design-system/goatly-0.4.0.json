@@ -1,0 +1,550 @@
+{
+  "schema": 1,
+  "site": "helsinki-design-system",
+  "target": "goatly-0.4.0",
+  "version": "0.4.0",
+  "commit": "b0d23341b91091a410717d5efac454d6e3baf77e",
+  "base": "077eafbe842ba28062b2032f5a364585ec54adc5",
+  "date": "2026-12-16",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4,
+    "memoryGB": 16,
+    "os": "Ubuntu 24.04.5 LTS",
+    "node": "24.22.3"
+  },
+  "offline": "netns",
+  "blocked": [],
+  "installMB": 863,
+  "dependencies": {
+    "direct": 45,
+    "installed": 1312
+  },
+  "vulnerabilities": {
+    "date": "2026-12-16",
+    "critical": 1,
+    "high": 38,
+    "moderate": 10,
+    "low": 1,
+    "packages": 18
+  },
+  "build": {
+    "cold": {
+      "ok": true,
+      "seconds": {
+        "median": 10.32,
+        "min": 9.57,
+        "max": 14.51,
+        "runs": [14.51, 10.32, 9.57]
+      },
+      "peakMemoryMB": {
+        "median": 1501,
+        "min": 1321,
+        "max": 1505,
+        "runs": [1501, 1321, 1505]
+      },
+      "steps": [
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 3.58
+        },
+        {
+          "name": "build static HTML for pages",
+          "seconds": 1.104
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.704
+        },
+        {
+          "name": "createPages",
+          "seconds": 0.51
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 0.238
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.093
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 0.065
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.063
+        }
+      ]
+    },
+    "warm": {
+      "ok": true,
+      "seconds": {
+        "median": 5.97,
+        "min": 5.94,
+        "max": 6.5,
+        "runs": [5.97, 6.5, 5.94]
+      },
+      "peakMemoryMB": {
+        "median": 1296,
+        "min": 1274,
+        "max": 1419,
+        "runs": [1296, 1419, 1274]
+      },
+      "steps": [
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 3.458
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.642
+        },
+        {
+          "name": "createPages",
+          "seconds": 0.411
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.079
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 0.061
+        }
+      ]
+    }
+  },
+  "develop": {
+    "ok": true,
+    "firstPageSeconds": {
+      "median": 9.37,
+      "min": 9.21,
+      "max": 14.73,
+      "runs": [14.73, 9.21, 9.37]
+    },
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "seconds": 0.07,
+        "errors": []
+      },
+      {
+        "path": "/components/button/",
+        "status": 200,
+        "seconds": 0.2,
+        "errors": []
+      },
+      {
+        "path": "/foundation/design-tokens/colour/",
+        "status": 200,
+        "seconds": 0.13,
+        "errors": []
+      }
+    ],
+    "hmrMs": {
+      "median": 172,
+      "min": 158,
+      "max": 288,
+      "runs": [288, 172, 158]
+    }
+  },
+  "output": {
+    "pages": 275,
+    "htmlFiles": 275,
+    "sizeMB": 65.9,
+    "jsMB": 5.4,
+    "sitemap": null,
+    "sample": {
+      "404.html": "e3b0c44298fc1c14",
+      "about/releases/index.html": "e3b0c44298fc1c14",
+      "components/accordion/index.html": "e3b0c44298fc1c14",
+      "components/breadcrumb/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/breadcrumb/customisation/index.html": "e3b0c44298fc1c14",
+      "components/breadcrumb/tabs/index.html": "e3b0c44298fc1c14",
+      "components/button/code/index.html": "e3b0c44298fc1c14",
+      "components/checkbox/code/index.html": "e3b0c44298fc1c14",
+      "components/checkbox/customisation/index.html": "e3b0c44298fc1c14",
+      "components/date-input/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/date-input/tabs/index.html": "e3b0c44298fc1c14",
+      "components/dialog/index.html": "e3b0c44298fc1c14",
+      "components/dialog/tabs/index.html": "e3b0c44298fc1c14",
+      "components/file-input/code/index.html": "e3b0c44298fc1c14",
+      "components/hero/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/icon/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/icon/index.html": "e3b0c44298fc1c14",
+      "components/koros/customisation/index.html": "e3b0c44298fc1c14",
+      "components/linkbox/index.html": "e3b0c44298fc1c14",
+      "components/login/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/notification/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/notification/code/index.html": "e3b0c44298fc1c14",
+      "components/notification/scss/index.html": "e3b0c44298fc1c14",
+      "components/notification/tabs/index.html": "e3b0c44298fc1c14",
+      "components/phone-input/code/index.html": "e3b0c44298fc1c14",
+      "components/radio-button/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/radio-button/tabs/index.html": "e3b0c44298fc1c14",
+      "components/select/tabs/index.html": "e3b0c44298fc1c14",
+      "components/selection-group/tabs/index.html": "e3b0c44298fc1c14",
+      "components/side-navigation/accessibility/index.html": "e3b0c44298fc1c14",
+      "components/step-by-step/tabs/index.html": "e3b0c44298fc1c14",
+      "components/tag/customisation/index.html": "e3b0c44298fc1c14",
+      "components/text-area/code/index.html": "e3b0c44298fc1c14",
+      "components/text-area/tabs/index.html": "e3b0c44298fc1c14",
+      "components/text-input/accessibility/index.html": "e3b0c44298fc1c14",
+      "foundation/guidelines/checkbox-radiobutton-toggle/index.html": "e3b0c44298fc1c14",
+      "getting-started/tutorials/migrate-to-3.0.0/index.html": "e3b0c44298fc1c14",
+      "getting-started/tutorials/migrate-to-5.0.0/index.html": "e3b0c44298fc1c14",
+      "index.html": "e3b0c44298fc1c14",
+      "patterns/index.html": "e3b0c44298fc1c14"
+    }
+  },
+  "parity": {
+    "pages": {
+      "gatsby": 275,
+      "goatly": 275
+    },
+    "sitemap": null,
+    "html": {
+      "sampled": 40,
+      "equal": 40,
+      "different": []
+    }
+  },
+  "adjustments": {
+    "commits": [
+      {
+        "sha": "42996d8e4fcada5a511ea30160aedeff3868a2d9",
+        "kind": "dep",
+        "subject": "install goatly 0.4.0 as gatsby and @goatly/mdx as gatsby-plugin-mdx",
+        "added": 5,
+        "removed": 3
+      },
+      {
+        "sha": "3c8c7d71f4ef9d27cfe758f6fa3407a3d1d27440",
+        "kind": "config",
+        "subject": "replace webpack features with Vite settings",
+        "added": 46,
+        "removed": 1
+      },
+      {
+        "sha": "b0d23341b91091a410717d5efac454d6e3baf77e",
+        "kind": "source",
+        "subject": "remove imports of names that hds-react does not export",
+        "added": 3,
+        "removed": 6
+      }
+    ],
+    "lines": {
+      "dep": {
+        "added": 5,
+        "removed": 3
+      },
+      "config": {
+        "added": 46,
+        "removed": 1
+      },
+      "source": {
+        "added": 3,
+        "removed": 6
+      }
+    },
+    "files": {
+      "dep": 2,
+      "config": 1,
+      "source": 6
+    }
+  },
+  "baseline": {
+    "schema": 1,
+    "site": "helsinki-design-system",
+    "target": "gatsby",
+    "version": "5.16.1",
+    "commit": "077eafbe842ba28062b2032f5a364585ec54adc5",
+    "base": "077eafbe842ba28062b2032f5a364585ec54adc5",
+    "date": "2026-12-16",
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cores": 4,
+      "memoryGB": 16,
+      "os": "Ubuntu 24.04.5 LTS",
+      "node": "24.22.3"
+    },
+    "offline": "netns",
+    "blocked": [],
+    "installMB": 1155,
+    "dependencies": {
+      "direct": 45,
+      "installed": 1830
+    },
+    "vulnerabilities": {
+      "date": "2026-12-16",
+      "critical": 1,
+      "high": 45,
+      "moderate": 15,
+      "low": 2,
+      "packages": 31
+    },
+    "build": {
+      "cold": {
+        "ok": true,
+        "seconds": {
+          "median": 70.79,
+          "min": 67.01,
+          "max": 82.23,
+          "runs": [82.23, 67.01, 70.79]
+        },
+        "peakMemoryMB": {
+          "median": 3200,
+          "min": 3106,
+          "max": 3445,
+          "runs": [3445, 3106, 3200]
+        },
+        "steps": [
+          {
+            "name": "Building production JavaScript and CSS bundles",
+            "seconds": 35.88
+          },
+          {
+            "name": "Building HTML renderer",
+            "seconds": 22.914
+          },
+          {
+            "name": "Building static HTML for pages",
+            "seconds": 2.219
+          },
+          {
+            "name": "compile gatsby files",
+            "seconds": 1.284
+          },
+          {
+            "name": "createPages",
+            "seconds": 1.117
+          },
+          {
+            "name": "extract queries from components",
+            "seconds": 0.963
+          },
+          {
+            "name": "source and transform nodes",
+            "seconds": 0.755
+          },
+          {
+            "name": "stitching slices",
+            "seconds": 0.723
+          },
+          {
+            "name": "load plugins",
+            "seconds": 0.431
+          },
+          {
+            "name": "onPreBootstrap",
+            "seconds": 0.22
+          },
+          {
+            "name": "building schema",
+            "seconds": 0.211
+          },
+          {
+            "name": "Compiling Gatsby Functions",
+            "seconds": 0.207
+          },
+          {
+            "name": "run queries in workers",
+            "seconds": 0.181
+          },
+          {
+            "name": "Execute page configs",
+            "seconds": 0.167
+          },
+          {
+            "name": "Writing page-data.json and slice-data.json files to public directory",
+            "seconds": 0.081
+          },
+          {
+            "name": "copy gatsby files",
+            "seconds": 0.06
+          },
+          {
+            "name": "createPagesStatefully",
+            "seconds": 0.059
+          },
+          {
+            "name": "initialize cache",
+            "seconds": 0.05
+          }
+        ]
+      },
+      "warm": {
+        "ok": true,
+        "seconds": {
+          "median": 49.53,
+          "min": 49.14,
+          "max": 49.73,
+          "runs": [49.14, 49.73, 49.53]
+        },
+        "peakMemoryMB": {
+          "median": 3016,
+          "min": 2904,
+          "max": 3037,
+          "runs": [3016, 3037, 2904]
+        },
+        "steps": [
+          {
+            "name": "Building production JavaScript and CSS bundles",
+            "seconds": 24.843
+          },
+          {
+            "name": "Building HTML renderer",
+            "seconds": 13.246
+          },
+          {
+            "name": "Building static HTML for pages",
+            "seconds": 2.323
+          },
+          {
+            "name": "compile gatsby files",
+            "seconds": 1.982
+          },
+          {
+            "name": "createPages",
+            "seconds": 1.177
+          },
+          {
+            "name": "extract queries from components",
+            "seconds": 0.943
+          },
+          {
+            "name": "stitching slices",
+            "seconds": 0.559
+          },
+          {
+            "name": "source and transform nodes",
+            "seconds": 0.442
+          },
+          {
+            "name": "load plugins",
+            "seconds": 0.364
+          },
+          {
+            "name": "onPreBootstrap",
+            "seconds": 0.213
+          },
+          {
+            "name": "building schema",
+            "seconds": 0.212
+          },
+          {
+            "name": "Execute page configs",
+            "seconds": 0.208
+          },
+          {
+            "name": "Compiling Gatsby Functions",
+            "seconds": 0.199
+          },
+          {
+            "name": "Clean up stale nodes",
+            "seconds": 0.107
+          },
+          {
+            "name": "copy gatsby files",
+            "seconds": 0.064
+          },
+          {
+            "name": "Checking for changed pages",
+            "seconds": 0.057
+          },
+          {
+            "name": "createPagesStatefully",
+            "seconds": 0.052
+          }
+        ]
+      }
+    },
+    "develop": {
+      "ok": true,
+      "firstPageSeconds": {
+        "median": 68.97,
+        "min": 65.3,
+        "max": 85.55,
+        "runs": [85.55, 65.3, 68.97]
+      },
+      "routes": [
+        {
+          "path": "/",
+          "status": 200,
+          "seconds": 0.01,
+          "errors": []
+        },
+        {
+          "path": "/components/button/",
+          "status": 200,
+          "seconds": 0.01,
+          "errors": []
+        },
+        {
+          "path": "/foundation/design-tokens/colour/",
+          "status": 200,
+          "seconds": 0.01,
+          "errors": []
+        }
+      ],
+      "hmrMs": {
+        "median": 2107,
+        "min": 1995,
+        "max": 2221,
+        "runs": [2107, 1995, 2221]
+      }
+    },
+    "output": {
+      "pages": 275,
+      "htmlFiles": 276,
+      "sizeMB": 172.8,
+      "jsMB": 13.5,
+      "sitemap": null,
+      "sample": {
+        "404.html": "e3b0c44298fc1c14",
+        "about/releases/index.html": "e3b0c44298fc1c14",
+        "components/accordion/index.html": "e3b0c44298fc1c14",
+        "components/breadcrumb/accessibility/index.html": "e3b0c44298fc1c14",
+        "components/breadcrumb/customisation/index.html": "e3b0c44298fc1c14",
+        "components/breadcrumb/tabs/index.html": "e3b0c44298fc1c14",
+        "components/button/code/index.html": "e3b0c44298fc1c14",
+        "components/checkbox/code/index.html": "e3b0c44298fc1c14",
+        "components/checkbox/customisation/index.html": "e3b0c44298fc1c14",
+        "components/date-input/accessibility/index.html": "e3b0c44298fc1c14",
+        "components/date-input/tabs/index.html": "e3b0c44298fc1c14",
+        "components/dialog/index.html": "e3b0c44298fc1c14",
+        "components/dialog/tabs/index.html": "e3b0c44298fc1c14",
+        "components/file-input/code/index.html": "e3b0c44298fc1c14",
+        "components/hero/accessibility/index.html": "e3b0c44298fc1c14",
+        "components/icon/accessibility/index.html": "e3b0c44298fc1c14",
+        "components/icon/index.html": "e3b0c44298fc1c14",
+        "components/koros/customisation/index.html": "e3b0c44298fc1c14",
+        "components/linkbox/index.html": "e3b0c44298fc1c14",
+        "components/login/accessibility/index.html": "e3b0c44298fc1c14",
+        "components/notification/accessibility/index.html": "e3b0c44298fc1c14",
+        "components/notification/code/index.html": "e3b0c44298fc1c14",
+        "components/notification/scss/index.html": "e3b0c44298fc1c14",
+        "components/notification/tabs/index.html": "e3b0c44298fc1c14",
+        "components/phone-input/code/index.html": "e3b0c44298fc1c14",
+        "components/radio-button/accessibility/index.html": "e3b0c44298fc1c14",
+        "components/radio-button/tabs/index.html": "e3b0c44298fc1c14",
+        "components/select/tabs/index.html": "e3b0c44298fc1c14",
+        "components/selection-group/tabs/index.html": "e3b0c44298fc1c14",
+        "components/side-navigation/accessibility/index.html": "e3b0c44298fc1c14",
+        "components/step-by-step/tabs/index.html": "e3b0c44298fc1c14",
+        "components/tag/customisation/index.html": "e3b0c44298fc1c14",
+        "components/text-area/code/index.html": "e3b0c44298fc1c14",
+        "components/text-area/tabs/index.html": "e3b0c44298fc1c14",
+        "components/text-input/accessibility/index.html": "e3b0c44298fc1c14",
+        "foundation/guidelines/checkbox-radiobutton-toggle/index.html": "e3b0c44298fc1c14",
+        "getting-started/tutorials/migrate-to-3.0.0/index.html": "e3b0c44298fc1c14",
+        "getting-started/tutorials/migrate-to-5.0.0/index.html": "e3b0c44298fc1c14",
+        "index.html": "e3b0c44298fc1c14",
+        "patterns/index.html": "e3b0c44298fc1c14"
+      }
+    }
+  }
+}

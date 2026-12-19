@@ -1,0 +1,677 @@
+{
+  "schema": 1,
+  "site": "ebpf-io-website",
+  "target": "goatly-0.4.0",
+  "version": "0.4.0",
+  "commit": "ef4ac9d400077185aad731e6eae0811803a7a63e",
+  "base": "2fe81354d57314daaa0d2dc58843b5d9fd20c406",
+  "date": "2026-12-16",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4,
+    "memoryGB": 16,
+    "os": "Ubuntu 24.04.5 LTS",
+    "node": "22.23.5"
+  },
+  "offline": "netns",
+  "blocked": [],
+  "installMB": 432,
+  "dependencies": {
+    "direct": 72,
+    "installed": 1193
+  },
+  "vulnerabilities": {
+    "date": "2026-12-16",
+    "critical": 0,
+    "high": 21,
+    "moderate": 25,
+    "low": 6,
+    "packages": 30
+  },
+  "build": {
+    "cold": {
+      "ok": true,
+      "seconds": {
+        "median": 106.67,
+        "min": 104.88,
+        "max": 114.31,
+        "runs": [114.31, 106.67, 104.88]
+      },
+      "peakMemoryMB": {
+        "median": 2864,
+        "min": 2825,
+        "max": 2870,
+        "runs": [2870, 2825, 2864]
+      },
+      "steps": [
+        {
+          "name": "Waiting for jobs to finish",
+          "seconds": 47.459
+        },
+        {
+          "name": "run page queries and build static HTML",
+          "seconds": 37.488
+        },
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 16.36
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 1.439
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.697
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 0.436
+        },
+        {
+          "name": "createPages",
+          "seconds": 0.307
+        },
+        {
+          "name": "onPostBuild",
+          "seconds": 0.249
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.12
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.073
+        }
+      ]
+    },
+    "warm": {
+      "ok": true,
+      "seconds": {
+        "median": 8.46,
+        "min": 8.32,
+        "max": 8.48,
+        "runs": [8.48, 8.46, 8.32]
+      },
+      "peakMemoryMB": {
+        "median": 1231,
+        "min": 1073,
+        "max": 1259,
+        "runs": [1231, 1073, 1259]
+      },
+      "steps": [
+        {
+          "name": "build JavaScript and HTML renderer (Vite + Rolldown)",
+          "seconds": 5.376
+        },
+        {
+          "name": "load plugins",
+          "seconds": 0.668
+        },
+        {
+          "name": "createPages",
+          "seconds": 0.406
+        },
+        {
+          "name": "extract queries from components",
+          "seconds": 0.352
+        },
+        {
+          "name": "source and transform nodes",
+          "seconds": 0.331
+        },
+        {
+          "name": "onPostBuild",
+          "seconds": 0.116
+        },
+        {
+          "name": "load gatsby config",
+          "seconds": 0.074
+        },
+        {
+          "name": "building schema",
+          "seconds": 0.061
+        }
+      ]
+    }
+  },
+  "develop": {
+    "ok": false,
+    "firstPageSeconds": {
+      "median": 132.96,
+      "min": 132.5,
+      "max": 135.17,
+      "runs": [132.5, 132.96, 135.17]
+    },
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "seconds": 0.06,
+        "errors": [
+          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=5e2b649f' does not provide an export named 'useTranslation'",
+          "the page rendered nothing"
+        ]
+      },
+      {
+        "path": "/what-is-ebpf/",
+        "status": 200,
+        "seconds": 2.34,
+        "errors": [
+          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=5e2b649f' does not provide an export named 'useI18next'",
+          "the page rendered nothing"
+        ]
+      },
+      {
+        "path": "/blog/",
+        "status": 200,
+        "seconds": 0.52,
+        "errors": [
+          "The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=5e2b649f' does not provide an export named 'useI18next'",
+          "the page rendered nothing"
+        ]
+      }
+    ],
+    "hmrMs": null,
+    "error": "/: The requested module '/node_modules/gatsby-plugin-react-i18next/index.js?v=5e2b649f' does not provide an export named 'useTranslation'; the page did not show an edit of src/pages/index.jsx within 60 seconds"
+  },
+  "output": {
+    "pages": 2280,
+    "htmlFiles": 2288,
+    "sizeMB": 600.9,
+    "jsMB": 3.3,
+    "sitemap": {
+      "urls": 2278,
+      "hash": "6bf3b278786ea3e5"
+    },
+    "sample": {
+      "404.html": "8b157098c9c11fca",
+      "blog/categories/technology/16/index.html": "9a8ae5fde460a6a5",
+      "es/blog/41/index.html": "cbcc2c15f6dbdc94",
+      "es/blog/46/index.html": "e37af0785d22533b",
+      "es/blog/categories/external/21/index.html": "d97020351c15004a",
+      "es/summit-2027/index.html": "9d0771358466dee3",
+      "fosdem-2025.html": "8f6a02792fd91b3e",
+      "fr-fr/blog/12/index.html": "81ba2375c69120ec",
+      "fr-fr/blog/categories/external/31/index.html": "224301c9e8a0f128",
+      "hi-in/blog/ebpf-updates-2021-02/index.html": "774fb06e821b503b",
+      "index.html": "3bb7c5fd66776302",
+      "it-it/blog/categories/external/22/index.html": "f1323a7a090ae780",
+      "it-it/blog/categories/technology/20/index.html": "4abae0979e1065ee",
+      "ja/blog/categories/external/21/index.html": "7e6792a7dc673617",
+      "ja/blog/cloudflare-replatforming-2/index.html": "208d5e30b1e3572e",
+      "ja/blog/cloudflare-replatforming-5/index.html": "8c9a28f7c48901cf",
+      "ja/blog/ebpf-updates-intro/index.html": "3ee6c2af5c944ae6",
+      "ja/blog/support-for-tolkien-ring/index.html": "7636a138a43f4f3c",
+      "ja/summit-2023-talks/index.html": "7fc44452ade3f497",
+      "ko-kr/blog/categories/external/12/index.html": "4be36ceee8c9bc54",
+      "ko-kr/blog/launching-excel-bpf/index.html": "77683efd531d71c0",
+      "ko-kr/summit-2024-talks/index.html": "a68b0a3d5df61b23",
+      "pt-br/blog/11/index.html": "f31ac472a78fb803",
+      "pt-br/blog/43/index.html": "4979af205235f64a",
+      "pt-br/blog/7/index.html": "2f0fa57953e845ea",
+      "pt/blog/25/index.html": "35d4ae6eeb91a6f7",
+      "pt/blog/categories/technology/4/index.html": "c2c124b3280b5016",
+      "pt/blog/categories/technology/6/index.html": "6dc842d1c2336521",
+      "sw/404.html": "cba6b83924d282d5",
+      "sw/blog/19/index.html": "8eca9d402821a755",
+      "sw/blog/25/index.html": "9018d9ed58c56322",
+      "sw/blog/9/index.html": "6c6fd65d10567d92",
+      "zh-hans/blog/14/index.html": "3696f0eca6e96e04",
+      "zh-hans/blog/49/index.html": "5d0e7968c80973e9",
+      "zh-hans/blog/categories/how-to/5/index.html": "19f1a6fe441a4a82",
+      "zh-hans/blog/categories/how-to/9/index.html": "be7fdab53e0570bf",
+      "zh-hans/blog/categories/technology/2/index.html": "237862f00f6839ce",
+      "zh-hant/blog/47/index.html": "c39c2641de2efcd3",
+      "zh-hant/blog/categories/external/30/index.html": "2f1725416e12db91",
+      "zh-hant/summit-2027/index.html": "9d0771358466dee3"
+    }
+  },
+  "parity": {
+    "pages": {
+      "gatsby": 2280,
+      "goatly": 2280
+    },
+    "sitemap": {
+      "equal": true,
+      "missing": 0,
+      "extra": 0,
+      "examples": []
+    },
+    "html": {
+      "sampled": 40,
+      "equal": 25,
+      "different": [
+        {
+          "path": "es/blog/41/index.html",
+          "gatsby": "…語 Blog page Community How-To Technology How-To External 02 Feb, 2023 Tracing the Linux kernel using Exein Pulsar: a 5 Mi",
+          "goatly": "…語 Blog page Community How-To Technology Technology External 02 Feb, 2023 Tracing Locks in Postgres using eBPF programs L"
+        },
+        {
+          "path": "es/blog/46/index.html",
+          "gatsby": "…d more Technology External 27 Sep, 2022 Data-Centric Tracing eBPF can facilitate observability of kernel function execut",
+          "goatly": "…d more Technology External 27 Sep, 2022 Building an eBPF-Based Profiler Learn how to build an eBPF profiler for both for"
+        },
+        {
+          "path": "es/blog/categories/external/21/index.html",
+          "gatsby": "…d more Technology External 31 Jan, 2024 Explorando eBPF: Uma Revolução na Observabilidade e Segurança de Sistemas uma br",
+          "goatly": "…d more Technology External 31 Jan, 2024 eBPF has opened many doors for Linux, will continue to do so for many years ITOp"
+        },
+        {
+          "path": "it-it/blog/categories/external/22/index.html",
+          "gatsby": "… Diving into an eBPF + Go Example: Part 3 (Bonus Round) The final part of a three-parter on using eBPF and Go Read more ",
+          "goatly": "… Diving into an eBPF + Go Example: Part 2 The second part of a three-parter on using eBPF and Go Read more Technology Ex"
+        },
+        {
+          "path": "ja/blog/categories/external/21/index.html",
+          "gatsby": "…d more Technology External 31 Jan, 2024 Explorando eBPF: Uma Revolução na Observabilidade e Segurança de Sistemas uma br",
+          "goatly": "…d more Technology External 31 Jan, 2024 eBPF has opened many doors for Linux, will continue to do so for many years ITOp"
+        },
+        {
+          "path": "ko-kr/blog/categories/external/12/index.html",
+          "gatsby": "… Kubernetes using Go and eBPF Read more How-To External 02 Jul, 2024 Hello eBPF: BPF Type Format and 13 Thousand Generat",
+          "goatly": "… Kubernetes using Go and eBPF Read more Technology External 02 Jul, 2024 The coming eBPF revolution and why Kubernetes m"
+        },
+        {
+          "path": "pt-br/blog/11/index.html",
+          "gatsby": "…ology External 19 Jul, 2024 Recent CrowdStrike Outage Emphasizes the Need for eBPF-Based Sensors Global IT disruption ca",
+          "goatly": "…ology External 19 Jul, 2024 Recent Crowdstrike Outage Emphasizes the Need for Less Intrusive Malware Behavior Detection "
+        },
+        {
+          "path": "pt-br/blog/43/index.html",
+          "gatsby": "…offer immediate time-to-value Read more Community External 06 Jan, 2023 Why a DevOps/SRE or Network Engineer should know",
+          "goatly": "…offer immediate time-to-value Read more Technology External 06 Jan, 2023 Finally making use of bpftrace A simple example"
+        },
+        {
+          "path": "pt/blog/25/index.html",
+          "gatsby": "… External 21 Dec, 2023 Cisco to Acquire Isovalent to Define the Future of Multicloud Networking and Security Cisco annou",
+          "goatly": "… External 21 Dec, 2023 Cisco to Acquire Cloud Native Networking & Security Leader Isovalent Learn about Cisco's planned "
+        },
+        {
+          "path": "sw/blog/19/index.html",
+          "gatsby": "…nology Technology External 10 Mar, 2024 k8spacket - fully based on eBPF right now Learn about k8sPacket's transition to ",
+          "goatly": "…nology Technology External 10 Mar, 2024 eBPF Documentary Brendan Gregg reminisces on the events covered in the recently "
+        },
+        {
+          "path": "sw/blog/25/index.html",
+          "gatsby": "… External 21 Dec, 2023 Cisco to Acquire Isovalent to Define the Future of Multicloud Networking and Security Cisco annou",
+          "goatly": "… External 21 Dec, 2023 Cisco to Acquire Cloud Native Networking & Security Leader Isovalent Learn about Cisco's planned "
+        },
+        {
+          "path": "sw/blog/9/index.html",
+          "gatsby": "…e Java using TC and XDP hooks Read more Technology External 12 Aug, 2024 ‍eBPF TLS tracing: The Past, Present and Future",
+          "goatly": "…e Java using TC and XDP hooks Read more How-To External 12 Aug, 2024 ‍Writing eBPF RawTracepoint Program with Rust Aya L"
+        },
+        {
+          "path": "zh-hans/blog/14/index.html",
+          "gatsby": "…re Technology External 19 Jun, 2024 eBPF 如何重塑可观察性工程（第一部分 了解领先的可观察性平台如何在其工具中利用 eBPF 的强大功能 Read more How-To External 19 Ju",
+          "goatly": "…re Technology External 19 Jun, 2024 eBPF: Enabling security and performance to co-exist Explore how eBPF enhances Linux "
+        },
+        {
+          "path": "zh-hans/blog/categories/how-to/5/index.html",
+          "gatsby": "… more How-To External 07 Feb, 2024 eBPF Up and Running: Part 1 A simple introduction to writing your first eBPF program ",
+          "goatly": "… more How-To External 07 Feb, 2024 eBPF program creation in practice – PID concealment (Part 1) Learn how to create an e"
+        },
+        {
+          "path": "zh-hant/blog/47/index.html",
+          "gatsby": "…nology Technology External 08 Sep, 2022 Why You Should Pay Attention to eBPF Redmonk gives the heads up that eBPF is a t",
+          "goatly": "…nology Technology External 08 Sep, 2022 Porting an eBPF-based application to arm64: our experience with Inspektor Gadget"
+        }
+      ]
+    }
+  },
+  "adjustments": {
+    "commits": [
+      {
+        "sha": "53916f4023c6e6f3dc0ccb216894488ad9f92ea8",
+        "kind": "dep",
+        "subject": "install goatly 0.4.0 as gatsby and @goatly/mdx as gatsby-plugin-mdx",
+        "added": 9,
+        "removed": 4
+      },
+      {
+        "sha": "ce0e7d7b100d03e64371b9f6590544233265d58e",
+        "kind": "config",
+        "subject": "adapt gatsby-config to goatly 0.4.0",
+        "added": 28,
+        "removed": 15
+      },
+      {
+        "sha": "93912a5f6e33f14e568e068dedc05d9612d59f8e",
+        "kind": "source",
+        "subject": "declare MdxFields.author and give gatsby-plugin-netlify its stats file",
+        "added": 11,
+        "removed": 0
+      },
+      {
+        "sha": "ef4ac9d400077185aad731e6eae0811803a7a63e",
+        "kind": "source",
+        "subject": "close unterminated frontmatter and escape {{preview}} in 16 posts",
+        "added": 25,
+        "removed": 18
+      }
+    ],
+    "lines": {
+      "dep": {
+        "added": 9,
+        "removed": 4
+      },
+      "config": {
+        "added": 28,
+        "removed": 15
+      },
+      "source": {
+        "added": 36,
+        "removed": 18
+      }
+    },
+    "files": {
+      "dep": 1,
+      "config": 1,
+      "source": 18
+    }
+  },
+  "baseline": {
+    "schema": 1,
+    "site": "ebpf-io-website",
+    "target": "gatsby",
+    "version": "5.16.1",
+    "commit": "2fe81354d57314daaa0d2dc58843b5d9fd20c406",
+    "base": "2fe81354d57314daaa0d2dc58843b5d9fd20c406",
+    "date": "2026-12-16",
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cores": 4,
+      "memoryGB": 16,
+      "os": "Ubuntu 24.04.5 LTS",
+      "node": "22.23.5"
+    },
+    "offline": "netns",
+    "blocked": [],
+    "installMB": 809,
+    "dependencies": {
+      "direct": 70,
+      "installed": 1791
+    },
+    "vulnerabilities": {
+      "date": "2026-12-16",
+      "critical": 0,
+      "high": 43,
+      "moderate": 36,
+      "low": 11,
+      "packages": 55
+    },
+    "build": {
+      "cold": {
+        "ok": true,
+        "seconds": {
+          "median": 192.28,
+          "min": 185.68,
+          "max": 211.22,
+          "runs": [211.22, 185.68, 192.28]
+        },
+        "peakMemoryMB": {
+          "median": 5235,
+          "min": 4980,
+          "max": 5334,
+          "runs": [5334, 4980, 5235]
+        },
+        "steps": [
+          {
+            "name": "Running gatsby-plugin-sharp.IMAGE_PROCESSING jobs",
+            "seconds": 167.679
+          },
+          {
+            "name": "Building production JavaScript and CSS bundles",
+            "seconds": 44.961
+          },
+          {
+            "name": "Building HTML renderer",
+            "seconds": 36.297
+          },
+          {
+            "name": "run queries in workers",
+            "seconds": 34.462
+          },
+          {
+            "name": "Building static HTML for pages",
+            "seconds": 8.49
+          },
+          {
+            "name": "stitching slices",
+            "seconds": 4.859
+          },
+          {
+            "name": "source and transform nodes",
+            "seconds": 4.767
+          },
+          {
+            "name": "extract queries from components",
+            "seconds": 2.098
+          },
+          {
+            "name": "Writing page-data.json and slice-data.json files to public directory",
+            "seconds": 1.666
+          },
+          {
+            "name": "createPages",
+            "seconds": 1.454
+          },
+          {
+            "name": "compile gatsby files",
+            "seconds": 1.111
+          },
+          {
+            "name": "createPagesStatefully",
+            "seconds": 0.767
+          },
+          {
+            "name": "load plugins",
+            "seconds": 0.532
+          },
+          {
+            "name": "onPostBootstrap",
+            "seconds": 0.499
+          },
+          {
+            "name": "building schema",
+            "seconds": 0.278
+          },
+          {
+            "name": "onPostBuild",
+            "seconds": 0.261
+          },
+          {
+            "name": "onPreBootstrap",
+            "seconds": 0.181
+          },
+          {
+            "name": "Compiling Gatsby Functions",
+            "seconds": 0.164
+          },
+          {
+            "name": "copy gatsby files",
+            "seconds": 0.064
+          }
+        ]
+      },
+      "warm": {
+        "ok": true,
+        "seconds": {
+          "median": 28.22,
+          "min": 28.14,
+          "max": 29.24,
+          "runs": [29.24, 28.22, 28.14]
+        },
+        "peakMemoryMB": {
+          "median": 2167,
+          "min": 2162,
+          "max": 2188,
+          "runs": [2162, 2167, 2188]
+        },
+        "steps": [
+          {
+            "name": "run queries in workers",
+            "seconds": 7.225
+          },
+          {
+            "name": "stitching slices",
+            "seconds": 4.999
+          },
+          {
+            "name": "compile gatsby files",
+            "seconds": 2.358
+          },
+          {
+            "name": "Building production JavaScript and CSS bundles",
+            "seconds": 2.012
+          },
+          {
+            "name": "createPages",
+            "seconds": 1.693
+          },
+          {
+            "name": "Building HTML renderer",
+            "seconds": 1.628
+          },
+          {
+            "name": "extract queries from components",
+            "seconds": 1.527
+          },
+          {
+            "name": "source and transform nodes",
+            "seconds": 1.314
+          },
+          {
+            "name": "load plugins",
+            "seconds": 0.581
+          },
+          {
+            "name": "building schema",
+            "seconds": 0.448
+          },
+          {
+            "name": "Clean up stale nodes",
+            "seconds": 0.299
+          },
+          {
+            "name": "onPostBuild",
+            "seconds": 0.257
+          },
+          {
+            "name": "onPostBootstrap",
+            "seconds": 0.204
+          },
+          {
+            "name": "onPreBootstrap",
+            "seconds": 0.175
+          },
+          {
+            "name": "Compiling Gatsby Functions",
+            "seconds": 0.158
+          },
+          {
+            "name": "createPagesStatefully",
+            "seconds": 0.145
+          },
+          {
+            "name": "copy gatsby files",
+            "seconds": 0.08
+          },
+          {
+            "name": "load gatsby config",
+            "seconds": 0.053
+          }
+        ]
+      }
+    },
+    "develop": {
+      "ok": true,
+      "firstPageSeconds": {
+        "median": 174.13,
+        "min": 165.97,
+        "max": 180.72,
+        "runs": [165.97, 180.72, 174.13]
+      },
+      "routes": [
+        {
+          "path": "/",
+          "status": 200,
+          "seconds": 1.93,
+          "errors": []
+        },
+        {
+          "path": "/what-is-ebpf/",
+          "status": 200,
+          "seconds": 3.41,
+          "errors": []
+        },
+        {
+          "path": "/blog/",
+          "status": 200,
+          "seconds": 3.6,
+          "errors": []
+        }
+      ],
+      "hmrMs": {
+        "median": 2097,
+        "min": 2054,
+        "max": 2676,
+        "runs": [2676, 2054, 2097]
+      }
+    },
+    "output": {
+      "pages": 2280,
+      "htmlFiles": 2289,
+      "sizeMB": 1019.6,
+      "jsMB": 3.9,
+      "sitemap": {
+        "urls": 2278,
+        "hash": "6bf3b278786ea3e5"
+      },
+      "sample": {
+        "404.html": "8b157098c9c11fca",
+        "blog/categories/technology/16/index.html": "9a8ae5fde460a6a5",
+        "es/blog/41/index.html": "6a12be5646cf704e",
+        "es/blog/46/index.html": "1a37e08b59896b25",
+        "es/blog/categories/external/21/index.html": "fce6c968ccb0f968",
+        "es/summit-2027/index.html": "9d0771358466dee3",
+        "fosdem-2025.html": "8f6a02792fd91b3e",
+        "fr-fr/blog/12/index.html": "81ba2375c69120ec",
+        "fr-fr/blog/categories/external/31/index.html": "224301c9e8a0f128",
+        "hi-in/blog/ebpf-updates-2021-02/index.html": "774fb06e821b503b",
+        "index.html": "3bb7c5fd66776302",
+        "it-it/blog/categories/external/22/index.html": "98abb1d358219150",
+        "it-it/blog/categories/technology/20/index.html": "4abae0979e1065ee",
+        "ja/blog/categories/external/21/index.html": "e14e86e5d303a4b9",
+        "ja/blog/cloudflare-replatforming-2/index.html": "208d5e30b1e3572e",
+        "ja/blog/cloudflare-replatforming-5/index.html": "8c9a28f7c48901cf",
+        "ja/blog/ebpf-updates-intro/index.html": "3ee6c2af5c944ae6",
+        "ja/blog/support-for-tolkien-ring/index.html": "7636a138a43f4f3c",
+        "ja/summit-2023-talks/index.html": "7fc44452ade3f497",
+        "ko-kr/blog/categories/external/12/index.html": "44be258c3f738319",
+        "ko-kr/blog/launching-excel-bpf/index.html": "77683efd531d71c0",
+        "ko-kr/summit-2024-talks/index.html": "a68b0a3d5df61b23",
+        "pt-br/blog/11/index.html": "35a6aa57a0f7625f",
+        "pt-br/blog/43/index.html": "26028aea653716e4",
+        "pt-br/blog/7/index.html": "2f0fa57953e845ea",
+        "pt/blog/25/index.html": "d570ae89c90a9fd0",
+        "pt/blog/categories/technology/4/index.html": "c2c124b3280b5016",
+        "pt/blog/categories/technology/6/index.html": "6dc842d1c2336521",
+        "sw/404.html": "cba6b83924d282d5",
+        "sw/blog/19/index.html": "7305891f4413c1a6",
+        "sw/blog/25/index.html": "223b6215bf8e6db5",
+        "sw/blog/9/index.html": "a40472ac9de49a30",
+        "zh-hans/blog/14/index.html": "355bcc9e69683c56",
+        "zh-hans/blog/49/index.html": "5d0e7968c80973e9",
+        "zh-hans/blog/categories/how-to/5/index.html": "9b671d4d58e96426",
+        "zh-hans/blog/categories/how-to/9/index.html": "be7fdab53e0570bf",
+        "zh-hans/blog/categories/technology/2/index.html": "237862f00f6839ce",
+        "zh-hant/blog/47/index.html": "99bbbec1052ab78c",
+        "zh-hant/blog/categories/external/30/index.html": "2f1725416e12db91",
+        "zh-hant/summit-2027/index.html": "9d0771358466dee3"
+      }
+    }
+  }
+}

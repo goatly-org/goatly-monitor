@@ -1,0 +1,25 @@
+{
+  "name": "TypeScript website",
+  "url": "https://www.typescriptlang.org",
+  "repo": "goatly-org/proof_TypeScript-Website",
+  "upstream": "microsoft/TypeScript-Website",
+  "base": {
+    "branch": "v2",
+    "commit": "bfee36f956e2f15cc48b5a10516dfd857a1607ba"
+  },
+  "node": 24,
+  "dir": "packages/typescriptlang-org",
+  "setup": ["pnpm install --frozen-lockfile", "pnpm bootstrap", "pnpm build"],
+  "relock": "pnpm install --lockfile-only",
+  "build": "pnpm build",
+  "develop": "pnpm exec gatsby develop -p {port}",
+  "caches": ["../../node_modules/.cache/twoslash"],
+  "routes": ["/", "/docs/handbook/intro.html", "/tsconfig/", "/download/"],
+  "pages": 384,
+  "hmr": {
+    "file": "src/copy/en/index2.ts",
+    "find": "What is TypeScript?",
+    "route": "/"
+  },
+  "volatile": ["Last updated: \\w+ \\d+, \\d{4}"]
+}

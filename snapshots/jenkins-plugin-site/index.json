@@ -1,0 +1,306 @@
+{
+  "GET https://eastamerica.cloudflare.jenkins.io/current/plugin-documentation-urls.json": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "etag": "W/\"5b2f3badf04759bb733b53d3ed8e3476\"",
+      "last-modified": "Tue, 15 Dec 2026 22:34:22 GMT"
+    },
+    "body": "00cafa325fe5801962d4546b11b9f313.br"
+  },
+  "GET https://eastamerica.cloudflare.jenkins.io/current/plugin-versions.json": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "etag": "W/\"55c20cba987f75c78449ff9e6e15e189\"",
+      "last-modified": "Tue, 15 Dec 2026 22:28:57 GMT"
+    },
+    "body": "2166f5a09a4ac6e9f72b4e8d0de6aa7e.br"
+  },
+  "GET https://eastamerica.cloudflare.jenkins.io/current/update-center.actual.json": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "etag": "W/\"178a1b8bbd9f4beec960595bb108ac6b\"",
+      "last-modified": "Tue, 15 Dec 2026 22:34:23 GMT"
+    },
+    "body": "dc506b7f686a9ec4531af2c1f4ef75e8.br"
+  },
+  "GET https://mirrors.updates.jenkins.io/current/plugin-documentation-urls.json": {
+    "status": 302,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "private, no-cache",
+      "link": "<https://westeurope.cloudflare.jenkins.io/current/plugin-documentation-urls.json>; rel=duplicate; pri=1; geo=fr",
+      "location": "https://eastamerica.cloudflare.jenkins.io/current/plugin-documentation-urls.json"
+    }
+  },
+  "GET https://mirrors.updates.jenkins.io/current/plugin-versions.json": {
+    "status": 302,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "private, no-cache",
+      "link": "<https://westeurope.cloudflare.jenkins.io/current/plugin-versions.json>; rel=duplicate; pri=1; geo=fr",
+      "location": "https://eastamerica.cloudflare.jenkins.io/current/plugin-versions.json"
+    }
+  },
+  "GET https://mirrors.updates.jenkins.io/current/update-center.actual.json": {
+    "status": 302,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "private, no-cache",
+      "link": "<https://westeurope.cloudflare.jenkins.io/current/update-center.actual.json>; rel=duplicate; pri=1; geo=fr",
+      "location": "https://eastamerica.cloudflare.jenkins.io/current/update-center.actual.json"
+    }
+  },
+  "GET https://raw.githubusercontent.com/gatsbyjs/gatsby/master/packages/gatsby/adapters.js": {
+    "status": 200,
+    "headers": {
+      "cache-control": "max-age=300",
+      "content-type": "text/plain; charset=utf-8",
+      "etag": "W/\"5b98e029106f21164751e84fd10c1459e9b3c89ae20d42e05507a89ca863f2d3\""
+    },
+    "body": "6f5cf5081152b6efa1aab010ce8567f9.br"
+  },
+  "GET https://raw.githubusercontent.com/jenkinsci/bom/master/bom-weekly/pom.xml": {
+    "status": 200,
+    "headers": {
+      "cache-control": "max-age=300",
+      "content-type": "text/plain; charset=utf-8",
+      "etag": "W/\"4e3e323747b6d1b1d7de0ad8da9d60be3721f71e229403b2bf355e5c30bf9e46\""
+    },
+    "body": "27c714c2f2904bf1e97d408ecc869e81.br"
+  },
+  "GET https://raw.githubusercontent.com/jenkinsci/jenkins/master/core/src/main/resources/hudson/model/Messages.properties": {
+    "status": 200,
+    "headers": {
+      "cache-control": "max-age=300",
+      "content-type": "text/plain; charset=utf-8",
+      "etag": "W/\"5aa2d50ea6215c202b923629347af8e6fae4adae523faa6e09a9e2bd063638d6\""
+    },
+    "body": "3123152f1991a65f8746550a4dfacaf8.br"
+  },
+  "GET https://raw.githubusercontent.com/jenkinsci/jenkins/master/core/src/main/resources/jenkins/canonical-labels.txt": {
+    "status": 200,
+    "headers": {
+      "cache-control": "max-age=300",
+      "content-type": "text/plain; charset=utf-8",
+      "etag": "W/\"1e1106b50eb447030b7293ca1d79994a27a9c42860f08d335f6abfd1a8764719\""
+    },
+    "body": "c6db25958fae60f9d44ce6357c845470.br"
+  },
+  "GET https://raw.githubusercontent.com/jenkinsci/jenkins/master/core/src/main/resources/jenkins/split-plugins.txt": {
+    "status": 200,
+    "headers": {
+      "cache-control": "max-age=300",
+      "content-type": "text/plain; charset=utf-8",
+      "etag": "W/\"983f82c9b50027646a6b90233ae4ac10016f3eb04038264b33b5c074fd242b9c\""
+    },
+    "body": "41b3f43572f36dc21ee79440f8aa0bd3.br"
+  },
+  "GET https://reports.jenkins.io/plugin-health-scoring/scores.json": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "last-modified": "Tue, 15 Dec 2026 22:08:48 GMT",
+      "etag": "W/\"6b21ba70-60d7b5\""
+    },
+    "body": "8572acf54db9589b00daabc76f409bd6.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202503-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-daa8\""
+    },
+    "body": "0addf293aea74e24549e029fc4e3ef63.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202504-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-dac4\""
+    },
+    "body": "59d12b9bab4323878f31942db00f9aff.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202505-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-da86\""
+    },
+    "body": "eb79952944496551d739785f0b6d6898.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202506-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-db0b\""
+    },
+    "body": "8f26229ade8902201aaa8e6f1e91f6eb.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202507-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-dbd8\""
+    },
+    "body": "825a4461ba4f41db8e3579cc6488af9e.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202508-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-dc29\""
+    },
+    "body": "289df660c8908915afbbc89dc331f78c.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202509-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-dc3d\""
+    },
+    "body": "c64c44ad223f55b6aeb498659968290a.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202510-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-dbdf\""
+    },
+    "body": "bd02cac1f5b42e4c89f21fd2a62b2a79.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202511-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-dc8b\""
+    },
+    "body": "d52f93f05a85ed3c84b0fdd439388086.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202512-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-dca2\""
+    },
+    "body": "39431ac9961793d4745e200b8556d470.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202601-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-de10\""
+    },
+    "body": "33a7f36902b31109c79223a2b3056693.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/202602-plugins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-de35\""
+    },
+    "body": "8e0399cf59d283804e7a470087eb591c.br"
+  },
+  "GET https://stats.jenkins.io/jenkins-stats/svg/total-jenkins.csv": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 00:38:26 GMT",
+      "etag": "\"6b208c02-e3e\""
+    },
+    "body": "0157c38a16da73701914968cd44ff601.br"
+  },
+  "GET https://updates.jenkins.io/current/plugin-documentation-urls.json": {
+    "status": 307,
+    "headers": {
+      "content-type": "text/html; charset=iso-8859-1",
+      "location": "https://mirrors.updates.jenkins.io/current/plugin-documentation-urls.json"
+    },
+    "body": "22382fb725edf0a51270fa5c361e12ab.br"
+  },
+  "GET https://updates.jenkins.io/current/plugin-versions.json": {
+    "status": 307,
+    "headers": {
+      "content-type": "text/html; charset=iso-8859-1",
+      "location": "https://mirrors.updates.jenkins.io/current/plugin-versions.json"
+    },
+    "body": "753161df0847b3bdce99bfde280a099a.br"
+  },
+  "GET https://updates.jenkins.io/current/update-center.actual.json": {
+    "status": 307,
+    "headers": {
+      "content-type": "text/html; charset=iso-8859-1",
+      "location": "https://mirrors.updates.jenkins.io/current/update-center.actual.json"
+    },
+    "body": "6cea6bec2d7c1db52a8c1c0291ffa590.br"
+  },
+  "GET https://updates.jenkins.io/plugin-versions.json": {
+    "status": 301,
+    "headers": {
+      "content-type": "text/html; charset=iso-8859-1",
+      "location": "https://updates.jenkins.io/current/plugin-versions.json"
+    },
+    "body": "796393a3c0c20e1a314a9cea6fd5728c.br"
+  },
+  "GET https://updates.jenkins.io/update-center.actual.json": {
+    "status": 301,
+    "headers": {
+      "content-type": "text/html; charset=iso-8859-1",
+      "location": "https://updates.jenkins.io/current/update-center.actual.json"
+    },
+    "body": "61fbb9a77612e5276924f465d58b9766.br"
+  },
+  "GET https://www.jenkins.io/doc/developer/extensions/contents.json": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "last-modified": "Mon, 14 Dec 2026 10:15:12 GMT",
+      "etag": "W/\"6b1fc1b0-1373\"",
+      "cache-control": "max-age=172800, public"
+    },
+    "body": "f3a8a699a9e84f6cae9c062167eaba69.br"
+  },
+  "GET https://www.jenkins.io/doc/pipeline/steps/contents.json": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "last-modified": "Mon, 14 Dec 2026 22:15:10 GMT",
+      "etag": "W/\"6b206a6e-3512\"",
+      "cache-control": "max-age=172800, public"
+    },
+    "body": "c598da8235b08dfd0a48e465929af58c.br"
+  },
+  "GET https://www.jenkins.io/site.webmanifest": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "last-modified": "Tue, 15 Dec 2026 21:45:53 GMT",
+      "etag": "\"6b21b511-1d2\""
+    },
+    "body": "46a197d4a04bd35ce943176aeedbdce1.br"
+  },
+  "GET https://www.jenkins.io/template/index.html": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "last-modified": "Tue, 15 Dec 2026 22:16:23 GMT",
+      "etag": "W/\"6b21bc37-f34\"",
+      "cache-control": "max-age=3600, public"
+    },
+    "body": "23e7d3aae3946cf8e95ed962d63886b3.br"
+  }
+}

@@ -1,0 +1,129 @@
+name: Measure
+
+# Measures a goatly version on the proof sites and opens a pull request with the results.
+# Start it by hand once the goatly-x.y.z branches are pushed (Actions > Measure > Run workflow).
+#
+# Each site runs on a runner of its own, where Gatsby and goatly build one after the other: the
+# comparison between the two is fair on any runner, while absolute times differ between runners.
+# Each goatly result keeps the Gatsby result of its runner as its "baseline", and the dashboard
+# compares versions of goatly by their share of that baseline.
+
+on:
+  workflow_dispatch:
+    inputs:
+      goatly:
+        description: The goatly version, x.y.z
+        required: true
+      sites:
+        description: Sites to measure, separated by spaces (empty for all that have a branch)
+        default: ""
+      runs:
+        description: Runs of each build
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # every chosen site with the Node.js version of its manifest, as the matrix of the next job
+      - id: sites
+        env:
+          SITES: ${{ inputs.sites }}
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs"
+            const chosen = process.env.SITES.split(/\s+/).filter(Boolean)
+            const sites = fs.readdirSync("sites").map((file) => ({ id: file.slice(0, -5), ...JSON.parse(fs.readFileSync(`sites/${file}`, "utf8")) }))
+            const matrix = sites
+              .filter((site) => (chosen.length ? chosen.includes(site.id) : !site.pending))
+              .map((site) => ({ id: site.id, node: site.node }))
+            console.log(`sites=${JSON.stringify(matrix)}`)
+          ' >> "$GITHUB_OUTPUT"
+
+  measure:
+    name: ${{ matrix.site.id }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJson(needs.plan.outputs.sites) }}
+    env:
+      GOATLY: ${{ inputs.goatly }}
+      RUNS: ${{ inputs.runs }}
+      SITE: ${{ matrix.site.id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.site.node }}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      # the sites' package managers come from Corepack, which Node.js 25 and later do not include
+      - run: command -v corepack || npm install --global corepack
+      # Ubuntu does not let an unprivileged user create the network namespace that keeps the
+      # builds offline
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # the sites build outside the checkout, see WORK in src/sites.ts
+      - run: echo "GOATLY_MONITOR_WORK=$RUNNER_TEMP/sites" >> "$GITHUB_ENV"
+      - run: node src/cli.ts check "$SITE" --goatly "$GOATLY"
+      - run: node src/cli.ts bench "$SITE" --goatly "$GOATLY" --runs "$RUNS"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: data-${{ matrix.site.id }}
+          path: data/${{ matrix.site.id }}/
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-${{ matrix.site.id }}
+          path: ${{ runner.temp }}/sites/${{ matrix.site.id }}/*.log
+
+  # This job can write to the repository, so it runs no code of the sites: it only commits the
+  # result files that the jobs above produced.
+  results:
+    name: Open the pull request
+    needs: measure
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GOATLY: ${{ inputs.goatly }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: data-*
+          path: artifacts
+      - run: |
+          for site in artifacts/data-*; do
+            mkdir -p "data/${site#artifacts/data-}"
+            cp "$site"/*.json "data/${site#artifacts/data-}/"
+          done
+          node src/cli.ts validate
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create "data/goatly-$GOATLY-$GITHUB_RUN_ID"
+          git add data
+          git commit --message "chore(data): measure goatly $GOATLY"
+          git push --set-upstream origin HEAD
+          gh pr create --fill --title "chore(data): measure goatly $GOATLY" \
+            --body "Results of the [Measure run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) for goatly $GOATLY."
